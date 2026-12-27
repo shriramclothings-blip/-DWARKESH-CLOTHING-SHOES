@@ -2039,7 +2039,7 @@ const getLatestMobileRelease = async (req, res) => {
       try {
         const axios = require('axios');
         const gh = await axios.get(
-          'https://api.github.com/repos/dwarkeshclothing/dwarkesh-clothing-shoes-2.0.1/releases?per_page=10',
+          `https://api.github.com/repos/${process.env.GITHUB_MOBILE_REPO || process.env.GITHUB_REPO || 'shriramclothings-blip/-DWARKESH-CLOTHING-SHOES'}/releases?per_page=10`,
           { timeout: 6000, headers: { 'User-Agent': 'DwarkeshClothing-Backend' } }
         );
         const mobileRel = (gh.data || []).find((r) => String(r.tag_name || '').startsWith('mobile-v'));
@@ -2173,6 +2173,131 @@ const ciPublishMobileRelease = async (req, res) => {
   } catch (err) {
     console.error('[MobileRelease] publish error:', err.message);
     res.status(500).json({ message: 'Failed to publish mobile release' });
+  }
+};
+
+const getMobileGithubRepo = () =>
+  process.env.GITHUB_MOBILE_REPO || process.env.GITHUB_REPO || 'shriramclothings-blip/-DWARKESH-CLOTHING-SHOES';
+
+const syncMobileReleasesWithGitHub = async () => {
+  const axios = require('axios');
+  const repo = getMobileGithubRepo();
+  const gh = await axios.get(`https://api.github.com/repos/${repo}/releases?per_page=15`, {
+    timeout: 8000,
+    headers: { 'User-Agent': 'DwarkeshClothing-Backend', Accept: 'application/vnd.github+json' },
+  });
+  const synced = [];
+  for (const r of gh.data || []) {
+    const tag = String(r.tag_name || '');
+    if (!tag.startsWith('mobile-v')) continue;
+    const apkAsset = (r.assets || []).find((a) => String(a.name || '').toLowerCase().endsWith('.apk'));
+    if (!apkAsset) continue;
+    const vName = tag.replace(/^mobile-v/, '');
+    const codeMatch = tag.match(/(\d+)$/);
+    const vCode = codeMatch ? parseInt(codeMatch[1], 10) : 1;
+    const relNo = `DWK-MOB-${String(vCode).padStart(4, '0')}`;
+    const up = await pool.query(
+      `INSERT INTO src_mobile_app_releases
+         (version_name, version_code, release_number, github_tag, apk_url, file_size_bytes, release_notes, is_mandatory, is_active)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, FALSE, TRUE)
+       ON CONFLICT (release_number) DO UPDATE
+         SET version_name = EXCLUDED.version_name,
+             version_code = EXCLUDED.version_code,
+             github_tag = EXCLUDED.github_tag,
+             apk_url = EXCLUDED.apk_url,
+             file_size_bytes = EXCLUDED.file_size_bytes,
+             release_notes = COALESCE(NULLIF(EXCLUDED.release_notes, ''), src_mobile_app_releases.release_notes),
+             is_active = TRUE
+       RETURNING *`,
+      [vName, vCode, relNo, tag, apkAsset.browser_download_url, Number(apkAsset.size || 0), r.body || `Dwarkesh Clothing & Shoes Admin APK v${vName}`]
+    );
+    synced.push(up.rows[0]);
+  }
+  return synced;
+};
+
+const downloadLatestMobileApk = async (req, res) => {
+  try {
+    const targetId = req.params.id;
+    let rel = null;
+    if (targetId && targetId !== 'latest') {
+      const r = await pool.query(`SELECT * FROM src_mobile_app_releases WHERE id=$1 AND is_active=TRUE LIMIT 1`, [targetId]);
+      rel = r.rows[0] || null;
+    } else {
+      const r = await pool.query(`SELECT * FROM src_mobile_app_releases WHERE is_active=TRUE ORDER BY version_code DESC, id DESC LIMIT 1`);
+      rel = r.rows[0] || null;
+      if (!rel) {
+        const synced = await syncMobileReleasesWithGitHub().catch(() => []);
+        rel = synced[0] || null;
+      }
+    }
+    if (!rel || !rel.apk_url) {
+      return res.status(404).json({
+        message: 'No Android APK release published yet. Trigger "Build & Sign Dwarkesh Clothing & Shoes Android APK" in GitHub Actions.',
+        githubActionsUrl: `https://github.com/${getMobileGithubRepo()}/actions/workflows/android-apk.yml`,
+      });
+    }
+    return res.redirect(302, rel.apk_url);
+  } catch (err) {
+    res.status(500).json({ message: 'Failed to resolve latest APK download URL' });
+  }
+};
+
+const adminSyncMobileReleases = async (_req, res) => {
+  try {
+    const synced = await syncMobileReleasesWithGitHub();
+    res.json({ ok: true, count: synced.length, releases: synced });
+  } catch (err) {
+    res.status(502).json({ message: `GitHub sync failed: ${err.message}` });
+  }
+};
+
+const adminPublishMobileRelease = async (req, res) => {
+  const {
+    version_name,
+    version_code,
+    release_number,
+    github_tag,
+    apk_url,
+    sha256_checksum,
+    file_size_bytes,
+    release_notes,
+    is_mandatory,
+  } = req.body || {};
+  if (!version_name || !version_code || !apk_url) {
+    return res.status(400).json({ message: 'version_name, version_code, and apk_url are required' });
+  }
+  try {
+    const relNo = String(release_number || `DWK-MOB-${String(version_code).padStart(4, '0')}`);
+    const up = await pool.query(
+      `INSERT INTO src_mobile_app_releases
+         (version_name, version_code, release_number, github_tag, apk_url, sha256_checksum, file_size_bytes, release_notes, is_mandatory, is_active)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, TRUE)
+       ON CONFLICT (release_number) DO UPDATE
+         SET version_name = EXCLUDED.version_name,
+             version_code = EXCLUDED.version_code,
+             apk_url = EXCLUDED.apk_url,
+             sha256_checksum = EXCLUDED.sha256_checksum,
+             file_size_bytes = EXCLUDED.file_size_bytes,
+             release_notes = EXCLUDED.release_notes,
+             is_mandatory = EXCLUDED.is_mandatory,
+             is_active = TRUE
+       RETURNING *`,
+      [String(version_name).trim(), parseInt(version_code, 10), relNo, github_tag || null, String(apk_url).trim(), sha256_checksum || null, Number(file_size_bytes || 0), release_notes || null, Boolean(is_mandatory)]
+    );
+    await recordBusinessEvent({
+      idempotencyKey: `mobile.release.push:${relNo}:${Date.now()}`,
+      eventType: 'system.app_update',
+      source: 'admin',
+      title: `App Update Available — v${version_name}`,
+      message: `${is_mandatory ? '[MANDATORY] ' : ''}New Dwarkesh Clothing & Shoes Android Admin v${version_name} is ready to download.`,
+      entityType: 'app_release',
+      entityId: relNo,
+      metadata: { versionName: version_name, versionCode: parseInt(version_code, 10), apkUrl: apk_url, isMandatory: Boolean(is_mandatory) },
+    }).catch(() => {});
+    res.status(201).json({ ok: true, release: up.rows[0] });
+  } catch (err) {
+    res.status(500).json({ message: 'Failed to push mobile update: ' + err.message });
   }
 };
 
@@ -2330,6 +2455,9 @@ module.exports = {
   getLatestMobileRelease,
   getMobileReleaseHistory,
   ciPublishMobileRelease,
+  downloadLatestMobileApk,
+  adminSyncMobileReleases,
+  adminPublishMobileRelease,
   getPortalsSummary,
   mobilePosCatalog,
   mobilePosLookup,

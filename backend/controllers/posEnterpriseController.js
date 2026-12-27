@@ -1455,7 +1455,7 @@ const updateCounter = async (req, res) => {
 // E. DOWNLOAD, INSTALLATION, ACTIVATION ANALYTICS & APPLICATION RELEASES
 // ═════════════════════════════════════════════════════════════════════════════
 
-const GITHUB_REPO = process.env.GITHUB_POS_REPO || 'dwarkeshclothing/dwarkesh-clothing-shoes-2.0.1';
+const GITHUB_REPO = process.env.GITHUB_POS_REPO || process.env.GITHUB_REPO || 'shriramclothings-blip/-DWARKESH-CLOTHING-SHOES';
 const RELEASE_DIR = path.join(__dirname, '..', '..', 'desktop-pos', 'release');
 let _lastGitHubSyncAt = 0;
 

@@ -38,10 +38,16 @@ const mobileWriteLimit = createLimiter({
 
 router.use(enforceHttps);
 
-// Self-Update Releases (public read + CI webhook)
-router.get('/releases/latest',     ctrl.getLatestMobileRelease);
-router.get('/releases/history',    ctrl.getMobileReleaseHistory);
-router.post('/releases/ci-publish', ctrl.ciPublishMobileRelease);
+const { requireRole } = require('../middleware/auth');
+const ADMIN_ONLY = requireRole('super_admin', 'admin', 'business_owner', 'store_admin');
+
+// Self-Update Releases (public read + permanent direct APK download + CI webhook + Admin push)
+router.get('/releases/latest',         ctrl.getLatestMobileRelease);
+router.get('/releases/history',        ctrl.getMobileReleaseHistory);
+router.get('/releases/download/:id',   ctrl.downloadLatestMobileApk);
+router.post('/releases/ci-publish',    ctrl.ciPublishMobileRelease);
+router.post('/releases/admin-sync',    auth, ADMIN_ONLY, ctrl.adminSyncMobileReleases);
+router.post('/releases/admin-publish', auth, ADMIN_ONLY, ctrl.adminPublishMobileRelease);
 
 // Auth endpoints
 router.post('/auth/login',   authRateLimit, ctrl.login);
