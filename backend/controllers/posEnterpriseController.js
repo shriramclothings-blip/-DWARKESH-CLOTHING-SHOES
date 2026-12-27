@@ -1583,17 +1583,25 @@ async function syncReleasesWithGitHub({ force = false } = {}) {
     for (const gh of releases) {
       if (gh.draft || !Array.isArray(gh.assets)) continue;
       const assets = gh.assets;
-      const setupAsset = assets.find((a) => /setup.*\.exe$/i.test(a.name)) || assets.find((a) => /\.exe$/i.test(a.name) && !/portable/i.test(a.name));
-      const portableAsset = assets.find((a) => /portable.*\.exe$/i.test(a.name));
+      const setupAsset = assets.find((a) => /^DwarkeshPOS-Setup-.*\.exe$/i.test(a.name))
+        || assets.find((a) => /setup.*\.exe$/i.test(a.name) && !/shriram/i.test(a.name))
+        || assets.find((a) => /\.exe$/i.test(a.name) && !/portable/i.test(a.name) && !/shriram/i.test(a.name));
+      const portableAsset = assets.find((a) => /^DwarkeshPOS-Portable-.*\.exe$/i.test(a.name))
+        || assets.find((a) => /portable.*\.exe$/i.test(a.name) && !/shriram/i.test(a.name));
       const ymlAsset = assets.find((a) => /^latest\.yml$/i.test(a.name));
       if (!setupAsset && !portableAsset) continue;
 
       const cleanVer = String(gh.tag_name || '').replace(/^(pos-)?v/i, '').trim();
       if (!/^\d+\.\d+\.\d+/.test(cleanVer)) continue;
 
-      let sha512 = null;
-      let fileSize = setupAsset?.size || 0;
-      if (ymlAsset?.url || ymlAsset?.browser_download_url) {
+      const existingRow = (await pool.query(
+        'SELECT sha512_checksum, file_size_bytes, release_number, is_active FROM src_app_releases WHERE version = $1 LIMIT 1',
+        [cleanVer]
+      )).rows[0];
+
+      let sha512 = existingRow?.sha512_checksum || null;
+      let fileSize = Number(existingRow?.file_size_bytes || 0) || setupAsset?.size || 0;
+      if ((!sha512 || fileSize <= 0) && (ymlAsset?.url || ymlAsset?.browser_download_url)) {
         try {
           const ghToken = process.env.GITHUB_TOKEN || process.env.GH_RELEASE_TOKEN || '';
           const ymlText = ghToken && ymlAsset.url
@@ -1621,7 +1629,7 @@ async function syncReleasesWithGitHub({ force = false } = {}) {
            yml_url = COALESCE(EXCLUDED.yml_url, src_app_releases.yml_url),
            sha512_checksum = COALESCE(EXCLUDED.sha512_checksum, src_app_releases.sha512_checksum),
            file_size_bytes = CASE WHEN EXCLUDED.file_size_bytes > 0 THEN EXCLUDED.file_size_bytes ELSE src_app_releases.file_size_bytes END,
-           is_active = TRUE,
+           is_active = CASE WHEN src_app_releases.release_number LIKE 'SRC-REL-%' THEN TRUE ELSE src_app_releases.is_active END,
            rollout_stage = CASE WHEN src_app_releases.release_number LIKE 'SRC-REL-%' THEN 'all' ELSE src_app_releases.rollout_stage END,
            updated_at = NOW()`,
         [
@@ -1647,7 +1655,10 @@ async function syncReleasesWithGitHub({ force = false } = {}) {
 async function queryLatestActiveRelease() {
   const r = await pool.query(
     `SELECT * FROM src_app_releases
-     WHERE is_active = TRUE AND rollout_stage != 'disabled'
+     WHERE is_active = TRUE
+       AND rollout_stage != 'disabled'
+       AND COALESCE(release_number, '') NOT LIKE 'SRC-REL-%'
+       AND COALESCE(installer_url, '') NOT ILIKE '%ShriRamClothings%'
      ORDER BY STRING_TO_ARRAY(REGEXP_REPLACE(COALESCE(version, '0.0.0'), '[^0-9.]', '', 'g'), '.')::int[] DESC NULLS LAST, id DESC
      LIMIT 1`
   );
@@ -1656,7 +1667,7 @@ async function queryLatestActiveRelease() {
 
 const getDistributionAnalytics = async (req, res) => {
   try {
-    await syncReleasesWithGitHub().catch(() => {});
+    syncReleasesWithGitHub().catch(() => {});
     const businessId = getBusinessId(req);
     const [dlAgg, instAgg, actAgg, devAgg, dlEvents, instEvents, releases, updateLogs] = await Promise.all([
       pool.query(`SELECT COUNT(*)::INT AS total_downloads, COUNT(*) FILTER (WHERE installer_type='nsis')::INT AS nsis_downloads, COUNT(*) FILTER (WHERE installer_type='portable')::INT AS portable_downloads FROM src_app_download_events`),
@@ -1838,8 +1849,13 @@ const updateRelease = async (req, res) => {
 
 const getLatestReleasePublic = async (req, res) => {
   try {
-    await syncReleasesWithGitHub().catch(() => {});
-    const rel = await queryLatestActiveRelease();
+    let rel = await queryLatestActiveRelease();
+    if (!rel) {
+      await syncReleasesWithGitHub({ force: true }).catch(() => {});
+      rel = await queryLatestActiveRelease();
+    } else {
+      syncReleasesWithGitHub().catch(() => {});
+    }
     if (!rel) return res.json({ release: null });
 
     const proto = req.headers['x-forwarded-proto'] || req.protocol || 'https';
@@ -1981,7 +1997,6 @@ const serveUpdateFeedFile = async (req, res) => {
 
 const downloadReleaseTracked = async (req, res) => {
   try {
-    await syncReleasesWithGitHub().catch(() => {});
     const { id } = req.params;
     const installerType = req.query.type === 'portable' ? 'portable' : 'nsis';
     const source = String(req.query.source || 'website_admin').slice(0, 60);
@@ -1989,6 +2004,15 @@ const downloadReleaseTracked = async (req, res) => {
     let rel = id === 'latest'
       ? await queryLatestActiveRelease()
       : (await pool.query(`SELECT * FROM src_app_releases WHERE id=$1 LIMIT 1`, [id])).rows[0];
+
+    if (!rel) {
+      await syncReleasesWithGitHub({ force: true }).catch(() => {});
+      rel = id === 'latest'
+        ? await queryLatestActiveRelease()
+        : (await pool.query(`SELECT * FROM src_app_releases WHERE id=$1 LIMIT 1`, [id])).rows[0];
+    } else {
+      syncReleasesWithGitHub().catch(() => {});
+    }
 
     if (!rel) return res.status(404).json({ message: 'Release not found or disabled' });
     if (!rel.is_active || rel.rollout_stage === 'disabled') {

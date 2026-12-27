@@ -183,7 +183,7 @@ export default function AdminPOSDevices({ initialTab = 'devices', initialFilter 
       setDetailData(res.data);
       setDetailTab('specs');
       setRenameVal(d?.device_name || '');
-      setReqUpdateVer(d?.required_update_version || distribution?.releases?.[0]?.version || '1.0.17');
+      setReqUpdateVer(d?.required_update_version || distribution?.releases?.[0]?.version || '1.0.18');
       setAssignForm({
         store_id: d?.store_id ? String(d.store_id) : '',
         counter_id: d?.counter_id ? String(d.counter_id) : '',
@@ -301,24 +301,36 @@ export default function AdminPOSDevices({ initialTab = 'devices', initialFilter 
     return Array.from(map.values());
   }, [stores, counters]);
 
-  const backendOrigin = (api.defaults.baseURL || '').replace(/\/api\/?$/, '');
+  const backendOrigin = (api.defaults.baseURL || 'https://dwarkesh-clothing-shoes.onrender.com/api').replace(/\/api\/?$/, '') || 'https://dwarkesh-clothing-shoes.onrender.com';
+
+  const cleanReleases = useMemo(() => (
+    (distribution?.releases || []).filter((r) =>
+      !/^SRC-REL-/i.test(r.release_number || '') &&
+      !/shri-ram-clothing-2\.0\.1|ShriRamClothings/i.test(r.installer_url || '')
+    )
+  ), [distribution?.releases]);
 
   const handleDownloadInstaller = async (type = 'nsis', relObj = null) => {
     try {
-      const targetRel = relObj || (distribution?.releases || []).find((x) => x.is_active && x.rollout_stage !== 'disabled');
-      const ver = targetRel?.version || 'latest';
-      const relId = targetRel?.id || 'latest';
+      let targetRel = relObj || cleanReleases.find((x) => x.is_active && x.rollout_stage !== 'disabled');
+      if (!targetRel) {
+        const probe = await api.get('/pos-releases/latest');
+        targetRel = probe?.data?.release || null;
+      }
+      if (!targetRel) {
+        return toast.error('No active POS release found yet. Click Sync GitHub Releases to pull the latest build.');
+      }
+      if (!targetRel.is_active || targetRel.rollout_stage === 'disabled') {
+        return toast.error(`Release v${targetRel.version} is currently disabled. Enable it or download the latest active release.`);
+      }
+
+      const ver = targetRel.version || 'latest';
+      const relId = targetRel.id || 'latest';
       const exeName = type === 'portable'
         ? `DwarkeshPOS-Portable-${ver}-x64.exe`
         : `DwarkeshPOS-Setup-${ver}-x64.exe`;
-      const url = `${backendOrigin}/api/pos-releases/download/${relId}/${encodeURIComponent(exeName)}?type=${type}&source=admin_panel`;
-
-      // Pre-check that backend does not return a 404/410 JSON error before initiating browser download
-      const probe = await api.get('/pos-releases/latest').catch(() => null);
-      const latestRel = relObj || probe?.data?.release;
-      if (!latestRel) {
-        return toast.error('No active POS release found yet. Push to GitHub main to trigger automated build or publish a release.');
-      }
+      const url = (type === 'portable' ? targetRel.portable_download_url : targetRel.setup_download_url)
+        || `${backendOrigin}/api/pos-releases/download/${relId}/${encodeURIComponent(exeName)}?type=${type}&source=admin_panel`;
 
       const a = document.createElement('a');
       a.href = url;
@@ -329,7 +341,7 @@ export default function AdminPOSDevices({ initialTab = 'devices', initialFilter 
       a.remove();
       toast.success(`Downloading ${exeName}...`);
     } catch (err) {
-      toast.error(err?.response?.data?.message || 'Failed to initiate Windows .EXE download');
+      toast.error(err?.response?.data?.message || err?.message || 'Failed to initiate Windows .EXE download');
     }
   };
 
@@ -747,7 +759,7 @@ export default function AdminPOSDevices({ initialTab = 'devices', initialFilter 
                 </tr>
               </thead>
               <tbody>
-                {(distribution.releases || []).map((r) => (
+                {cleanReleases.map((r) => (
                   <tr key={r.id} style={{ borderBottom: '1px solid #E2E8F0' }}>
                     <td style={{ padding: 10 }}>
                       <div style={{ fontWeight: 800 }}>v{r.version}</div>
