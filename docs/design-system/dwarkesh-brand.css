@@ -1,0 +1,57 @@
+/**
+ * DWARKESH CLOTHING & SHOES — Centralized Enterprise Brand Design System
+ * Palette derived directly from the official DWARKESH crest emblem.
+ * Two-colour primary identity: Deep Royal Navy (#0F2A47) + Burnished Antique Gold (#B89347)
+ * Supporting canvas: Warm Ivory (#F5F1E8) & Architectural Neutrals.
+ */
+
+:root {
+  /* Primary Brand — Deep Royal Navy */
+  --dw-navy-950: #071525;
+  --dw-navy-900: #0A1D33;
+  --dw-navy-800: #0F2A47; /* Official Primary */
+  --dw-navy-700: #1B3F66;
+  --dw-navy-600: #2D5580;
+  --dw-navy-100: #E7EEF5;
+
+  /* Secondary Brand — Burnished Antique Gold */
+  --dw-gold-700: #755923;
+  --dw-gold-600: #8E6E2F;
+  --dw-gold-500: #B89347; /* Official Accent */
+  --dw-gold-400: #D4B46A;
+  --dw-gold-200: #EBDAB0;
+  --dw-gold-100: #F6EFE0;
+
+  /* Neutral Canvas */
+  --dw-ivory: #F5F1E8;
+  --dw-surface: #FAF8F3;
+  --dw-white: #FFFFFF;
+  --dw-linen: #ECE6D9;
+  --dw-border: #DDD4C2;
+  --dw-text: #141E2B;
+  --dw-text-secondary: #4B5563;
+  --dw-text-muted: #6B7280;
+
+  /* Semantic Status (Muted, Enterprise-Safe) */
+  --dw-success: #166534;
+  --dw-success-bg: #DCFCE7;
+  --dw-warning: #92680A;
+  --dw-warning-bg: #FEF3C7;
+  --dw-danger: #991B1B;
+  --dw-danger-bg: #FEE2E2;
+  --dw-info: #1B3F66;
+  --dw-info-bg: #E7EEF5;
+
+  /* Typography */
+  --dw-font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --dw-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --dw-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii & Elevation */
+  --dw-radius-sm: 4px;
+  --dw-radius-md: 8px;
+  --dw-radius-lg: 12px;
+  --dw-shadow-sm: 0 1px 3px rgba(15, 42, 71, 0.06);
+  --dw-shadow-md: 0 6px 20px rgba(15, 42, 71, 0.10);
+  --dw-shadow-lg: 0 14px 36px rgba(15, 42, 71, 0.14);
+}

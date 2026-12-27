@@ -1,0 +1,54 @@
+# Shri Ram Clothings
+# https://shriramclothings.in
+
+User-agent: *
+Allow: /
+Allow: /shop
+Allow: /product/
+Allow: /contact
+Allow: /track-order
+Allow: /track-query
+Allow: /privacy
+Allow: /terms
+Allow: /refund
+Allow: /return-policy
+Allow: /shipping
+Allow: /cancellation
+Allow: /cookies
+Allow: /disclaimer
+Allow: /legal
+Disallow: /admin/
+Disallow: /influencer/
+Disallow: /cart
+Disallow: /checkout
+Disallow: /orders/
+Disallow: /profile
+Disallow: /wishlist
+Disallow: /order-success
+Disallow: /order-failed
+
+User-agent: Googlebot
+Allow: /
+Allow: /shop
+Allow: /product/
+Crawl-delay: 0
+
+User-agent: Googlebot-Image
+Allow: /
+Allow: /product/
+Allow: /*.jpg
+Allow: /*.jpeg
+Allow: /*.png
+Allow: /*.webp
+Crawl-delay: 0
+
+User-agent: Bingbot
+Allow: /
+Allow: /shop
+Allow: /product/
+Crawl-delay: 1
+
+# Sitemaps
+Sitemap: https://shriramclothings.in/sitemap.xml
+Sitemap: https://shriramclothings.in/sitemap-images.xml
+Sitemap: https://shriramclothings.in/sitemap_index.xml

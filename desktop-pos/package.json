@@ -1,0 +1,94 @@
+{
+  "name": "shri-ram-clothings-pos",
+  "productName": "Dwarkesh Clothing & Shoes POS",
+  "version": "1.0.13",
+  "description": "Enterprise Retail POS & Store Management Desktop Application for Dwarkesh Clothing & Shoes",
+  "author": "Dinesh Global Enterprise Private Limited",
+  "main": "electron/main.js",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5180 && cross-env NODE_ENV=development electron .\"",
+    "dev:vite": "vite",
+    "dev:electron": "cross-env NODE_ENV=development electron .",
+    "build:renderer": "vite build",
+    "test:pages": "node scripts/page-render-smoke.mjs",
+    "build": "vite build && electron-builder --win",
+    "pack": "vite build && electron-builder --dir",
+    "dist:win": "vite build && cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --win nsis portable",
+    "release:publish": "npm run dist:win && node scripts/publish-release.mjs"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.2.3",
+    "axios": "^1.7.9",
+    "bwip-js": "^4.11.4",
+    "electron-updater": "^6.3.9",
+    "lucide-react": "^0.468.0",
+    "pino": "^9.6.0",
+    "pino-std-serializers": "^7.0.0",
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "vite": "^5.4.11",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "in.shriramclothings.pos.desktop",
+    "productName": "Dwarkesh Clothing & Shoes POS",
+    "copyright": "Copyright (c) 2026 Dwarkesh Clothing & Shoes | Managed by Dinesh Global Enterprise Private Limited",
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://shri-ram-clothing-2-0-1.onrender.com/api/pos-releases/feed"
+      }
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "ShriRamClothings-POS-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "artifactName": "ShriRamClothings-POS-Setup-${version}-${arch}.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Dwarkesh Clothing & Shoes POS",
+      "uninstallDisplayName": "Dwarkesh Clothing & Shoes POS"
+    },
+    "portable": {
+      "artifactName": "ShriRamClothings-POS-Portable-${version}-${arch}.exe"
+    }
+  }
+}
