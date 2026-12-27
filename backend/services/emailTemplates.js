@@ -10,7 +10,7 @@ const YEAR = new Date().getFullYear();
 const SITE = getPublicSiteUrl();
 const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL || 'support@dwarkeshclothing.in';
 
-const LOGO_LIGHT_URL = process.env.BRAND_LOGO_LIGHT_URL || `${SITE}/logo-light.png`;
+const LOGO_LIGHT_URL = process.env.BRAND_LOGO_LIGHT_URL || 'https://dwarkesh-clothing-shoes.onrender.com/logo-light.png';
 
 const header = () => `
 <div style="background:#0F2A47;padding:26px 32px;text-align:center;border-bottom:2px solid #B89347">

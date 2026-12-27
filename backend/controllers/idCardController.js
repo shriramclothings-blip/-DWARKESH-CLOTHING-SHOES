@@ -1630,7 +1630,7 @@ const exportBulkPdf = async (req, res) => {
     });
 
     res.setHeader('Content-Type', 'application/pdf');
-    res.setHeader('Content-Disposition', `attachment; filename="shri-ram-id-cards-bulk-${Date.now()}.pdf"`);
+    res.setHeader('Content-Disposition', `attachment; filename="dwarkesh-id-cards-bulk-${Date.now()}.pdf"`);
     return res.send(pdfBuf);
   } catch (err) {
     console.error('exportBulkPdf error:', err);
@@ -1954,7 +1954,7 @@ const getReports = async (req, res) => {
       XLSX.utils.book_append_sheet(wb, wsVerifs, 'Verification Activity');
       const buf = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' });
       res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-      res.setHeader('Content-Disposition', `attachment; filename="shri-ram-id-cards-report-${Date.now()}.xlsx"`);
+      res.setHeader('Content-Disposition', `attachment; filename="dwarkesh-id-cards-report-${Date.now()}.xlsx"`);
       return res.send(buf);
     }
 
@@ -1991,7 +1991,7 @@ const getReports = async (req, res) => {
         doc.end();
       });
       res.setHeader('Content-Type', 'application/pdf');
-      res.setHeader('Content-Disposition', `attachment; filename="shri-ram-id-cards-report-${Date.now()}.pdf"`);
+      res.setHeader('Content-Disposition', `attachment; filename="dwarkesh-id-cards-report-${Date.now()}.pdf"`);
       return res.send(pdfBuf);
     }
 

@@ -49,7 +49,7 @@ export const shippingWorkflowService = {
     URL.revokeObjectURL(url);
   },
 
-  async downloadBulkPdf(payload, filename = 'SRC-Shipping-Labels-Batch.pdf') {
+  async downloadBulkPdf(payload, filename = 'DWARKESH-Shipping-Labels-Batch.pdf') {
     const token = localStorage.getItem(STORAGE_KEYS.TOKEN);
     const res = await fetch(`${BASE}${P}/labels/bulk-pdf`, {
       method: 'POST',

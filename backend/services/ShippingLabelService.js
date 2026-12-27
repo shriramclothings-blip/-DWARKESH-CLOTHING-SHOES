@@ -473,11 +473,17 @@ function renderSingleLabelBodyHtml({
   const { width_mm: w, height_mm: h, margin_mm: pad, is_mini, is_qr_only } = dims;
   const tplKey = template.template_key || label.template_key || 'standard_ecommerce';
   const cfg = template.config || {};
-  const senderName = settings.sender_name || 'DWARKESH CLOTHING & SHOES';
-  const warehouseAddr = settings.warehouse_address || 'Silver Square Link, Near Sravan Choukdi, Bharuch, Gujarat - 392001';
-  const returnAddr = settings.return_address || warehouseAddr;
+  const rawSender = settings.sender_name || '';
+  const senderName = (!rawSender || /shri[\s._-]*ram|noren/i.test(rawSender)) ? 'DWARKESH CLOTHING & SHOES' : rawSender;
+  const rawWarehouseAddr = settings.warehouse_address || '';
+  const warehouseAddr = (!rawWarehouseAddr || /shri[\s._-]*ram|noren/i.test(rawWarehouseAddr))
+    ? 'Silver Square Link, Near Sravan Choukdi, Bharuch, Gujarat - 392001'
+    : rawWarehouseAddr;
+  const rawReturnAddr = settings.return_address || warehouseAddr;
+  const returnAddr = rawReturnAddr.replace(/Shri\s*Ram\s*Clothings?|NOREN\s*Fashion|NOREN/gi, 'Dwarkesh Clothing & Shoes');
   const supportPhone = settings.support_phone || '7984626447';
-  const supportEmail = settings.support_email || 'support@dwarkeshclothing.in';
+  const rawEmail = settings.support_email || '';
+  const supportEmail = (!rawEmail || /shri[\s._-]*ram|noren/i.test(rawEmail)) ? 'support@dwarkeshclothing.in' : rawEmail;
 
   // ── TEMPLATE F: PRINT ONLY QR CODE (FULL CUSTOMER & SHIPPING DATA EMBEDDED) ──
   if (is_qr_only || tplKey === 'qr_only' || assets?.mode === 'qr_only_full_data') {
@@ -793,7 +799,8 @@ async function generateShippingLabelPdfBuffer(entries = []) {
     if (OFFICIAL_LOGO_LIGHT_BUF) {
       try { doc.image(OFFICIAL_LOGO_LIGHT_BUF, P + 2, y, { height: isCompact ? 16 : 22 }); } catch {}
     }
-    doc.font('Helvetica-Bold').fontSize(isCompact ? 8.5 : 10).fillColor('#000').text(pdfSafe(settings.sender_name || 'DWARKESH CLOTHING & SHOES').toUpperCase(), P + 34, y + 1, { width: INN - 104, lineBreak: false });
+    const pdfSender = (!settings.sender_name || /shri[\s._-]*ram|noren/i.test(settings.sender_name)) ? 'DWARKESH CLOTHING & SHOES' : settings.sender_name;
+    doc.font('Helvetica-Bold').fontSize(isCompact ? 8.5 : 10).fillColor('#000').text(pdfSafe(pdfSender).toUpperCase(), P + 34, y + 1, { width: INN - 104, lineBreak: false });
     doc.font('Helvetica').fontSize(isCompact ? 5.5 : 6.5).text(pdfSafe(`Ph: ${settings.support_phone || '7984626447'}`), P + 34, y + (isCompact ? 11 : 13), { width: INN - 104, lineBreak: false });
 
     const payBoxW = 66;
@@ -883,7 +890,8 @@ async function generateShippingLabelPdfBuffer(entries = []) {
 
     doc.moveTo(P, footerTop - 3).lineTo(W - P, footerTop - 3).lineWidth(0.7).stroke('#000000');
     const addrBoxW = INN - qrPt * 2 - 14;
-    doc.font('Helvetica').fontSize(5.5).text(pdfSafe(`Return: ${settings.return_address || settings.warehouse_address || ''}`), P + 2, footerTop + 2, { width: addrBoxW });
+    const pdfRetAddr = String(settings.return_address || settings.warehouse_address || '').replace(/Shri\s*Ram\s*Clothings?|NOREN\s*Fashion|NOREN/gi, 'Dwarkesh Clothing & Shoes');
+    doc.font('Helvetica').fontSize(5.5).text(pdfSafe(`Return: ${pdfRetAddr}`), P + 2, footerTop + 2, { width: addrBoxW });
 
     const qr1X = W - P - qrPt * 2 - 6;
     const qr2X = W - P - qrPt - 1;

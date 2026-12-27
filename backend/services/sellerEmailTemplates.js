@@ -12,49 +12,50 @@ const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL              || 'support@dwarkes
 
 // ─── Shared primitives ───────────────────────────────────────────────────────
 
-const LOGO_LIGHT_URL = 'http://localhost:5173/logo-light.png';
+const LOGO_LIGHT_URL = process.env.BRAND_LOGO_LIGHT_URL || 'https://dwarkesh-clothing-shoes.onrender.com/logo-light.png';
 
 const header = () => `
-<div style="background:#1e1b18;padding:26px 32px;text-align:center;border-bottom:2px solid #c9a96e">
-  <img src="${LOGO_LIGHT_URL}" alt="Dwarkesh Clothing & Shoes" style="height:54px;width:auto;max-width:220px;display:block;margin:0 auto 10px" />
-  <div style="font-size:9px;letter-spacing:0.28em;color:#c9a96e;text-transform:uppercase">Seller Portal</div>
+<div style="background:#0F2A47;padding:26px 32px;text-align:center;border-bottom:2px solid #B89347">
+  <img src="${LOGO_LIGHT_URL}" alt="Dwarkesh Clothing & Shoes" style="height:60px;width:60px;border-radius:8px;display:block;margin:0 auto 10px" />
+  <div style="font-family:Georgia,serif;font-size:19px;font-weight:700;letter-spacing:0.12em;color:#F5F1E8;margin-bottom:4px">DWARKESH</div>
+  <div style="font-size:9px;letter-spacing:0.28em;color:#D4B46A;text-transform:uppercase">Clothing &amp; Shoes &nbsp;|&nbsp; Seller Portal</div>
 </div>`;
 
 const footer = () => `
-<div style="padding:20px 32px 24px;text-align:center;border-top:1px solid #e6e0d8;background:#f5f0e8;margin-top:8px">
-  <p style="color:#1e1b18;font-size:11px;font-weight:600;letter-spacing:0.06em;margin:0">&copy; ${YEAR} Dwarkesh Clothing & Shoes. All Rights Reserved.</p>
-  <p style="color:#6d665c;font-size:10px;margin:6px 0 0">Seller support: <a href="mailto:${SUPPORT_EMAIL}" style="color:#8f6e33;text-decoration:none;font-weight:600">${SUPPORT_EMAIL}</a></p>
-  <p style="color:#8a8275;font-size:10px;margin:4px 0 0">Operation Partner: Dinesh Global Enterprises Private Limited</p>
-  <p style="color:#6d665c;font-size:10px;margin:6px 0 0"><a href="${SELLER_SITE}" style="color:#8f6e33;text-decoration:none">Go to Seller Portal →</a></p>
+<div style="padding:20px 32px 24px;text-align:center;border-top:1px solid #DDD4C2;background:#F5F1E8;margin-top:8px">
+  <p style="color:#0F2A47;font-size:11px;font-weight:600;letter-spacing:0.06em;margin:0">&copy; ${YEAR} DWARKESH CLOTHING &amp; SHOES. All Rights Reserved.</p>
+  <p style="color:#5A6472;font-size:10px;margin:6px 0 0">Seller support: <a href="mailto:${SUPPORT_EMAIL}" style="color:#8E6E2F;text-decoration:none;font-weight:600">${SUPPORT_EMAIL}</a></p>
+  <p style="color:#6B7280;font-size:10px;margin:4px 0 0">Operation Partner: Dinesh Global Enterprises Private Limited</p>
+  <p style="color:#5A6472;font-size:10px;margin:6px 0 0"><a href="${SELLER_SITE}" style="color:#8E6E2F;text-decoration:none">Go to Seller Portal →</a></p>
 </div>`;
 
 const wrap = (bodyHtml) => `
-<div style="font-family:'Inter',Arial,sans-serif;max-width:560px;margin:auto;background:#faf9f7;padding:0">
+<div style="font-family:'Inter',Arial,sans-serif;max-width:560px;margin:auto;background:#FAF8F3;padding:0">
   ${header()}
-  <div style="padding:36px 40px 28px;border:1px solid #e6e0d8;border-top:none">${bodyHtml}</div>
+  <div style="padding:36px 40px 28px;border:1px solid #DDD4C2;border-top:none">${bodyHtml}</div>
   ${footer()}
 </div>`;
 
-const badge  = (label, color = '#c9a96e') =>
+const badge  = (label, color = '#B89347') =>
   `<p style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:${color};margin:0 0 12px">${label}</p>`;
 const h2     = (text) =>
-  `<h2 style="font-family:Georgia,serif;font-size:22px;font-weight:600;color:#1a1a18;margin:0 0 18px">${text}</h2>`;
+  `<h2 style="font-family:Georgia,serif;font-size:22px;font-weight:600;color:#0F2A47;margin:0 0 18px">${text}</h2>`;
 const para   = (text) =>
-  `<p style="color:#5a5750;line-height:1.8;font-size:14px;margin-bottom:18px">${text}</p>`;
+  `<p style="color:#3E4C5E;line-height:1.8;font-size:14px;margin-bottom:18px">${text}</p>`;
 const infoBox = (rows) => `
-<div style="background:#f5f0e8;padding:18px 22px;margin-bottom:22px;border-radius:2px">
+<div style="background:#F5F1E8;padding:18px 22px;margin-bottom:22px;border-radius:4px;border:1px solid #DDD4C2">
   <table style="width:100%;font-size:13px;border-collapse:collapse">
     ${rows.map(([l, v]) => `<tr>
-      <td style="color:#9e9a94;padding:5px 0;width:42%;vertical-align:top">${l}</td>
-      <td style="color:#1a1a18;font-weight:500;padding:5px 0">${v}</td>
+      <td style="color:#6B7280;padding:5px 0;width:42%;vertical-align:top">${l}</td>
+      <td style="color:#0F2A47;font-weight:500;padding:5px 0">${v}</td>
     </tr>`).join('')}
   </table>
 </div>`;
 const btn    = (text, url) =>
-  `<a href="${url}" style="display:inline-block;background:#1a1a18;color:#faf9f7;padding:13px 32px;text-decoration:none;font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:20px">${text}</a>`;
-const alertBox = (text, color = '#c9a96e') =>
-  `<div style="border-left:3px solid ${color};padding:12px 18px;background:#faf7f2;margin-bottom:20px;font-size:13px;color:#5a5750;line-height:1.7">${text}</div>`;
-const divider = () => `<div style="height:1px;background:#e6e0d8;margin:22px 0"></div>`;
+  `<a href="${url}" style="display:inline-block;background:#0F2A47;color:#F5F1E8;padding:13px 32px;text-decoration:none;font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;border-bottom:2px solid #B89347;margin-bottom:20px">${text}</a>`;
+const alertBox = (text, color = '#B89347') =>
+  `<div style="border-left:3px solid ${color};padding:12px 18px;background:#F5F1E8;margin-bottom:20px;font-size:13px;color:#3E4C5E;line-height:1.7">${text}</div>`;
+const divider = () => `<div style="height:1px;background:#DDD4C2;margin:22px 0"></div>`;
 
 // ─── 1. Welcome — Seller Account Created ─────────────────────────────────────
 const sellerWelcome = (name, email) => wrap(`
@@ -333,7 +334,7 @@ const sellerProductRemoved = (name, productTitle, reason, caseRef) => wrap(`
     ['Product',      productTitle],
     ['Action',       'Removed from Marketplace'],
     ['Effective',    new Date().toLocaleDateString('en-IN', { dateStyle: 'long' })],
-    ['Case Ref.',    caseRef || `SRC-${Date.now().toString(36).toUpperCase()}`],
+    ['Case Ref.',    caseRef || `DWK-${Date.now().toString(36).toUpperCase()}`],
     ['Handled By',  'Dwarkesh Clothing & Shoes Marketplace Compliance Team'],
   ])}
   ${divider()}

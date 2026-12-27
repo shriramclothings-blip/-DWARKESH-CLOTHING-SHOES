@@ -373,8 +373,8 @@ const masterWrap = ({
               <table width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
                   <td valign="middle">
-                    <img src="https://res.cloudinary.com/dhrrfafxm/image/upload/v1797316793/dwarkesh-clothing/branding/logo-dark-official.png" alt="Dwarkesh Clothing & Shoes" style="height:36px;width:auto;max-width:160px;display:inline-block;vertical-align:middle;" />
-                    <span style="display:inline-block;margin-left:10px;padding:2px 8px;border-radius:6px;background:#f5f0e8;color:#6d665c;font-size:10px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;vertical-align:middle;">Logistics</span>
+                    <img src="https://dwarkesh-clothing-shoes.onrender.com/logo-dark.png" alt="Dwarkesh Clothing & Shoes" style="height:36px;width:36px;border-radius:6px;display:inline-block;vertical-align:middle;" />
+                    <span style="display:inline-block;margin-left:10px;padding:2px 8px;border-radius:6px;background:#F5F1E8;color:#0F2A47;border:1px solid #DDD4C2;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;vertical-align:middle;">DWARKESH &bull; Logistics</span>
                   </td>
                   <td align="right" valign="middle" style="font-size:11px;color:#6b7280;line-height:1.35;">
                     <span style="color:#9ca3af;">Need Help?</span><br />
@@ -387,7 +387,7 @@ const masterWrap = ({
 
           <!-- EDITORIAL DARK HERO -->
           <tr>
-            <td class="hero-pad" style="background-color:#121316;padding:32px 28px;">
+            <td class="hero-pad" style="background-color:#0F2A47;padding:32px 28px;border-bottom:3px solid #B89347;">
               <table width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
                 <tr class="stack-row">
                   <td class="stack-col" valign="top" style="width:${heroMeta.length ? '60%' : '100%'};padding-right:${heroMeta.length ? '18px' : '0'};">
@@ -439,10 +439,10 @@ const masterWrap = ({
               <table width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
                 <tr class="stack-row">
                   <td class="stack-col" valign="top" style="width:36%;padding-right:16px;">
-                    <div style="font-size:16px;font-weight:800;letter-spacing:-0.02em;color:#1e1b18;">DWARKESH CLOTHING & SHOES</div>
-                    <div style="font-size:12px;color:#6b7280;margin-top:3px;font-style:italic;">Style | Comfort | Confidence</div>
-                    <div style="font-size:11px;color:#9ca3af;margin-top:10px;line-height:1.5;">
-                      Operations Partner: Dinesh Global Enterprises Private Limited<br />www.dwarkeshclothing.in
+                    <div style="font-size:16px;font-weight:800;letter-spacing:-0.02em;color:#0F2A47;">DWARKESH CLOTHING &amp; SHOES</div>
+                    <div style="font-size:12px;color:#8E6E2F;margin-top:3px;font-style:italic;">Style | Comfort | Confidence</div>
+                    <div style="font-size:11px;color:#6B7280;margin-top:10px;line-height:1.5;">
+                      Operation Partner: Dinesh Global Enterprises Private Limited<br />www.dwarkeshclothing.in
                     </div>
                   </td>
                   <td class="stack-col mobile-mt" valign="top" style="width:32%;padding-right:16px;">

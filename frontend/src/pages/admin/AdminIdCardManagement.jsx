@@ -137,7 +137,7 @@ export default function AdminIdCardManagement() {
       const url = URL.createObjectURL(res.data);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `shri-ram-id-cards-sheet-${Date.now()}.pdf`;
+      a.download = `dwarkesh-id-cards-sheet-${Date.now()}.pdf`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -194,7 +194,7 @@ export default function AdminIdCardManagement() {
       const url = URL.createObjectURL(res.data);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `shri-ram-id-report.${format}`;
+      a.download = `dwarkesh-id-report.${format}`;
       document.body.appendChild(a);
       a.click();
       a.remove();

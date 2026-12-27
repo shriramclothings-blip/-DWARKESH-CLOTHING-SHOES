@@ -113,7 +113,7 @@ export default function EmployeePrivilegesSection({ privilege, onRefresh }) {
       const blobUrl = URL.createObjectURL(res.data);
       const a = document.createElement('a');
       a.href = blobUrl;
-      a.download = `${card.card_number || 'shri-ram-id'}.pdf`;
+      a.download = `${card.card_number || 'dwarkesh-id'}.pdf`;
       document.body.appendChild(a);
       a.click();
       a.remove();

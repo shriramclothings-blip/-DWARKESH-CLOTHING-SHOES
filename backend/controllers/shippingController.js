@@ -1074,7 +1074,7 @@ const downloadBulkLabelPdf = async (req, res) => {
 
     const pdfBuf = await LabelSvc.generateShippingLabelPdfBuffer(entries);
     res.setHeader('Content-Type', 'application/pdf');
-    res.setHeader('Content-Disposition', `attachment; filename="SRC-Shipping-Labels-Batch-${Date.now()}.pdf"`);
+    res.setHeader('Content-Disposition', `attachment; filename="DWARKESH-Shipping-Labels-Batch-${Date.now()}.pdf"`);
     res.send(pdfBuf);
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });

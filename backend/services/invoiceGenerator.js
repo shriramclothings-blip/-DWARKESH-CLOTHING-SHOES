@@ -156,13 +156,13 @@ const getCompanySettings = async () => {
       return {
         ...defaults,
         ...row,
-        company_name:    (!row.company_name || /noren/i.test(row.company_name)) ? defaults.company_name : row.company_name,
+        company_name:    (!row.company_name || /noren|shri[\s._-]*ram/i.test(row.company_name)) ? defaults.company_name : row.company_name,
         company_tagline: (!row.company_tagline || /trends|silence|timeless|lifestyle/i.test(row.company_tagline)) ? defaults.company_tagline : row.company_tagline,
         address:         (!row.address || /noren|surat/i.test(row.address)) ? defaults.address : row.address,
         phone:           (!row.phone) ? defaults.phone : row.phone,
-        email:           (!row.email || /noren/i.test(row.email)) ? defaults.email : row.email,
-        website:         (!row.website || /noren/i.test(row.website)) ? defaults.website : row.website,
-        invoice_footer:  (!row.invoice_footer || /noren/i.test(row.invoice_footer)) ? defaults.invoice_footer : row.invoice_footer,
+        email:           (!row.email || /noren|shri[\s._-]*ram/i.test(row.email)) ? defaults.email : row.email,
+        website:         (!row.website || /noren|shri[\s._-]*ram/i.test(row.website)) ? defaults.website : row.website,
+        invoice_footer:  (!row.invoice_footer || /noren|shri[\s._-]*ram/i.test(row.invoice_footer)) ? defaults.invoice_footer : row.invoice_footer,
       };
     }
   } catch { /* table may not exist yet */ }

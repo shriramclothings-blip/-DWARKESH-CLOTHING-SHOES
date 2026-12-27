@@ -3,14 +3,14 @@
 ## Architecture
 
 ```
-support.norenfashion.shop  (this app — React SPA)
+support.dwarkeshclothing.in  (this app — React SPA)
           ↓
 https://your-backend.onrender.com/api/support/*
           ↓
 Existing Neon PostgreSQL Database
 ```
 
-The support portal uses the **exact same backend and database** as `norenfashion.shop`.
+The support portal uses the **exact same backend and database** as `dwarkeshclothing.in`.
 No second backend. No duplicate data.
 
 ---
@@ -28,8 +28,8 @@ No second backend. No duplicate data.
 Copy `.env.example` to `.env` and fill in:
 
 ```env
-VITE_API_URL=https://your-noren-backend.onrender.com
-VITE_SOCKET_URL=https://your-noren-backend.onrender.com
+VITE_API_URL=https://dwarkesh-clothing-shoes.onrender.com
+VITE_SOCKET_URL=https://dwarkesh-clothing-shoes.onrender.com
 VITE_PORTAL_NAME=Dwarkesh Support Portal
 ```
 
@@ -42,7 +42,7 @@ VITE_PORTAL_NAME=Dwarkesh Support Portal
 In your backend `.env`, add the support portal URL to `FRONTEND_URL`:
 
 ```env
-FRONTEND_URL=https://norenfashion.shop,https://support.norenfashion.shop
+FRONTEND_URL=https://dwarkeshclothing.in,https://support.dwarkeshclothing.in
 ```
 
 The backend already supports comma-separated origins.
@@ -90,7 +90,7 @@ Output goes to `dist/`.
 ```nginx
 server {
     listen 443 ssl;
-    server_name support.norenfashion.shop;
+    server_name support.dwarkeshclothing.in;
 
     root /var/www/support-portal/dist;
     index index.html;
@@ -121,7 +121,7 @@ Customer accounts are automatically blocked.
 
 To create a support portal user, promote them in the main admin panel or database:
 ```sql
-UPDATE src_users SET role = 'admin' WHERE email = 'agent@norenfashion.shop';
+UPDATE src_users SET role = 'admin' WHERE email = 'agent@dwarkeshclothing.in';
 ```
 
 ---

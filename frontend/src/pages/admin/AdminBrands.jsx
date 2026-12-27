@@ -136,7 +136,7 @@ export default function AdminBrands() {
             </div>
             <div>
               <label style={{ display: 'block', marginBottom: 6, fontSize: 11, fontWeight: 700, color: '#6b7280' }}>Slug</label>
-              <input value={form.slug} onChange={(e) => changeField('slug', e.target.value)} style={inputStyle} placeholder="shri-ram" />
+              <input value={form.slug} onChange={(e) => changeField('slug', e.target.value)} style={inputStyle} placeholder="dwarkesh" />
             </div>
           </div>
 
