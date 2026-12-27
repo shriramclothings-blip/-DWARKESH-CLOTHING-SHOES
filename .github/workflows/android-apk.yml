@@ -139,7 +139,7 @@ jobs:
           PAYLOAD=$(python3 -c "import json, os; print(json.dumps({
             'version_name': '1.0.${{ github.run_number }}',
             'version_code': int('${{ github.run_number }}'),
-            'release_number': 'SRC-MOB-${{ github.run_number }}',
+            'release_number': 'DWK-MOB-${{ github.run_number }}',
             'github_tag': '$TAG',
             'commit_sha': '${{ github.sha }}',
             'apk_url': '$APK_URL',

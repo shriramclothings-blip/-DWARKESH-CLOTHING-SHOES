@@ -141,6 +141,16 @@ services:
       - key: D1_MCP_URL
         sync: false
 
+      # GitHub Releases Sync (for POS & Android auto-updates)
+      - key: GITHUB_REPO
+        value: shriramclothings-blip/-DWARKESH-CLOTHING-SHOES
+      - key: GITHUB_POS_REPO
+        value: shriramclothings-blip/-DWARKESH-CLOTHING-SHOES
+      - key: GITHUB_MOBILE_REPO
+        value: shriramclothings-blip/-DWARKESH-CLOTHING-SHOES
+      - key: GITHUB_TOKEN
+        sync: false
+
       # AI & WhatsApp
       - key: GROQ_API_KEY
         sync: false

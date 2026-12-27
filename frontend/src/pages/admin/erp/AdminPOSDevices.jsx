@@ -183,7 +183,7 @@ export default function AdminPOSDevices({ initialTab = 'devices', initialFilter 
       setDetailData(res.data);
       setDetailTab('specs');
       setRenameVal(d?.device_name || '');
-      setReqUpdateVer(d?.required_update_version || distribution?.releases?.[0]?.version || '1.0.12');
+      setReqUpdateVer(d?.required_update_version || distribution?.releases?.[0]?.version || '1.0.13');
       setAssignForm({
         store_id: d?.store_id ? String(d.store_id) : '',
         counter_id: d?.counter_id ? String(d.counter_id) : '',
@@ -751,7 +751,7 @@ export default function AdminPOSDevices({ initialTab = 'devices', initialFilter 
                   <tr key={r.id} style={{ borderBottom: '1px solid #E2E8F0' }}>
                     <td style={{ padding: 10 }}>
                       <div style={{ fontWeight: 800 }}>v{r.version}</div>
-                      <div style={{ fontSize: 11, color: '#64748B', fontFamily: 'monospace' }}>{r.release_number || `SRC-REL-${r.id}`}</div>
+                      <div style={{ fontSize: 11, color: '#64748B', fontFamily: 'monospace' }}>{r.release_number || `DWK-REL-${r.id}`}</div>
                     </td>
                     <td style={{ padding: 10 }}>
                       <select

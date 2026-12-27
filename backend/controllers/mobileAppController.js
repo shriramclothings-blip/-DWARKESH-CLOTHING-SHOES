@@ -2182,9 +2182,14 @@ const getMobileGithubRepo = () =>
 const syncMobileReleasesWithGitHub = async () => {
   const axios = require('axios');
   const repo = getMobileGithubRepo();
+  const ghToken = process.env.GITHUB_TOKEN || process.env.GH_RELEASE_TOKEN || '';
   const gh = await axios.get(`https://api.github.com/repos/${repo}/releases?per_page=15`, {
     timeout: 8000,
-    headers: { 'User-Agent': 'DwarkeshClothing-Backend', Accept: 'application/vnd.github+json' },
+    headers: {
+      'User-Agent': 'DwarkeshClothing-Backend',
+      Accept: 'application/vnd.github+json',
+      ...(ghToken ? { Authorization: `Bearer ${ghToken}` } : {}),
+    },
   });
   const synced = [];
   for (const r of gh.data || []) {

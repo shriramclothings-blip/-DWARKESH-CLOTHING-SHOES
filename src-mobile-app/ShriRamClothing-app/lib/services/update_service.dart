@@ -34,7 +34,7 @@ class AppReleaseInfo {
   factory AppReleaseInfo.fromJson(Map<String, dynamic> j) => AppReleaseInfo(
         versionName: (j['versionName'] ?? j['version_name'] ?? '1.0.0').toString(),
         versionCode: int.tryParse('${j['versionCode'] ?? j['version_code'] ?? 1}') ?? 1,
-        releaseNumber: (j['releaseNumber'] ?? j['release_number'] ?? 'SRC-MOB-0001').toString(),
+        releaseNumber: (j['releaseNumber'] ?? j['release_number'] ?? 'DWK-MOB-0001').toString(),
         tag: (j['tag'] ?? '').toString(),
         apkUrl: (j['apkUrl'] ?? j['apk_url'] ?? '').toString(),
         sha256: (j['sha256'] ?? '').toString(),

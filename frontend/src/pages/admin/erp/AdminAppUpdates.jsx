@@ -53,8 +53,23 @@ export default function AdminAppUpdates() {
         api.get('/pos/enterprise/releases'),
         api.get('/mobile/releases/history'),
       ]);
-      if (posRes.status === 'fulfilled') setPosReleases(posRes.value.data?.releases || []);
-      if (mobRes.status === 'fulfilled') setMobileReleases(mobRes.value.data?.releases || []);
+      if (posRes.status === 'fulfilled') {
+        const cleanPos = (posRes.value.data?.releases || []).filter((r) =>
+          r.is_active !== false &&
+          r.rollout_stage !== 'disabled' &&
+          !/shri-ram-clothing-2\.0\.1|ShriRamClothings/i.test(r.installer_url || '') &&
+          !/^SRC-REL-/i.test(r.release_number || '')
+        );
+        setPosReleases(cleanPos);
+      }
+      if (mobRes.status === 'fulfilled') {
+        const cleanMob = (mobRes.value.data?.releases || []).filter((r) =>
+          r.is_active !== false &&
+          !/shri-ram-clothing-2\.0\.1|ShriRamClothings/i.test(r.apk_url || '') &&
+          !/^SRC-MOB-/i.test(r.release_number || '')
+        );
+        setMobileReleases(cleanMob);
+      }
     } finally {
       setLoading(false);
     }
@@ -202,6 +217,8 @@ export default function AdminAppUpdates() {
           </div>
 
           <div style={{ background: '#FAF8F3', border: '1px solid #ECE6D9', borderRadius: 8, padding: 12, fontSize: 12, color: '#3E4C5E', marginBottom: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+            <div><strong>Source Version:</strong> v1.0.13</div>
+            <div><strong>Latest Published:</strong> {latestPos ? `v${latestPos.version}` : 'Pending build'}</div>
             <div><strong>Release:</strong> {latestPos?.release_number || '—'}</div>
             <div><strong>Size:</strong> {fmtBytes(latestPos?.file_size_bytes)}</div>
             <div><strong>Downloads:</strong> {latestPos?.download_count ?? 0}</div>
@@ -267,6 +284,8 @@ export default function AdminAppUpdates() {
           </div>
 
           <div style={{ background: '#FAF8F3', border: '1px solid #ECE6D9', borderRadius: 8, padding: 12, fontSize: 12, color: '#3E4C5E', marginBottom: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+            <div><strong>Source Version:</strong> v1.0.0+2</div>
+            <div><strong>Latest Published:</strong> {latestMob ? `v${latestMob.version_name}` : 'Pending build'}</div>
             <div><strong>Release:</strong> {latestMob?.release_number || '—'}</div>
             <div><strong>Size:</strong> {fmtBytes(latestMob?.file_size_bytes)}</div>
             <div><strong>Mandatory:</strong> {latestMob?.is_mandatory ? 'Yes' : 'Optional'}</div>

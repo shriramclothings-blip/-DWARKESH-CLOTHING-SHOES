@@ -46,7 +46,7 @@ jobs:
           # Existing POS releases reached 1.0.12 before this workflow (run #1 built 1.0.1), so offset run_number by +11 (run #2 -> 1.0.13, run #3 -> 1.0.14...)
           $patchNum = [Math]::Max($pkgPatch, 11 + $runNum)
           $version = "$major.$minor.$patchNum"
-          $relNum = "SRC-REL-$('{0:D4}' -f $patchNum)"
+          $relNum = "DWK-REL-$('{0:D4}' -f $patchNum)"
           $tag = "pos-v$version"
           "VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append
           "RELEASE_NUMBER=$relNum" | Out-File -FilePath $env:GITHUB_ENV -Append

@@ -1460,6 +1460,7 @@ const RELEASE_DIR = path.join(__dirname, '..', '..', 'desktop-pos', 'release');
 let _lastGitHubSyncAt = 0;
 
 function fetchHttpsText(urlStr, extraHeaders = {}, redirectsLeft = 4) {
+  const ghToken = process.env.GITHUB_TOKEN || process.env.GH_RELEASE_TOKEN || '';
   return new Promise((resolve, reject) => {
     const u = new URL(urlStr);
     const req = https.get(
@@ -1469,6 +1470,7 @@ function fetchHttpsText(urlStr, extraHeaders = {}, redirectsLeft = 4) {
         headers: {
           'User-Agent': 'DwarkeshPOS-Updater/1.0',
           Accept: 'application/vnd.github+json',
+          ...(ghToken && u.hostname === 'api.github.com' ? { Authorization: `Bearer ${ghToken}` } : {}),
           ...extraHeaders,
         },
         timeout: 10000,
