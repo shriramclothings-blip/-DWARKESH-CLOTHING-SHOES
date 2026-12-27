@@ -40,8 +40,8 @@ Edit `config.js` with your details:
 ```javascript
 module.exports = {
   BACKEND_URL: 'http://localhost:5000',
-  AUTH_EMAIL: 'admin@norenfashion.in',
-  AUTH_PASSWORD: 'Noren@Admin2024',
+  AUTH_EMAIL: 'admin@dwarkeshclothing.in',
+  AUTH_PASSWORD: 'CHANGE_ME_SET_ADMIN_PASSWORD',
   
   // CUSTOMIZE YOUR BRANDING HERE ↓
   BRANDING: {
@@ -115,7 +115,7 @@ await wa.sendOTP('7984626447', otp);
 
 **Output message:**
 ```
-Your OTP for NOREN Fashion is: 123456
+Your OTP for Dwarkesh Clothing & Shoes is: 123456
 
 Valid for 10 minutes. Do not share with anyone.
 ```
@@ -138,9 +138,9 @@ await wa.sendOrderConfirmation('7984626447', {
 Order ID: ORD-2024-001
 Amount: ₹2999
 
-Thank you for shopping with NOREN Fashion!
+Thank you for shopping with Dwarkesh Clothing & Shoes!
 
-Track: https://www.norenfastion.shop/orders/ORD-2024-001
+Track: https://www.dwarkeshclothing.in/orders/ORD-2024-001
 ```
 
 ### 3. Shipping Update
@@ -163,7 +163,7 @@ Order ID: ORD-2024-001
 Tracking: DELH123456789
 Expected Delivery: 20 Oct 2026
 
-NOREN Fashion
+Dwarkesh Clothing & Shoes
 ```
 
 ### 4. Custom Branded Message
@@ -182,7 +182,7 @@ await wa.sendBrandedMessage(
 Thank you for your purchase! Your order will arrive soon.
 
 ---
-NOREN Fashion
+Dwarkesh Clothing & Shoes
 +917984626447
 ```
 
@@ -431,6 +431,6 @@ BACKEND_URL: 'http://localhost:5000'
 
 ---
 
-**Made with ❤️ by NOREN Fashion**
+**Made with ❤️ by Dwarkesh Clothing & Shoes**
 
 *Copy-paste ready for ANY project!*

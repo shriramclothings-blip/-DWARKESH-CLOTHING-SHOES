@@ -142,8 +142,8 @@ const getCompanySettings = async () => {
     company_tagline: 'STYLE | COMFORT | CONFIDENCE',
     address:         'Silver Square Link, Near Sravan Choukdi, Bharuch, Gujarat - 392001',
     phone:           '+91 79846 26447',
-    email:           'support@shriramclothings.in',
-    website:         'www.shriramclothings.in',
+    email:           'support@dwarkeshclothing.in',
+    website:         'www.dwarkeshclothing.in',
     invoice_footer:  'Thank you for shopping with Dwarkesh Clothing & Shoes!',
     gstin:           null,
     pan:             null,
@@ -337,9 +337,9 @@ const generateInvoicePDF = async (orderId) => {
   const inX     = sepX + 14;     // x = 290
   const inW     = W - PAD - inX; // 269 pt wide
   const addrStr = pdfSafe(co.address, 'Silver Square Link, Near Sravan Choukdi, Bharuch, Gujarat - 392001');
-  const coEmail = pdfSafe(co.email, 'support@shriramclothings.in');
+  const coEmail = pdfSafe(co.email, 'support@dwarkeshclothing.in');
   const coPhone = pdfSafe(co.phone, '+91 79846 26447');
-  const coWeb   = pdfSafe(co.website, 'www.shriramclothings.in');
+  const coWeb   = pdfSafe(co.website, 'www.dwarkeshclothing.in');
   const coGstin = pdfSafe(co.gstin, '');
 
   const addrTextH = measureH(doc, addrStr, 'Helvetica', 7.2, inW, 1.5);
@@ -386,7 +386,7 @@ const generateInvoicePDF = async (orderId) => {
   // Right company & management partner block (x = 290 .. 559)
   let iy = topPad;
   doc.font('Helvetica-Bold').fontSize(7.6).fillColor('#F5F1E8');
-  put(doc, 'Managed by: Dinesh Global Enterprise Pvt. Ltd.', inX, iy, { width: inW });
+  put(doc, 'Operation Partner: Dinesh Global Enterprises Private Limited', inX, iy, { width: inW });
   iy += 13;
 
   doc.font('Helvetica').fontSize(7.2).fillColor('#D7D2C6');
@@ -804,7 +804,7 @@ const generateInvoicePDF = async (orderId) => {
   doc.font('Helvetica').fontSize(7.6).fillColor('#8C6D46');
   put(doc, '- TEAM DWARKESH CLOTHING & SHOES -', closeX, termsStartY + 22, { width: closeW, align: 'right' });
   doc.font('Helvetica').fontSize(6.5).fillColor('#8A8275');
-  put(doc, 'Tech & Ops: Dinesh Global Enterprise Pvt. Ltd.', closeX, termsStartY + 34, { width: closeW, align: 'right' });
+  put(doc, 'Tech & Ops: Dinesh Global Enterprises Private Limited', closeX, termsStartY + 34, { width: closeW, align: 'right' });
 
   const endRuleY = Math.max(y + 6, termsStartY + 48);
   hline(doc, endRuleY, PAD, W - PAD, 1, '#1E1B18');

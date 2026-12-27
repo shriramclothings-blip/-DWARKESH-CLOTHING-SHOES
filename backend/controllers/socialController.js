@@ -1043,7 +1043,7 @@ const uploadMedia = async (req, res) => {
           const { cloudinary } = require('../config/cloudinary');
           const result = await cloudinary.uploader.upload(file.path, {
             resource_type: isVideo ? 'video' : 'auto',
-            folder: 'noren-social',
+            folder: 'dwarkesh-social',
           });
           if (result && result.secure_url) {
             fileUrl = result.secure_url;
@@ -1411,7 +1411,7 @@ const getHorizontalVideos = async (req, res) => {
           views_count: 1540,
           created_at: new Date().toISOString(),
           author_name: 'Dwarkesh Clothing & Shoes Official',
-          author_username: 'shriramclothings_official',
+          author_username: 'dwarkeshclothing_official',
           author_avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400',
           author_verified: true,
           media: [
@@ -1438,7 +1438,7 @@ const getHorizontalVideos = async (req, res) => {
         views_count: 920,
         created_at: new Date().toISOString(),
         author_name: 'Dwarkesh Clothing & Shoes Connect',
-        author_username: 'shriramclothings',
+        author_username: 'dwarkeshclothing',
         author_avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400',
         author_verified: true,
         media: [

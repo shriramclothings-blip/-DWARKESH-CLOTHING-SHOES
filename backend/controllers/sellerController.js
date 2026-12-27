@@ -16,7 +16,7 @@ const generateOTP = () => Math.floor(100000 + Math.random() * 900000).toString()
 const otpEmailHtml = (otp) => `
 <div style="font-family:'Inter',Arial,sans-serif;max-width:520px;margin:auto;background:#faf9f7;padding:0">
   <div style="background:#1e1b18;padding:24px 36px;text-align:center;border-bottom:2px solid #c9a96e">
-    <img src="https://res.cloudinary.com/dhrrfafxm/image/upload/v1797316793/shriram-clothings/branding/logo-light-official.png" alt="Dwarkesh Clothing & Shoes" style="height:52px;width:auto;max-width:220px;display:block;margin:0 auto 8px" />
+    <img src="http://localhost:5173/logo-light.png" alt="Dwarkesh Clothing & Shoes" style="height:52px;width:auto;max-width:220px;display:block;margin:0 auto 8px" />
     <div style="font-size:8px;letter-spacing:0.28em;color:#c9a96e;text-transform:uppercase">Seller Portal</div>
   </div>
   <div style="padding:36px 40px 28px;border:1px solid #e6e0d8;border-top:none">
@@ -121,7 +121,7 @@ const registerSeller = async (req, res) => {
     ).catch(() => {});
 
     // Notify admin
-    sendMail(process.env.ADMIN_EMAIL || 'supportnoren1@gmail.com', 'New Seller Registered – Dwarkesh Clothing & Shoes',
+    sendMail(process.env.ADMIN_EMAIL || 'support@dwarkeshclothing.in', 'New Seller Registered – Dwarkesh Clothing & Shoes',
       `<p>A new seller has registered: <b>${brand_name || req.user.name}</b> (${req.user.email}). Please review their application in the Admin Panel → Seller Management.</p>`
     ).catch(() => {});
 
@@ -210,7 +210,7 @@ const submitKYC = async (req, res) => {
       sellerKYCSubmitted(req.user.name)
     ).catch(() => {});
 
-    sendMail(process.env.ADMIN_EMAIL || 'supportnoren1@gmail.com', 'KYC Submitted – Seller Review Required',
+    sendMail(process.env.ADMIN_EMAIL || 'support@dwarkeshclothing.in', 'KYC Submitted – Seller Review Required',
       `<p>Seller <b>${req.user.email}</b> has submitted KYC documents for review. Please review in Admin Panel → Seller Management → KYC.</p>`
     ).catch(() => {});
 
@@ -490,7 +490,7 @@ const submitProductForReview = async (req, res) => {
       sellerProductSubmitted(req.user.name, prod.rows[0].title)
     ).catch(() => {});
 
-    sendMail(process.env.ADMIN_EMAIL || 'supportnoren1@gmail.com', 'New Seller Product Pending Review – Dwarkesh Clothing & Shoes',
+    sendMail(process.env.ADMIN_EMAIL || 'support@dwarkeshclothing.in', 'New Seller Product Pending Review – Dwarkesh Clothing & Shoes',
       `<p>Seller product "<b>${prod.rows[0].title}</b>" has been submitted for review. Review in Admin Panel → Seller Products.</p>`
     ).catch(() => {});
 

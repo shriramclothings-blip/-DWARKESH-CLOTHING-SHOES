@@ -1,5 +1,5 @@
 -- ═══════════════════════════════════════════════════════════════════════════════
--- NOREN SHIPMENT & LOGISTICS MANAGEMENT PORTAL - DATABASE SCHEMA
+-- DWARKESH SHIPMENT & LOGISTICS MANAGEMENT PORTAL - DATABASE SCHEMA
 -- Migration: 010_create_shipment_portal_tables.sql
 -- Description: Complete database schema for enterprise shipment management
 -- ═══════════════════════════════════════════════════════════════════════════════

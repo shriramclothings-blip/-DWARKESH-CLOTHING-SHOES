@@ -114,7 +114,7 @@ export default function PublicIdVerify() {
                       <img src={emp.photo_url} alt={emp.full_name} className="w-full h-full object-cover" />
                     ) : (
                       <span className="text-xl font-extrabold text-[#C9A96E]">
-                        {String(emp.full_name || 'SR').slice(0, 2).toUpperCase()}
+                        {String(emp.full_name || 'DW').slice(0, 2).toUpperCase()}
                       </span>
                     )}
                   </div>

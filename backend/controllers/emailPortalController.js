@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * NOREN EMAIL PORTAL - Main Controller
+ * Dwarkesh EMAIL PORTAL - Main Controller
  * Handles templates, drafts, sent emails, and inbox functionality
  */
 

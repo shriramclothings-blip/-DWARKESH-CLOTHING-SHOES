@@ -1,5 +1,5 @@
 /**
- * NOREN Fulfillment Routes  –  /api/fulfillment
+ * Dwarkesh Fulfillment Routes  –  /api/fulfillment
  * ─────────────────────────────────────────────────────────────────────────────
  * All routes require authentication.
  * Admin/super_admin required for mutation endpoints.

@@ -1,6 +1,6 @@
-# NOREN Email Portal
+# Dwarkesh Email Portal
 
-Professional email marketing and operations portal for NOREN Fashion.
+Professional email marketing and operations portal for Dwarkesh Clothing & Shoes.
 
 ## Features
 
@@ -70,7 +70,7 @@ Create `.env.local` file in the root directory:
 VITE_API_URL=http://localhost:3001/api
 VITE_EMAIL_API_URL=http://localhost:3001/api/email
 VITE_SITE_URL=http://localhost:5177
-VITE_APP_NAME=NOREN Email Portal (Dev)
+VITE_APP_NAME=Dwarkesh Email Portal (Dev)
 VITE_APP_VERSION=1.0.0-dev
 ```
 
@@ -112,7 +112,7 @@ src/
 
 ## API Integration
 
-The frontend integrates with NOREN backend API:
+The frontend integrates with DWARKESH backend API:
 
 ### Backend Endpoints Used
 
@@ -320,7 +320,7 @@ Set these in your deployment platform:
 
 ## License
 
-Copyright © 2024 NOREN Fashion. All rights reserved.
+Copyright © 2024 Dwarkesh Clothing & Shoes. All rights reserved.
 
 ## Support
 
@@ -328,4 +328,4 @@ For support, contact the development team or create an issue in the repository.
 
 ---
 
-**Built with ❤️ by the NOREN Team**
+**Built with ❤️ by the Dwarkesh Team**

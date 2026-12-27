@@ -40,12 +40,12 @@ const envOrigins = (process.env.FRONTEND_URL || '')
 
 const allowedOrigins = [
   ...envOrigins,
-  'https://www.shriramclothings.in',
-  'https://shriramclothings.in',
-  'https://seller.shriramclothings.in',
-  'https://support.shriramclothings.in',
-  'https://shipment.shriramclothings.in',
-  'https://email.shriramclothings.in',
+  'https://www.dwarkeshclothing.in',
+  'https://dwarkeshclothing.in',
+  'https://seller.dwarkeshclothing.in',
+  'https://support.dwarkeshclothing.in',
+  'https://shipment.dwarkeshclothing.in',
+  'https://email.dwarkeshclothing.in',
   'http://localhost:5173',
   'http://localhost:5174',
   'http://localhost:5175',
@@ -61,7 +61,7 @@ app.use(cors({
     if (!origin) return cb(null, true); // allow server-to-server / curl
     const o = normalizeOrigin(origin);
     if (allowedOrigins.includes(o)) return cb(null, true);
-    if (/\.shriramclothings\.in$/.test(o)) return cb(null, true);
+    if (/\.dwarkeshclothing\.in$/.test(o)) return cb(null, true);
     if (/\.vercel\.app$/.test(o)) return cb(null, true);
     if (/\.onrender\.com$/.test(o)) return cb(null, true);
     if (process.env.NODE_ENV !== 'production') return cb(null, true);
@@ -295,8 +295,8 @@ let _sitemapIndexCache  = null;
 const { getPublicSiteUrl, getPublicBackendUrl } = require('./utils/publicUrls');
 
 // ── LOCKED production URLs — localhost NEVER appears in sitemaps or OG tags ───
-const PRODUCTION_SITE_URL    = 'https://shriramclothings.in';
-const PRODUCTION_SELLER_URL  = 'https://seller.shriramclothings.in';
+const PRODUCTION_SITE_URL    = 'https://dwarkeshclothing.in';
+const PRODUCTION_SELLER_URL  = 'https://seller.dwarkeshclothing.in';
 const PRODUCTION_BACKEND_URL = (process.env.BACKEND_URL || process.env.PUBLIC_BACKEND_URL || `http://localhost:${process.env.PORT || 5000}`).trim().replace(/\/$/, '');
 
 const isProd      = process.env.NODE_ENV === 'production';
@@ -460,7 +460,7 @@ app.locals.clearSitemapCache = () => {
 
 // ── Sitemap cache flush (admin use: GET /sitemap-refresh?secret=YOUR_SECRET) ─
 app.get('/sitemap-refresh', (req, res) => {
-  const secret = process.env.SITEMAP_REFRESH_SECRET || 'shriram-sitemap-refresh';
+  const secret = process.env.SITEMAP_REFRESH_SECRET || 'dwarkesh-sitemap-refresh';
   if (req.query.secret !== secret) return res.status(403).json({ error: 'Forbidden' });
   app.locals.clearSitemapCache();
   console.log('[sitemap] Cache manually flushed');
@@ -653,7 +653,7 @@ Sitemap: ${API_BACKEND}/sitemap-images.xml
 Sitemap: ${API_BACKEND}/sitemap-seller.xml
 
 # Main Website
-# https://www.shriramclothings.in
+# https://www.dwarkeshclothing.in
 `;
   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=86400');
@@ -1016,7 +1016,7 @@ httpServer.listen(PORT, '0.0.0.0', () => {
       origin: (origin, cb) => {
         if (!origin) return cb(null, true);
         const o = (origin || '').trim().replace(/\/+$/, '');
-        if (/localhost/.test(o) || /\.shriramclothings\.in$/.test(o) || /\.vercel\.app$/.test(o) || /\.onrender\.com$/.test(o)) return cb(null, true);
+        if (/localhost/.test(o) || /\.dwarkeshclothing\.in$/.test(o) || /\.vercel\.app$/.test(o) || /\.onrender\.com$/.test(o)) return cb(null, true);
         const envOrigins = (process.env.FRONTEND_URL || '').split(',').map(s => s.trim().replace(/\/+$/, '')).filter(Boolean);
         if (envOrigins.includes(o)) return cb(null, true);
         if (process.env.NODE_ENV !== 'production') return cb(null, true);

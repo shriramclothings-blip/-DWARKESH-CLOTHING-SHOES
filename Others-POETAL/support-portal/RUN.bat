@@ -1,10 +1,10 @@
 @echo off
-title Shri Ram Clothings Support Portal
+title Dwarkesh Clothing & Shoes Support Portal
 color 0A
 
 echo.
 echo  ============================================
-echo   Shri Ram Clothings Support Portal - Starting...
+echo   Dwarkesh Clothing & Shoes Support Portal - Starting...
 echo  ============================================
 echo.
 

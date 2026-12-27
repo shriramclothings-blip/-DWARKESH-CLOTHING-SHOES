@@ -32,7 +32,7 @@ for (const item of requiredFiles) {
 const envPath = path.join(__dirname, '..', '.env.production');
 if (fs.existsSync(envPath)) {
   const envText = fs.readFileSync(envPath, 'utf8');
-  if (/shri-ram-clothing-2-0-1\.onrender\.com/i.test(envText)) {
+  if (/dwarkesh-clothing-shoes-2-0-1\.onrender\.com/i.test(envText)) {
     console.error('ERROR: .env.production still references the old Render backend URL!');
     process.exit(1);
   }

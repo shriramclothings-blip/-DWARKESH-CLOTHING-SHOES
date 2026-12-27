@@ -100,8 +100,8 @@ WA_SUPPORT_PHONE=+917984626447
     console.log('   • Step 3: Send test message\n');
 
     console.log('🔐 Default Admin Credentials:');
-    console.log('   Email: admin@norenfashion.in');
-    console.log('   Password: Noren@Admin2024\n');
+    console.log('   Email: admin@dwarkeshclothing.in');
+    console.log('   Password: CHANGE_ME_SET_ADMIN_PASSWORD\n');
 
     console.log('📱 What Works Automatically:');
     console.log('   ✅ Order confirmations (every order)');

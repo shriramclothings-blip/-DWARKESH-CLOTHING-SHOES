@@ -9,11 +9,11 @@
  * callers must handle the case where redis commands fail or isRedisReady()
  * returns false.
  *
- * Key-prefix convention:  noren:<module>:<identifier>
- *   e.g.  noren:rl:127.0.0.1          → rate limit counter
- *         noren:geo:1.2.3.4            → geo-ip cache
- *         noren:cache:products:all     → query result cache
- *         noren:loginblock             → login block state
+ * Key-prefix convention:  dwarkesh:<module>:<identifier>
+ *   e.g.  dwarkesh:rl:127.0.0.1          → rate limit counter
+ *         dwarkesh:geo:1.2.3.4            → geo-ip cache
+ *         dwarkesh:cache:products:all     → query result cache
+ *         dwarkesh:loginblock             → login block state
  */
 const Redis = require('ioredis');
 

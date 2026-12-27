@@ -393,7 +393,7 @@ const exportAnalytics = async (req, res) => {
     XLSX.utils.book_append_sheet(wb, makeSheet(dailyResult.rows), '7. Daily Revenue');
 
     // ── Build & send ──────────────────────────────────────────────────────────
-    const fileName = `shriram-export-${type}-${new Date().toISOString().slice(0,10)}.xlsx`;
+    const fileName = `dwarkesh-export-${type}-${new Date().toISOString().slice(0,10)}.xlsx`;
     const buffer = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' });
     res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     res.setHeader('Content-Disposition', `attachment; filename="${fileName}"`);

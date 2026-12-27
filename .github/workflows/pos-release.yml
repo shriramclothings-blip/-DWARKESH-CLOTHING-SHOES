@@ -1,4 +1,4 @@
-name: Build & Publish Shri Ram Clothings POS
+name: Build & Publish Dwarkesh Clothing & Shoes POS
 
 on:
   push:
@@ -12,7 +12,7 @@ on:
       release_notes:
         description: 'Release notes for this POS update'
         required: false
-        default: 'Automated Shri Ram Clothings POS release build'
+        default: 'Automated Dwarkesh Clothing & Shoes POS release build'
 
 permissions:
   contents: write
@@ -68,8 +68,8 @@ jobs:
         id: yml
         shell: pwsh
         run: |
-          $setupName = "ShriRamClothings-POS-Setup-$($env:VERSION)-x64.exe"
-          $portableName = "ShriRamClothings-POS-Portable-$($env:VERSION)-x64.exe"
+          $setupName = "DwarkeshPOS-Setup-$($env:VERSION)-x64.exe"
+          $portableName = "DwarkeshPOS-Portable-$($env:VERSION)-x64.exe"
           $setupPath = "desktop-pos/release/$setupName"
           if (-not (Test-Path $setupPath)) { throw "Missing built setup executable: $setupPath" }
           $size = (Get-Item $setupPath).Length
@@ -85,9 +85,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.TAG }}
-          name: Shri Ram Clothings POS v${{ env.VERSION }} (${{ env.RELEASE_NUMBER }})
+          name: Dwarkesh Clothing & Shoes POS v${{ env.VERSION }} (${{ env.RELEASE_NUMBER }})
           body: |
-            Automated build for **Shri Ram Clothings POS** v${{ env.VERSION }} (`${{ env.RELEASE_NUMBER }}`)
+            Automated build for **Dwarkesh Clothing & Shoes POS** v${{ env.VERSION }} (`${{ env.RELEASE_NUMBER }}`)
             - Commit: `${{ github.sha }}`
             - Installers: Setup EXE + Portable EXE + Electron auto-update `latest.yml`
           files: |
@@ -98,7 +98,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Register new release on Shri Ram Clothings Website Backend
+      - name: Register new release on Dwarkesh Clothing & Shoes Website Backend
         shell: pwsh
         run: |
           $repo = "${{ github.repository }}"

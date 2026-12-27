@@ -11,7 +11,7 @@
  *     never fails.
  *
  * Both sitemap.xml and sitemap-images.xml are written to dist/.
- * Both sitemaps use https://shriramclothings.in (no www) so Google Search
+ * Both sitemaps use https://dwarkeshclothing.in (no www) so Google Search
  * Console accepts them under the exact property URL you registered.
  */
 
@@ -24,8 +24,8 @@ const DIST  = join(__dir, '..', 'dist');
 
 // ── LOCKED URLs ──────────────────────────────────────────────────────────────
 // SITE must match the exact property URL in Google Search Console.
-// If you registered "https://shriramclothings.in" (no www) use that.
-// If you registered "https://www.shriramclothings.in" change it here.
+// If you registered "https://dwarkeshclothing.in" (no www) use that.
+// If you registered "https://www.dwarkeshclothing.in" change it here.
 const SITE    = (process.env.SITE_URL || 'http://localhost:5173').replace(/\/+$/, '');
 const BACKEND = (process.env.BACKEND_URL || process.env.PUBLIC_BACKEND_URL || 'http://localhost:5000').replace(/\/+$/, '');
 
@@ -120,9 +120,9 @@ function wrapUrlset(entries) {
 // ── Static-only sitemaps (fallback) ──────────────────────────────────────────
 function buildStaticMain() {
   const homeImages = [
-    { url: `${SITE}/og-image.jpg`,   title: 'Shri Ram Clothings - Wear the Elegance', caption: 'Official Shri Ram Clothings store for Men and Women in India' },
-    { url: `${SITE}/logo-light.png`, title: 'Shri Ram Clothings Official Logo',       caption: 'Official emblem of Shri Ram Clothings' },
-    { url: `${SITE}/logo.png`,       title: 'Shri Ram Clothings Logo',                 caption: 'Official logo of Shri Ram Clothings' },
+    { url: `${SITE}/og-image.jpg`,   title: 'Dwarkesh Clothing & Shoes - Wear the Elegance', caption: 'Official Dwarkesh Clothing & Shoes store for Men and Women in India' },
+    { url: `${SITE}/logo-light.png`, title: 'Dwarkesh Clothing & Shoes Official Logo',       caption: 'Official emblem of Dwarkesh Clothing & Shoes' },
+    { url: `${SITE}/logo.png`,       title: 'Dwarkesh Clothing & Shoes Logo',                 caption: 'Official logo of Dwarkesh Clothing & Shoes' },
   ];
   return wrapUrlset(
     STATIC_PAGES.map(r => urlEntry({
@@ -140,9 +140,9 @@ function buildStaticImages() {
     urlEntry({
       loc: `${SITE}/`,
       images: [
-        { url: `${SITE}/og-image.jpg`,   title: 'Shri Ram Clothings',            caption: 'Flagship fashion store for Men & Women' },
-        { url: `${SITE}/logo-light.png`, title: 'Shri Ram Clothings Official Logo', caption: 'Official brand logo' },
-        { url: `${SITE}/logo.png`,       title: 'Shri Ram Clothings Badge Logo',   caption: 'Official badge logo' },
+        { url: `${SITE}/og-image.jpg`,   title: 'Dwarkesh Clothing & Shoes',            caption: 'Flagship fashion store for Men & Women' },
+        { url: `${SITE}/logo-light.png`, title: 'Dwarkesh Clothing & Shoes Official Logo', caption: 'Official brand logo' },
+        { url: `${SITE}/logo.png`,       title: 'Dwarkesh Clothing & Shoes Badge Logo',   caption: 'Official badge logo' },
       ],
     }),
   ]);
@@ -156,7 +156,7 @@ async function fetchText(url, timeoutMs = 25000) {
     const t = setTimeout(() => ctrl.abort(), timeoutMs);
     const res = await fetch(url, {
       signal: ctrl.signal,
-      headers: { 'User-Agent': 'SitamapBot/3.0 (shriramclothings.in build)' },
+      headers: { 'User-Agent': 'SitamapBot/3.0 (dwarkeshclothing.in build)' },
     });
     clearTimeout(t);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -176,7 +176,7 @@ async function fetchProducts() {
     const t = setTimeout(() => ctrl.abort(), 30000);
     const res = await fetch(url, {
       signal: ctrl.signal,
-      headers: { 'User-Agent': 'SitemapBot/3.0 (shriramclothings.in build)' },
+      headers: { 'User-Agent': 'SitemapBot/3.0 (dwarkeshclothing.in build)' },
     });
     clearTimeout(t);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -208,8 +208,8 @@ function buildProductEntries(products) {
       .slice(0, 10)
       .map((i, idx) => ({
         url:     https(i.url || i),
-        title:   `${p.title} – ${gender} ${cat} | Shri Ram Clothings${idx > 0 ? ` (Photo ${idx + 1})` : ''}`,
-        caption: `${p.title} by Shri Ram Clothings – ${gender} ${cat}${p.description ? '. ' + p.description.slice(0, 100).replace(/\s+/g, ' ').trim() : ''}`,
+        title:   `${p.title} – ${gender} ${cat} | Dwarkesh Clothing & Shoes${idx > 0 ? ` (Photo ${idx + 1})` : ''}`,
+        caption: `${p.title} by Dwarkesh Clothing & Shoes – ${gender} ${cat}${p.description ? '. ' + p.description.slice(0, 100).replace(/\s+/g, ' ').trim() : ''}`,
       }));
 
     return urlEntry({
@@ -227,9 +227,9 @@ function buildImageEntries(products) {
   const homeEntry = urlEntry({
     loc: `${SITE}/`,
     images: [
-      { url: `${SITE}/og-image.jpg`,   title: 'Shri Ram Clothings',               caption: 'Premium fashion store for Men & Women in India' },
-      { url: `${SITE}/logo-light.png`, title: 'Shri Ram Clothings Official Logo', caption: 'Official brand emblem' },
-      { url: `${SITE}/logo.png`,       title: 'Shri Ram Clothings Logo',          caption: 'Official brand logo' },
+      { url: `${SITE}/og-image.jpg`,   title: 'Dwarkesh Clothing & Shoes',               caption: 'Premium fashion store for Men & Women in India' },
+      { url: `${SITE}/logo-light.png`, title: 'Dwarkesh Clothing & Shoes Official Logo', caption: 'Official brand emblem' },
+      { url: `${SITE}/logo.png`,       title: 'Dwarkesh Clothing & Shoes Logo',          caption: 'Official brand logo' },
     ],
   });
 
@@ -250,8 +250,8 @@ function buildImageEntries(products) {
         .slice(0, 10)
         .map((i, idx) => ({
           url:     https(i.url || i),
-          title:   `${p.title} – ${gender} ${cat} | Shri Ram Clothings${idx > 0 ? ` (Photo ${idx + 1})` : ''}`,
-          caption: `${p.title} by Shri Ram Clothings – ${gender} ${cat}`,
+          title:   `${p.title} – ${gender} ${cat} | Dwarkesh Clothing & Shoes${idx > 0 ? ` (Photo ${idx + 1})` : ''}`,
+          caption: `${p.title} by Dwarkesh Clothing & Shoes – ${gender} ${cat}`,
         }));
 
       return urlEntry({ loc: `${SITE}/product/${p.id}`, images });
@@ -276,18 +276,18 @@ async function run() {
   ]);
 
   // ── 2. If backend returned valid XML with correct domain → use it directly
-  //       BUT rewrite any remaining www.shriramclothings.in → shriramclothings.in
+  //       BUT rewrite any remaining www.dwarkeshclothing.in → dwarkeshclothing.in
   //       so the URLs match our SITE constant exactly.
   const normalise = xml =>
     xml
-      .replace(/https:\/\/www\.shriramclothings\.in/g, SITE)
-      .replace(/http:\/\/www\.shriramclothings\.in/g,  SITE)
-      .replace(/http:\/\/shriramclothings\.in/g,       SITE);
+      .replace(/https:\/\/www\.dwarkeshclothing\.in/g, SITE)
+      .replace(/http:\/\/www\.dwarkeshclothing\.in/g,  SITE)
+      .replace(/http:\/\/dwarkeshclothing\.in/g,       SITE);
 
   let wroteMain   = false;
   let wroteImages = false;
 
-  if (backendMain && backendMain.includes('<urlset') && backendMain.includes('shriramclothings.in')) {
+  if (backendMain && backendMain.includes('<urlset') && backendMain.includes('dwarkeshclothing.in')) {
     const xml   = normalise(backendMain);
     const count = (xml.match(/<url>/g) || []).length;
     writeFileSync(join(DIST, 'sitemap.xml'), xml, 'utf8');
@@ -316,8 +316,8 @@ async function run() {
           changefreq: r.changefreq,
           priority:   r.priority,
           images:     r.path === '/' ? [
-            { url: `${SITE}/og-image.jpg`,   title: 'Shri Ram Clothings - Wear the Elegance' },
-            { url: `${SITE}/logo-light.png`, title: 'Shri Ram Clothings Official Logo' },
+            { url: `${SITE}/og-image.jpg`,   title: 'Dwarkesh Clothing & Shoes - Wear the Elegance' },
+            { url: `${SITE}/logo-light.png`, title: 'Dwarkesh Clothing & Shoes Official Logo' },
           ] : [],
         }));
         const productEntries = buildProductEntries(products);
@@ -360,8 +360,8 @@ async function run() {
   console.log(`[sitemap]   ${SITE}/sitemap-images.xml`);
   console.log(`[sitemap]   ${SITE}/sitemap_index.xml`);
   console.log('[sitemap] Submit these to Google Search Console:');
-  console.log(`[sitemap]   https://shriramclothings.in/sitemap.xml`);
-  console.log(`[sitemap]   https://shriramclothings.in/sitemap-images.xml`);
+  console.log(`[sitemap]   https://dwarkeshclothing.in/sitemap.xml`);
+  console.log(`[sitemap]   https://dwarkeshclothing.in/sitemap-images.xml`);
   console.log('[sitemap] ════════════════════════════════════════════\n');
 }
 

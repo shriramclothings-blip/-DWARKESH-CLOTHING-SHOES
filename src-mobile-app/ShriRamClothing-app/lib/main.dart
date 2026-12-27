@@ -24,7 +24,7 @@ Future<void> main() async {
   await NotificationService.initStartup();
   await ApiClient.restoreSession();
 
-  runApp(const ShriRamAdminApp());
+  runApp(const DwarkeshAdminApp());
 
   if (ApiClient.isAuthenticated) {
     NotificationService.ensureFirebaseRegistered();
@@ -33,8 +33,8 @@ Future<void> main() async {
   }
 }
 
-class ShriRamAdminApp extends StatelessWidget {
-  const ShriRamAdminApp({super.key});
+class DwarkeshAdminApp extends StatelessWidget {
+  const DwarkeshAdminApp({super.key});
 
   @override
   Widget build(BuildContext context) {

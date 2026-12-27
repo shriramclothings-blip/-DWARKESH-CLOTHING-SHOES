@@ -104,7 +104,7 @@ function GeneralSettings() {
       </div>
       <div>
         <label className="label">Support Email (shown to customers)</label>
-        <input className="input" type="email" value={v.support_email || 'support@shriramclothings.in'} onChange={e => set('support_email', e.target.value)} />
+        <input className="input" type="email" value={v.support_email || 'support@dwarkeshclothing.in'} onChange={e => set('support_email', e.target.value)} />
       </div>
       <div>
         <label className="label">Timezone</label>
@@ -212,7 +212,7 @@ function EmailSettings() {
 
       <div>
         <label className="label">Reply-To Address</label>
-        <input className="input" type="email" value={v.reply_to || 'support@shriramclothings.in'} onChange={e => set('reply_to', e.target.value)} />
+        <input className="input" type="email" value={v.reply_to || 'support@dwarkeshclothing.in'} onChange={e => set('reply_to', e.target.value)} />
       </div>
 
       <div>
@@ -220,7 +220,7 @@ function EmailSettings() {
         <textarea
           className="input resize-none text-xs"
           rows={4}
-          value={v.signature || 'Dwarkesh Clothing & Shoes Customer Support\nsupport@shriramclothings.in\n\nShri Ram Clothings — Style | Comfort | Confidence'}
+          value={v.signature || 'Dwarkesh Clothing & Shoes Customer Support\nsupport@dwarkeshclothing.in\n\nDwarkesh Clothing & Shoes — Style | Comfort | Confidence'}
           onChange={e => set('signature', e.target.value)}
         />
       </div>

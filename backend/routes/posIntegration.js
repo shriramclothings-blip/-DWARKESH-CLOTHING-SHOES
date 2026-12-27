@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * VENDEXA RetailOS™ × NOREN — POS Integration Routes
+ * DWARKESH CLOTHING & SHOES — POS Integration Routes
  *
  * Mount points (registered in server.js):
  *   /api/erp/pos/integration   — authenticated staff/device routes

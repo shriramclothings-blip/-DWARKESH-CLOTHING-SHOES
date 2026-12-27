@@ -87,7 +87,7 @@ async function createCustomTemplateExample() {
       '7984626447',
       {
         customerName: 'John',
-        businessName: 'Shri Ram Clothings',
+        businessName: 'Dwarkesh Clothing & Shoes',
         promoCode: 'WELCOME10'
       }
     );

@@ -49,7 +49,7 @@ function createLimiter({
       req.socket?.remoteAddress ||
       'unknown';
 
-    const redisKey = `noren:rl:${windowSec}:${ip}`;
+    const redisKey = `dwarkesh:rl:${windowSec}:${ip}`;
 
     // ── Try Redis path ────────────────────────────────────────────────────────
     const redisCount = await withRedis(async (r) => {

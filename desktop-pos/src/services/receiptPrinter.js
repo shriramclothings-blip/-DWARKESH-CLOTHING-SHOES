@@ -16,7 +16,7 @@ export function buildThermalReceiptHtml({ sale, order, items, settings, cashierN
     settings?.active_counter_name ||
     (activeDev?.counter_name ? (activeDev.counter_code ? `${activeDev.counter_code} — ${activeDev.counter_name}` : activeDev.counter_name) : '') ||
     'Main Billing Counter';
-  const partner = company.legal_partner || 'Managed by Dinesh Global Enterprise Private Limited';
+  const partner = company.legal_partner || 'Operation Partner: Dinesh Global Enterprises Private Limited';
   const fallbackCoAddr = [company.address_line1 || company.address, company.address_line2, company.city, company.state, company.pincode]
     .filter(Boolean)
     .join(', ');
@@ -129,7 +129,7 @@ export function buildThermalReceiptHtml({ sale, order, items, settings, cashierN
   <div class="center" style="font-size:9.5px;color:#444;">
     <div>Thank you for shopping at Dwarkesh Clothing & Shoes!</div>
     <div>${escapeHtml(settings?.return_policy_note || 'No Return / No Exchanges unless approved under store policy with original tags & invoice.')}</div>
-    <div style="margin-top:3px;">www.shriramclothings.in</div>
+    <div style="margin-top:3px;">www.dwarkeshclothing.in</div>
   </div>
 </body>
 </html>`;

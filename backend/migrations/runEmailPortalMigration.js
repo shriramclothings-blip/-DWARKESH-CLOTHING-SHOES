@@ -6,7 +6,7 @@
  * Usage: node runEmailPortalMigration.js
  * 
  * This script creates all necessary database tables for the
- * NOREN Email Operations & Marketing Portal
+ * Dwarkesh Email Operations & Marketing Portal
  */
 
 require('dotenv').config();
@@ -19,7 +19,7 @@ const MIGRATION_PATH = path.join(__dirname, MIGRATION_FILE);
 
 async function runEmailPortalMigration() {
   console.log('╔════════════════════════════════════════════════════════════╗');
-  console.log('║   NOREN EMAIL PORTAL - DATABASE MIGRATION                 ║');
+  console.log('║   Dwarkesh EMAIL PORTAL - DATABASE MIGRATION                 ║');
   console.log('╚════════════════════════════════════════════════════════════╝\n');
 
   try {

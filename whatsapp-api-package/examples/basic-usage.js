@@ -20,7 +20,7 @@ async function sendSimpleMessage() {
     // Send message
     const result = await wa.sendMessage(
       '7984626447', // Phone number
-      'Hello! This is a test message from Shri Ram Clothings.' // Message
+      'Hello! This is a test message from Dwarkesh Clothing & Shoes.' // Message
     );
     
     console.log('✅ Message sent:', result);

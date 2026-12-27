@@ -1,8 +1,8 @@
-# 🚀 NOREN WhatsApp API - Copy-Paste Ready
+# 🚀 DWARKESH WhatsApp API - Copy-Paste Ready
 
 **Plug-and-play WhatsApp messaging for any project!**
 
-This package connects to your NOREN backend and provides a simple, powerful API for WhatsApp messaging. Just copy this folder into any project and you're ready to send messages!
+This package connects to your DWARKESH backend and provides a simple, powerful API for WhatsApp messaging. Just copy this folder into any project and you're ready to send messages!
 
 ---
 
@@ -45,8 +45,8 @@ module.exports = {
   BACKEND_URL: 'http://localhost:5000',
   
   // Your credentials
-  AUTH_EMAIL: 'admin@norenfashion.in',
-  AUTH_PASSWORD: 'Noren@Admin2024',
+  AUTH_EMAIL: 'admin@dwarkeshclothing.in',
+  AUTH_PASSWORD: 'CHANGE_ME_SET_ADMIN_PASSWORD',
   
   // Your branding (customize this!)
   BRANDING: {
@@ -292,8 +292,8 @@ const wa = new WhatsAppAPI({
 
 ```javascript
 // In config.js
-AUTH_EMAIL: 'admin@norenfashion.in',
-AUTH_PASSWORD: 'Noren@Admin2024'
+AUTH_EMAIL: 'admin@dwarkeshclothing.in',
+AUTH_PASSWORD: 'CHANGE_ME_SET_ADMIN_PASSWORD'
 ```
 
 ---
@@ -433,9 +433,9 @@ BACKEND_URL: 'https://correct-backend-url.com'
 ## 📞 Support
 
 - **Backend API:** http://localhost:5000
-- **Business:** NOREN Fashion
+- **Business:** Dwarkesh Clothing & Shoes
 - **Phone:** +917984626447
-- **Email:** supportnoren1@gmail.com
+- **Email:** support@dwarkeshclothing.in
 
 ---
 
@@ -503,6 +503,6 @@ MIT License - Feel free to use in any project!
 
 ---
 
-**Made with ❤️ by NOREN Fashion**
+**Made with ❤️ by Dwarkesh Clothing & Shoes**
 
 *Copy-paste ready WhatsApp API for developers*

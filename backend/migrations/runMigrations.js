@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Migration Runner for Noren Messaging
+ * Migration Runner for Dwarkesh Messaging
  * 
  * Usage: node runMigrations.js
  * 
@@ -32,7 +32,7 @@ const MIGRATIONS = [
 ];
 
 async function runMigrations() {
-  console.log('🚀 Starting Noren Messaging Database Migrations...\n');
+  console.log('🚀 Starting Dwarkesh Messaging Database Migrations...\n');
 
   let successCount = 0;
   let failedCount = 0;

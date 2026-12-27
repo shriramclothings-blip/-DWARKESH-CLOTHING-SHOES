@@ -14,14 +14,14 @@ const DEFAULTS = {
   seo_keywords: 'Dwarkesh Clothing & Shoes, premium menswear India, men shirts, men t-shirts, men ethnic wear, kurta sets for men, Bharuch fashion store',
   footer_description: 'Dwarkesh Clothing & Shoes brings together timeless tailoring and contemporary menswear. Wear the elegance with style, comfort, and confidence.',
   footer_phone: '+91 79846 26447',
-  footer_email: 'support@shriramclothings.in',
+  footer_email: 'support@dwarkeshclothing.in',
   footer_whatsapp: '917984626447',
   footer_address: 'Silver Square Link, Near Sravan Choukdi, Bharuch, Gujarat - 392001, India',
   footer_maps_url: 'https://maps.google.com/?q=Silver+Square+Link+Near+Sravan+Choukdi+Bharuch+Gujarat+392001',
   footer_hours: 'Mon - Sat: 10:00 AM to 7:00 PM',
-  footer_instagram: 'https://www.instagram.com/shriramclothings',
-  footer_facebook: 'https://www.facebook.com/shriramclothings',
-  footer_youtube: 'https://www.youtube.com/@shriramclothings',
+  footer_instagram: 'https://www.instagram.com/dwarkeshclothing',
+  footer_facebook: 'https://www.facebook.com/dwarkeshclothing',
+  footer_youtube: 'https://www.youtube.com/@dwarkeshclothing',
 };
 
 const DEFAULT_SEGMENTS = [

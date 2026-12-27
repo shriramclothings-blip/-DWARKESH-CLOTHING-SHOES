@@ -12,7 +12,7 @@ const { CloudinaryStorage } = require('multer-storage-cloudinary');
 
 const infPhotoStorage = new CloudinaryStorage({
   cloudinary,
-  params: { folder: 'noren/influencers', allowed_formats: ['jpg','jpeg','png','webp'], transformation: [{ width: 400, height: 400, crop: 'fill', quality: 'auto' }] },
+  params: { folder: 'dwarkesh/influencers', allowed_formats: ['jpg','jpeg','png','webp'], transformation: [{ width: 400, height: 400, crop: 'fill', quality: 'auto' }] },
 });
 const upload = multer({ storage: infPhotoStorage, limits: { fileSize: 5 * 1024 * 1024 } });
 
@@ -20,7 +20,7 @@ const upload = multer({ storage: infPhotoStorage, limits: { fileSize: 5 * 1024 *
 const upiQrStorage = new CloudinaryStorage({
   cloudinary,
   params: {
-    folder: 'noren/influencer-upi-qr',
+    folder: 'dwarkesh/influencer-upi-qr',
     allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
     // No crop/resize — QR codes must stay pixel-perfect
     transformation: [{ quality: 'auto:best', fetch_format: 'png' }],

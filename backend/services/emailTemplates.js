@@ -8,7 +8,7 @@ const { getPublicSiteUrl } = require('../utils/publicUrls');
 
 const YEAR = new Date().getFullYear();
 const SITE = getPublicSiteUrl();
-const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL || 'support@shriramclothings.in';
+const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL || 'support@dwarkeshclothing.in';
 
 const LOGO_LIGHT_URL = process.env.BRAND_LOGO_LIGHT_URL || `${SITE}/logo-light.png`;
 
@@ -23,7 +23,7 @@ const footer = (unsubscribeNote = '') => `
 <div style="padding:22px 32px 26px;text-align:center;border-top:1px solid #DDD4C2;background:#F5F1E8;margin-top:8px">
   <p style="color:#0F2A47;font-size:11px;font-weight:600;letter-spacing:0.06em;margin:0">&copy; ${YEAR} DWARKESH CLOTHING &amp; SHOES. All Rights Reserved.</p>
   <p style="color:#5A6472;font-size:10px;margin:6px 0 0">Questions? Contact us at <a href="mailto:${SUPPORT_EMAIL}" style="color:#8E6E2F;text-decoration:none;font-weight:600">${SUPPORT_EMAIL}</a> &bull; <a href="${SITE}" style="color:#8E6E2F;text-decoration:none">${SITE.replace(/^https?:\/\//, '')}</a></p>
-  <p style="color:#6B7280;font-size:10px;margin:6px 0 0">Managed by Dinesh Global Enterprise Private Limited</p>
+  <p style="color:#6B7280;font-size:10px;margin:6px 0 0">Operation Partner: Dinesh Global Enterprises Private Limited</p>
   ${unsubscribeNote ? `<p style="color:#6B7280;font-size:10px;margin:4px 0 0">${unsubscribeNote}</p>` : ''}
 </div>`;
 
@@ -312,10 +312,10 @@ module.exports = {
     <p style="font-family:Georgia,serif;font-size:13px;color:#c9a96e;letter-spacing:0.18em;margin:0 0 12px;font-style:italic;">Wear The Elegance.</p>
     <p style="font-size:11px;color:#d6d0c8;letter-spacing:0.06em;margin:0 0 8px;">&copy; ${YEAR} Dwarkesh Clothing & Shoes. All Rights Reserved.</p>
     <p style="font-size:11px;color:#9e9a94;margin:0 0 16px;">
-      Technology &amp; Operations Partner: <span style="color:#c9a96e;">Dinesh Global Enterprise Private Limited</span>
+      Technology &amp; Operations Partner: <span style="color:#c9a96e;">Dinesh Global Enterprises Private Limited</span>
     </p>
     <p style="font-size:10px;color:#9e9a94;margin:0;line-height:1.7;">
-      You received this because you subscribed at www.shriramclothings.in<br />
+      You received this because you subscribed at www.dwarkeshclothing.in<br />
       To unsubscribe, reply with &ldquo;UNSUBSCRIBE&rdquo; or email
       <a href="mailto:${SUPPORT_EMAIL}" style="color:#c9a96e;text-decoration:none;">${SUPPORT_EMAIL}</a>
     </p>

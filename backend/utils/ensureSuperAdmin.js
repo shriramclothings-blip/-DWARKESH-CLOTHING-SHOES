@@ -9,8 +9,8 @@ const { pool } = require('../config/db');
 
 async function ensureSuperAdmin() {
     try {
-        const adminEmail    = process.env.ADMIN_EMAIL    || 'admin@shriramclothings.in';
-        const adminPassword = process.env.ADMIN_PASSWORD || 'Noren@Admin2024';
+        const adminEmail    = process.env.ADMIN_EMAIL    || 'admin@dwarkeshclothing.in';
+        const adminPassword = process.env.ADMIN_PASSWORD || 'CHANGE_ME_SET_ADMIN_PASSWORD';
         const adminName     = process.env.ADMIN_NAME     || 'Dwarkesh Clothing & Shoes Admin';
 
         const hashedPassword = await bcrypt.hash(adminPassword, 10);

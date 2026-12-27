@@ -1,4 +1,4 @@
-# Shri Ram Clothing's Mobile Admin App — Deployment, Secrets, Rollback & User Guide
+# Dwarkesh Clothing & Shoes Mobile Admin App — Deployment, Secrets, Rollback & User Guide
 
 ## 1. Deployment Steps (Backend + Firebase + Signed Android APK)
 
@@ -13,7 +13,7 @@
 ### B. Firebase Push Setup (Required for Background & Closed-App Alerts)
 1. Open [Firebase Console](https://console.firebase.google.com/) and create/open your project.
 2. Add an **Android App** with exact package name:
-   `com.shriramclothing.shri_ram_clothing`
+   `com.dwarkeshclothing.admin`
 3. Download **`google-services.json`** and encode it to base64 (or keep raw JSON) for GitHub Actions secret **`FIREBASE_GOOGLE_SERVICES_JSON`**.
    - Never commit `google-services.json` to Git (blocked by `.gitignore`).
 4. In Firebase Console → **Project Settings → Service accounts → Generate new private key**, download the JSON and save it to Render as `FIREBASE_SERVICE_ACCOUNT_JSON`.
@@ -21,10 +21,10 @@
 ### C. Signed Release APK (GitHub Actions CI)
 1. A permanent 4096-bit RSA release keystore was generated outside this repository. Move and back up the keystore files from:
    `C:\Users\MAYUR\.gemini\antigravity\brain\dc5e1c6d-57cf-4863-801a-463d71e98d14\scratch\signing\`
-   (specifically `shriram-release.jks` and `GITHUB_SIGNING_SECRETS.txt`).
+   (specifically `dwarkesh-release.jks` and `GITHUB_SIGNING_SECRETS.txt`).
 2. Add the repository secrets in **GitHub → Repository Settings → Secrets and variables → Actions** (see Section 2).
-3. Push to `main` (or open **GitHub → Actions → Build & Sign Shri Ram Clothing's Android APK → Run workflow**).
-4. Download the artifact **`shriram-clothings-admin-apk`** (`app-release.apk`) and install it on Android phones. Because `applicationId` (`com.shriramclothing.shri_ram_clothing`) and the keystore remain fixed, future updates install smoothly over the existing app without losing login or alert channel settings.
+3. Push to `main` (or open **GitHub → Actions → Build & Sign Dwarkesh Clothing & Shoes Android APK → Run workflow**).
+4. Download the artifact **`dwarkesh-clothing-admin-apk`** (`app-release.apk`) and install it on Android phones. Because `applicationId` (`com.dwarkeshclothing.admin`) and the keystore remain fixed, future updates install smoothly over the existing app without losing login or alert channel settings.
 
 ---
 
@@ -34,14 +34,14 @@
 |---|---|---|
 | `FIREBASE_SERVICE_ACCOUNT_JSON` | Render Backend Env Vars | Authorizes backend FCM HTTP v1 push notifications |
 | `FIREBASE_GOOGLE_SERVICES_JSON` | GitHub Actions Secret (or local untracked `android/app/google-services.json`) | Connects Android APK to your Firebase project |
-| `ANDROID_KEYSTORE_BASE64` | GitHub Actions Secret + Offline Vault | Permanent release keystore (`shriram-release.jks` base64) |
+| `ANDROID_KEYSTORE_BASE64` | GitHub Actions Secret + Offline Vault | Permanent release keystore (`dwarkesh-release.jks` base64) |
 | `ANDROID_KEYSTORE_PASSWORD` | GitHub Actions Secret + Password Manager | Release keystore store password |
-| `ANDROID_KEY_ALIAS` | GitHub Actions Secret (`shriram_release`) | Key alias inside release `.jks` |
+| `ANDROID_KEY_ALIAS` | GitHub Actions Secret (`dwarkesh_release`) | Key alias inside release `.jks` |
 | `ANDROID_KEY_PASSWORD` | GitHub Actions Secret + Password Manager | Private key password |
 | `JWT_SECRET` | Render Backend Env Vars | Signs mobile & web JWT access tokens |
 | `CLOUDINARY_API_SECRET` | Render Backend Env Vars | Authorizes product photo uploads |
 
-> Keep an encrypted offline backup of `shriram-release.jks` and `GITHUB_SIGNING_SECRETS.txt`. Losing the keystore means future APK updates cannot upgrade existing installations without uninstalling first.
+> Keep an encrypted offline backup of `dwarkesh-release.jks` and `GITHUB_SIGNING_SECRETS.txt`. Losing the keystore means future APK updates cannot upgrade existing installations without uninstalling first.
 
 ---
 
@@ -53,14 +53,14 @@ If a backend or database issue occurs after deploying:
 2. **Rollback Backend Code**:
    Revert the release commit on `main` (`git revert <commit-sha> && git push`) or use Render's **Rollback to previous deploy** button.
 3. **Rollback Mobile App**:
-   Install the previous signed `app-release.apk` build artifact (signed with the same `shriram-release.jks`).
+   Install the previous signed `app-release.apk` build artifact (signed with the same `dwarkesh-release.jks`).
 
 ---
 
 ## 4. Simple User Guide (Owner & Staff)
 
 1. **Sign In**:
-   - Open **Shri Ram Clothing's** on your Android phone.
+   - Open **Dwarkesh Clothing & Shoes** on your Android phone.
    - Enter your business **Email** and **Password**.
    - *(Default server is already pointed to `http://localhost:5000`; tap **Server Settings** only if changing backend URL.)*
 2. **Dashboard**:

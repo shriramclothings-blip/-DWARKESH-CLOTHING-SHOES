@@ -25,9 +25,9 @@ async function run() {
   const createdCardIds = [];
   let createdCatId = null;
   const uniqueTag = Date.now().toString(36).toUpperCase();
-  const testEmail = `idtest.${uniqueTag}@shriramclothings.in`;
+  const testEmail = `idtest.${uniqueTag}@dwarkeshclothing.in`;
   const testPhone = `98${String(Date.now()).slice(-8)}`;
-  const adminUser = { id: 1, name: 'Test Super Admin', email: 'admin@shriramclothings.in', role: 'super_admin', business_id: 1, permissions: [] };
+  const adminUser = { id: 1, name: 'Test Super Admin', email: 'admin@dwarkeshclothing.in', role: 'super_admin', business_id: 1, permissions: [] };
   const guestReq = { user: null, headers: {}, socket: { remoteAddress: '127.0.0.1' }, query: {} };
   const staffReq = (body = {}, params = {}, query = {}) => ({
     user: adminUser,

@@ -1,8 +1,8 @@
-# NOREN Shipment & Logistics Management Portal
+# Dwarkesh Shipment & Logistics Management Portal
 
 ## 🚀 Enterprise-Grade Logistics Operations Platform
 
-A complete, production-ready shipment and logistics management system designed for the NOREN e-commerce business. This portal provides comprehensive control over the entire shipment lifecycle, from order receipt to final delivery, returns, and reconciliation.
+A complete, production-ready shipment and logistics management system designed for the DWARKESH e-commerce business. This portal provides comprehensive control over the entire shipment lifecycle, from order receipt to final delivery, returns, and reconciliation.
 
 ---
 
@@ -25,7 +25,7 @@ A complete, production-ready shipment and logistics management system designed f
 
 ## 🎯 Overview
 
-The NOREN Shipment Portal is an **independent frontend application** that connects to the existing NOREN backend infrastructure. It reuses:
+The Dwarkesh Shipment Portal is an **independent frontend application** that connects to the existing DWARKESH backend infrastructure. It reuses:
 
 - ✅ Existing database (PostgreSQL)
 - ✅ Existing authentication system (JWT)
@@ -165,7 +165,7 @@ The NOREN Shipment Portal is an **independent frontend application** that connec
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│                   NOREN Ecosystem                             │
+│                   DWARKESH Ecosystem                             │
 ├──────────────────────────────────────────────────────────────┤
 │                                                                │
 │  ┌────────────────────┐         ┌────────────────────┐       │
@@ -235,7 +235,7 @@ The NOREN Shipment Portal is an **independent frontend application** that connec
 ### Prerequisites
 - Node.js >= 20.0.0
 - npm or yarn
-- Access to NOREN backend
+- Access to DWARKESH backend
 - PostgreSQL database
 
 ### Step 1: Database Setup
@@ -276,7 +276,7 @@ Required environment variables:
 VITE_API_BASE_URL=http://localhost:5000
 VITE_MAIN_WEBSITE_URL=http://localhost:5173
 VITE_SOCKET_URL=http://localhost:5000
-VITE_PORTAL_NAME="NOREN Shipment Portal"
+VITE_PORTAL_NAME="Dwarkesh Shipment Portal"
 ```
 
 ---
@@ -356,7 +356,7 @@ shipment-portal/
 
 ## 🔌 API Integration
 
-The portal connects to existing NOREN backend APIs. All API endpoints are defined in `src/config/api.js`.
+The portal connects to existing DWARKESH backend APIs. All API endpoints are defined in `src/config/api.js`.
 
 ### Authentication
 
@@ -463,7 +463,7 @@ Set these in your deployment platform:
 
 ```env
 VITE_API_BASE_URL=https://your-backend.com
-VITE_MAIN_WEBSITE_URL=https://norenfashion.in
+VITE_MAIN_WEBSITE_URL=https://dwarkeshclothing.in
 VITE_SOCKET_URL=https://your-backend.com
 ```
 
@@ -475,8 +475,8 @@ Update backend CORS to allow shipment portal domain:
 // backend/server.js
 const corsOptions = {
   origin: [
-    'https://norenfashion.in',
-    'https://shipment.norenfashion.in', // Add this
+    'https://dwarkeshclothing.in',
+    'https://shipment.dwarkeshclothing.in', // Add this
   ],
   credentials: true,
 };
@@ -498,19 +498,19 @@ const corsOptions = {
 
 ## 🤝 Contributing
 
-This is a private project for NOREN. For questions or issues, contact the development team.
+This is a private project for DWARKESH. For questions or issues, contact the development team.
 
 ---
 
 ## 📄 License
 
-Proprietary - NOREN Fashion
+Proprietary - Dwarkesh Clothing & Shoes
 
 ---
 
 ## 🆘 Support
 
-For support, email: support@norenfashion.in
+For support, email: support@dwarkeshclothing.in
 
 ---
 
@@ -569,4 +569,4 @@ For support, email: support@norenfashion.in
 
 ---
 
-**Built with ❤️ for NOREN Fashion**
+**Built with ❤️ for Dwarkesh Clothing & Shoes**

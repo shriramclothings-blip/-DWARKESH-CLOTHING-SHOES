@@ -122,7 +122,7 @@ export default function LoginScreen({ initialBackendUrl, appInfo, onLoginSuccess
                 type="email"
                 className="input"
                 style={{ paddingLeft: 34 }}
-                placeholder="cashier@shriramclothings.in"
+                placeholder="cashier@dwarkeshclothing.in"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 autoFocus
@@ -231,7 +231,7 @@ export default function LoginScreen({ initialBackendUrl, appInfo, onLoginSuccess
             <span>v{appInfo?.version || '1.0.12'}</span>
           </div>
           <div style={{ textAlign: 'center', fontSize: 10.5, color: '#94A3B8' }}>
-            Technology & Management Partner: Dinesh Global Enterprise Private Limited
+            Technology & Management Partner: Dinesh Global Enterprises Private Limited
           </div>
         </form>
       </div>

@@ -77,7 +77,7 @@ CREATE INDEX IF NOT EXISTS idx_invoice_downloads_sale ON src_invoice_downloads(s
 
 -- 5. Mobile App Permissions & Role Assignments
 INSERT INTO src_permissions (name, description, group_name) VALUES
-  ('mobile.access',      'Sign in to Shri Ram Clothings Mobile Admin App', 'Mobile'),
+  ('mobile.access',      'Sign in to Dwarkesh Clothing & Shoes Mobile Admin App', 'Mobile'),
   ('mobile.scan',        'Scan and verify invoices, orders, and product codes', 'Mobile'),
   ('mobile.view_stats',  'View mobile dashboard KPIs and sales charts', 'Mobile')
 ON CONFLICT (name) DO NOTHING;

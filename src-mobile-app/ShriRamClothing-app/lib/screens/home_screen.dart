@@ -140,7 +140,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildHeader(MobileUser? user) {
-    final initials = (user?.name ?? 'SR')
+    final initials = (user?.name ?? 'DW')
         .trim()
         .split(' ')
         .where((w) => w.isNotEmpty)
@@ -261,7 +261,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ? NetworkImage(user.avatarUrl!)
                             : null,
                         child: (user?.avatarUrl == null || user!.avatarUrl!.isEmpty)
-                            ? Text(initials.isEmpty ? 'SR' : initials,
+                            ? Text(initials.isEmpty ? 'DW' : initials,
                                 style: const TextStyle(
                                     color: BrandTheme.gold, fontWeight: FontWeight.w700, fontSize: 13))
                             : null,

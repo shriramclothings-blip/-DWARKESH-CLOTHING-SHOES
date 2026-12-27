@@ -183,9 +183,9 @@ async function testInvoiceSystem() {
       console.log('   - Download and send invoices');
       console.log('   - Track invoice access and downloads\n');
       console.log('🔗 Test URLs:');
-      console.log('   - User Orders: https://www.norenfastion.shop/orders');
-      console.log('   - Admin Panel: https://www.norenfastion.shop/admin/invoices');
-      console.log('   - Public Invoice: https://www.norenfastion.shop/invoice/{token}\n');
+      console.log('   - User Orders: https://www.dwarkeshclothing.in/orders');
+      console.log('   - Admin Panel: https://www.dwarkeshclothing.in/admin/invoices');
+      console.log('   - Public Invoice: https://www.dwarkeshclothing.in/invoice/{token}\n');
     } else {
       console.log('⚠️  SOME TESTS FAILED');
       console.log('═══════════════════════════════════════════════════════════════════');

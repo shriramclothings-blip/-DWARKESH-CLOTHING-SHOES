@@ -3,7 +3,7 @@ const { Pool } = require('pg');
 const bcrypt = require('bcryptjs');
 
 // ─── Admin credentials ─────────────────────────────────────────────────────────
-const ADMIN_EMAIL    = 'admin@shriramclothings.com';
+const ADMIN_EMAIL    = 'admin@dwarkeshclothing.in';
 const ADMIN_PASSWORD = 'Admin@2024';
 const ADMIN_NAME     = 'Super Admin';
 
@@ -84,7 +84,7 @@ async function seedAdmin(label, url) {
 
 async function main() {
   console.log('═══════════════════════════════════════════════');
-  console.log('   NOREN — Admin Seeder (All DBs)');
+  console.log('   DWARKESH — Admin Seeder (All DBs)');
   console.log('═══════════════════════════════════════════════');
   console.log(`Email    : ${ADMIN_EMAIL}`);
   console.log(`Password : ${ADMIN_PASSWORD}`);

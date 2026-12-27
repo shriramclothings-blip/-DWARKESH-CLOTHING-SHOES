@@ -1,9 +1,9 @@
-# SHRI RAM CLOTHINGS — Retail POS & Store Management (Windows Desktop Application)
+# DWARKESH CLOTHING & SHOES — Retail POS & Store Management (Windows Desktop Application)
 
-Official standalone Windows Desktop Point of Sale (`.EXE`) for **SHRI RAM CLOTHINGS**, connected directly to the central SHRI RAM CLOTHINGS backend and PostgreSQL database.
+Official standalone Windows Desktop Point of Sale (`.EXE`) for **DWARKESH CLOTHING & SHOES**, connected directly to the central DWARKESH CLOTHING & SHOES backend and PostgreSQL database.
 
-- **Brand:** SHRI RAM CLOTHINGS (`www.shriramclothings.in`)
-- **Technology, Operations & Management Partner:** Dinesh Global Enterprise Private Limited
+- **Brand:** DWARKESH CLOTHING & SHOES (`www.dwarkeshclothing.in`)
+- **Technology, Operations & Management Partner:** Dinesh Global Enterprises Private Limited
 
 ---
 
@@ -21,9 +21,9 @@ Both **Online Store (`WEBSITE`)** and **Desktop POS (`POS`)** operate against th
 
 ### Option A: End-User Windows Installation
 1. Locate the compiled installer in `desktop-pos/release/`:
-   - **Installer:** `ShriRamClothings-POS-1.0.0-x64-nsis.exe` (creates Desktop & Start Menu shortcuts)
-   - **Portable:** `ShriRamClothings-POS-Portable-1.0.0-x64.exe` (run directly without installing)
-2. Launch **Shri Ram Clothings POS**.
+   - **Installer:** `DwarkeshPOS-1.0.0-x64-nsis.exe` (creates Desktop & Start Menu shortcuts)
+   - **Portable:** `DwarkeshPOS-Portable-1.0.0-x64.exe` (run directly without installing)
+2. Launch **Dwarkesh Clothing & Shoes POS**.
 3. Sign in with an authorized staff/cashier/manager/admin account.
 4. Click **Settings -> Server Connection** only if switching between Production (`http://localhost:5000`) and Local Dev (`http://localhost:5000`).
 

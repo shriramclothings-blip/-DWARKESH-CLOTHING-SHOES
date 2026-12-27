@@ -1,5 +1,5 @@
 /**
- * NOREN Fulfillment Controller  –  v1
+ * Dwarkesh Fulfillment Controller  –  v1
  * ─────────────────────────────────────────────────────────────────────────────
  * Covers:
  *   • Full order data viewer (items, shipping, payment, timeline, barcode/QR)

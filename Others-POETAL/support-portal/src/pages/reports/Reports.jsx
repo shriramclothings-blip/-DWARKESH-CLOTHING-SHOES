@@ -51,7 +51,7 @@ export default function Reports() {
     setExporting(true);
     try {
       let rows = [];
-      let filename = `shriram-${type}-report-${new Date().toISOString().split('T')[0]}.csv`;
+      let filename = `dwarkesh-${type}-report-${new Date().toISOString().split('T')[0]}.csv`;
 
       if (type === 'tickets') {
         const res = await client.get('/api/support/tickets', { params: { limit: 1000, range } });
@@ -76,7 +76,7 @@ export default function Reports() {
           ['Agent', 'Email', 'Open Tickets', 'In Progress', 'Resolved Today', 'Avg Response (h)', 'SLA Risk'],
           ...agents.map(a => [a.name, a.email, a.open_count || 0, a.in_progress_count || 0, a.resolved_today || 0, a.avg_response_hours || '', a.sla_risk_count || 0]),
         ];
-        filename = `shriram-agents-report-${new Date().toISOString().split('T')[0]}.csv`;
+        filename = `dwarkesh-agents-report-${new Date().toISOString().split('T')[0]}.csv`;
       }
 
       if (!rows.length) { toast.error('No data to export'); setExporting(false); return; }
@@ -285,7 +285,7 @@ export default function Reports() {
                   const url = URL.createObjectURL(blob);
                   const a = document.createElement('a');
                   a.href = url;
-                  a.download = `shriram-orders-${new Date().toISOString().split('T')[0]}.csv`;
+                  a.download = `dwarkesh-orders-${new Date().toISOString().split('T')[0]}.csv`;
                   a.click();
                   URL.revokeObjectURL(url);
                   toast.success('Orders exported');
@@ -322,7 +322,7 @@ export default function Reports() {
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = `shriram-sellers-${new Date().toISOString().split('T')[0]}.csv`;
+                a.download = `dwarkesh-sellers-${new Date().toISOString().split('T')[0]}.csv`;
                 a.click();
                 URL.revokeObjectURL(url);
                 toast.success('Sellers exported');
@@ -358,7 +358,7 @@ export default function Reports() {
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = `shriram-influencers-${new Date().toISOString().split('T')[0]}.csv`;
+                a.download = `dwarkesh-influencers-${new Date().toISOString().split('T')[0]}.csv`;
                 a.click();
                 URL.revokeObjectURL(url);
                 toast.success('Influencers exported');

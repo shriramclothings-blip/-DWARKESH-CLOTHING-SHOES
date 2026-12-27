@@ -1499,7 +1499,7 @@ const initDB = async () => {
         ('store_address', 'Silver Square Link, Near Sravan Choukdi, Bharuch, Gujarat G�� 392001, India', 'text'),
         ('phone_number', '+91 9876543210', 'text'),
         ('whatsapp_number', '919876543210', 'text'),
-        ('support_email', 'support@shriramclothings.in', 'text'),
+        ('support_email', 'support@dwarkeshclothing.in', 'text'),
         ('working_hours', 'Mon G�� Sat: 9:00 AM to 8:00 PM', 'text'),
         ('brand_description', 'Premium Fashion for every occasion — For Men & Women across India.', 'text'),
         ('google_maps_url', 'https://maps.google.com/?q=Bharuch,Gujarat,India', 'url'),
@@ -1683,7 +1683,7 @@ const initDB = async () => {
       ON CONFLICT DO NOTHING;
     `);
 
-    const defaultAdminEmail = 'admin@norenfashion.in';
+    const defaultAdminEmail = 'admin@dwarkeshclothing.in';
     const defaultAdminPassword = await bcrypt.hash('Admin@1234', 12);
     await client.query(`
       INSERT INTO src_users (name, email, password, role, is_banned)
@@ -1694,14 +1694,14 @@ const initDB = async () => {
     // G��G�� Seed default business, store and warehouse G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��G��
     await client.query(`
       INSERT INTO src_businesses (name, slug, currency, timezone, is_active)
-      VALUES ('Dwarkesh Clothing & Shoes', 'shriramclothings', 'INR', 'Asia/Kolkata', TRUE)
+      VALUES ('Dwarkesh Clothing & Shoes', 'dwarkeshclothing', 'INR', 'Asia/Kolkata', TRUE)
       ON CONFLICT (slug) DO NOTHING;
     `);
 
     await client.query(`
       INSERT INTO src_stores (business_id, name, slug, store_code, is_active)
       SELECT b.id, 'Main Store', 'main-store', 'STORE-001', TRUE
-      FROM src_businesses b WHERE b.slug = 'shriramclothings'
+      FROM src_businesses b WHERE b.slug = 'dwarkeshclothing'
       ON CONFLICT (slug) DO NOTHING;
     `);
 
@@ -1709,7 +1709,7 @@ const initDB = async () => {
       INSERT INTO src_warehouses (business_id, name, is_active)
       SELECT b.id, 'Main Warehouse', TRUE
       FROM src_businesses b
-      WHERE b.slug = 'shriramclothings'
+      WHERE b.slug = 'dwarkeshclothing'
         AND NOT EXISTS (
           SELECT 1 FROM src_warehouses w WHERE w.business_id = b.id
         );
@@ -1718,7 +1718,7 @@ const initDB = async () => {
     // Link admin user to default business (runs after column migration)
     await client.query(`
       UPDATE src_users
-      SET business_id = (SELECT id FROM src_businesses WHERE slug = 'shriramclothings' LIMIT 1)
+      SET business_id = (SELECT id FROM src_businesses WHERE slug = 'dwarkeshclothing' LIMIT 1)
       WHERE email = $1
         AND (business_id IS NULL OR business_id = 0)
     `, [defaultAdminEmail]).catch(() => {});
@@ -2518,7 +2518,7 @@ const initDB = async () => {
       const { runSocialMigration } = require('../scripts/migrate_noren_messaging');
       await runSocialMigration();
     } catch (e) {
-      console.warn('⚠️ Noren Messaging migration warning:', e.message);
+      console.warn('⚠️ Dwarkesh Messaging migration warning:', e.message);
     }
   } finally {
     client.release();

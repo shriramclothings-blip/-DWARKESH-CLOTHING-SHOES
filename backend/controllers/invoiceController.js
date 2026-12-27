@@ -409,7 +409,7 @@ function formatUnifiedPublicInvoice(invoice, company = {}) {
     business_name: company.company_name || invoice.business_name || 'Dwarkesh Clothing & Shoes',
     business_address: company.address || invoice.business_address || 'Silver Square Link, Near Sravan Choukdi, Bharuch, Gujarat - 392001',
     business_phone: company.phone || invoice.business_phone || '+91 79846 26447',
-    business_email: company.email || 'support@shriramclothings.in',
+    business_email: company.email || 'support@dwarkeshclothing.in',
     store_name: storeName,
     counter_name: counterName,
     store_address: billingCounterAddr,

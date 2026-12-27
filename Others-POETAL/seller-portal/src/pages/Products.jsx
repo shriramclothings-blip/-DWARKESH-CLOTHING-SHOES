@@ -106,7 +106,7 @@ function RemoveModal({ product, onClose, onSuccess }) {
             <AlertCircle size={16} color="#f59e0b" style={{ flexShrink: 0, marginTop: 1 }} />
             <p style={{ margin: 0, fontSize: 13, color: '#92400e', lineHeight: 1.6 }}>
               Live products cannot be self-removed. Please contact <strong>Dwarkesh Clothing & Shoes Support</strong> at{' '}
-              <a href="mailto:support@shriramclothings.in" style={{ color: '#c9a96e' }}>support@shriramclothings.in</a>{' '}
+              <a href="mailto:support@dwarkeshclothing.in" style={{ color: '#c9a96e' }}>support@dwarkeshclothing.in</a>{' '}
               with your product ID <strong>#{product.id}</strong> to request removal.
             </p>
           </div>

@@ -10,7 +10,7 @@ const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
 // ── Generate a unique order ID (same format as orderController) ───────────────
 const generateOrderId = () =>
-  'SRC' +
+  'DWK' +
   Date.now().toString(36).toUpperCase() +
   crypto.randomBytes(4).toString('hex').toUpperCase();
 
@@ -187,7 +187,7 @@ async function fetchProductContext(query) {
       rating: parseFloat(p.avg_rating) || 0,
       review_count: parseInt(p.review_count) || 0,
       image: p.primary_image || p.first_image || 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400',
-      url: `https://www.shriramclothings.in/product/${p.id}`,
+      url: `https://www.dwarkeshclothing.in/product/${p.id}`,
       final_price: p.discount_percent > 0 ? Math.round(p.price * (1 - p.discount_percent / 100)) : p.price,
       has_discount: p.discount_percent > 0,
     }));
@@ -370,7 +370,7 @@ async function fetchSpecificProduct(query) {
       rating: parseFloat(p.avg_rating) || 0,
       review_count: parseInt(p.review_count) || 0,
       image: p.primary_image || p.first_image || 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400',
-      url: `https://www.shriramclothings.in/product/${p.id}`,
+      url: `https://www.dwarkeshclothing.in/product/${p.id}`,
       final_price: p.discount_percent > 0 ? Math.round(p.price * (1 - p.discount_percent / 100)) : p.price,
       has_discount: p.discount_percent > 0,
     }));
@@ -416,7 +416,7 @@ async function fetchAllProductsForEmail() {
       rating: parseFloat(p.avg_rating) || 0,
       review_count: parseInt(p.review_count) || 0,
       image: p.primary_image || p.first_image || 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400',
-      url: `https://www.shriramclothings.in/product/${p.id}`,
+      url: `https://www.dwarkeshclothing.in/product/${p.id}`,
       final_price: p.discount_percent > 0 ? Math.round(p.price * (1 - p.discount_percent / 100)) : p.price,
       has_discount: p.discount_percent > 0,
     }));
@@ -628,11 +628,11 @@ function generateProductCatalogHTML(products, customerEmail, customerName, isSpe
         <div style="background: ${colors.black}; color: ${colors.white}; padding: 40px; text-align: center;">
           <h3 style="margin: 0 0 16px; font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; letter-spacing: 0.5px;">Visit Our Store</h3>
           <p style="margin: 0 0 24px; color: ${colors.stone}; font-size: 16px;">Wear The Elegance at Dwarkesh Clothing & Shoes</p>
-          <a href="https://www.shriramclothings.in" style="display: inline-block; background: ${colors.gold}; color: ${colors.white}; padding: 16px 32px; text-decoration: none; border-radius: 4px; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 8px 16px; transition: background 0.3s ease;">
+          <a href="https://www.dwarkeshclothing.in" style="display: inline-block; background: ${colors.gold}; color: ${colors.white}; padding: 16px 32px; text-decoration: none; border-radius: 4px; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 8px 16px; transition: background 0.3s ease;">
             SHOP NOW
           </a>
           <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid ${colors.charcoal}; font-size: 14px; color: ${colors.stone};">
-            <p style="margin: 0 0 8px;">📧 support@shriramclothings.in | 🌐 www.shriramclothings.in</p>
+            <p style="margin: 0 0 8px;">📧 support@dwarkeshclothing.in | 🌐 www.dwarkeshclothing.in</p>
             <p style="margin: 0; font-size: 12px; opacity: 0.8;">This email was generated automatically by Dwarkesh Clothing & Shoes AI Assistant</p>
           </div>
         </div>
@@ -846,8 +846,8 @@ async function placeOrderByAI({ userId, userEmail, userName, userPhone, productQ
       let order;
       for (let attempt = 0; attempt < 5; attempt++) {
         const tryId = attempt === 0
-          ? 'SRC' + Date.now().toString(36).toUpperCase() + crypto.randomBytes(4).toString('hex').toUpperCase()
-          : 'SRC' + Date.now().toString(36).toUpperCase() + crypto.randomBytes(4).toString('hex').toUpperCase();
+          ? 'DWK' + Date.now().toString(36).toUpperCase() + crypto.randomBytes(4).toString('hex').toUpperCase()
+          : 'DWK' + Date.now().toString(36).toUpperCase() + crypto.randomBytes(4).toString('hex').toUpperCase();
         try {
           const orderResult = await client.query(
             `INSERT INTO src_orders (
@@ -1018,7 +1018,7 @@ async function sendAIOrderConfirmationEmail(to, name, orderId, total, items, add
   <tr><td style="background:#1e1b18;padding:36px 40px;text-align:center;">
     <div style="position:relative;">
       <div style="height:3px;background:linear-gradient(90deg,transparent,#c9a96e,transparent);margin-bottom:20px;"></div>
-      <img src="https://res.cloudinary.com/dhrrfafxm/image/upload/v1797316793/shriram-clothings/branding/logo-light-official.png" alt="Dwarkesh Clothing & Shoes" style="height:54px;width:auto;max-width:220px;display:block;margin:0 auto 10px;" />
+      <img src="http://localhost:5173/logo-light.png" alt="Dwarkesh Clothing & Shoes" style="height:54px;width:auto;max-width:220px;display:block;margin:0 auto 10px;" />
       <div style="font-size:9px;letter-spacing:0.28em;color:#c9a96e;text-transform:uppercase;">Style | Comfort | Confidence</div>
     </div>
   </td></tr>
@@ -1098,7 +1098,7 @@ async function sendAIOrderConfirmationEmail(to, name, orderId, total, items, add
   <tr><td style="background:#1e1b18;padding:28px 48px;text-align:center;">
     <p style="font-family:Georgia,serif;font-size:13px;color:#c9a96e;letter-spacing:0.18em;margin:0 0 12px;font-style:italic;">Wear The Elegance.</p>
     <p style="font-size:11px;color:#d6d0c8;letter-spacing:0.06em;margin:0 0 8px;">© ${year} Dwarkesh Clothing & Shoes. All Rights Reserved.</p>
-    <p style="font-size:11px;color:#9e9a94;margin:0;">Questions? <a href="mailto:support@shriramclothings.in" style="color:#c9a96e;text-decoration:none;">support@shriramclothings.in</a></p>
+    <p style="font-size:11px;color:#9e9a94;margin:0;">Questions? <a href="mailto:support@dwarkeshclothing.in" style="color:#c9a96e;text-decoration:none;">support@dwarkeshclothing.in</a></p>
   </td></tr>
 
 </table>
@@ -1206,7 +1206,7 @@ async function sendProductCatalogEmail(customerEmail, customerName, isSpecificPr
       console.log(`❌ Failed to send email to: ${customerEmail}`);
       return {
         success: false,
-        message: "Sorry, there was an issue sending the email. Please check your email address or try again later. You can also contact our support at support@shriramclothings.in"
+        message: "Sorry, there was an issue sending the email. Please check your email address or try again later. You can also contact our support at support@dwarkeshclothing.in"
       };
     }
     
@@ -1214,7 +1214,7 @@ async function sendProductCatalogEmail(customerEmail, customerName, isSpecificPr
     console.error('Error in sendProductCatalogEmail:', err);
     return {
       success: false,
-      message: "Sorry, there was a technical issue preparing your email. Please try again later or contact support@shriramclothings.in"
+      message: "Sorry, there was a technical issue preparing your email. Please try again later or contact support@dwarkeshclothing.in"
     };
   }
 }
@@ -1361,7 +1361,7 @@ const chat = async (req, res) => {
         });
       } else {
         return res.json({
-          response: orderResult.message + '\n\nYou can also place the order directly at www.shriramclothings.in',
+          response: orderResult.message + '\n\nYou can also place the order directly at www.dwarkeshclothing.in',
           context: { type: 'order_error', data: { productQuery } },
           timestamp: new Date().toISOString(),
         });
@@ -1553,7 +1553,7 @@ const chat = async (req, res) => {
             ).join('\n')}\n\n` : '') +
           `WHAT TO DO NEXT:\n` +
           `- Check your email for the correct order ID\n` +
-          `- Contact support at support@shriramclothings.in with your phone/email\n` +
+          `- Contact support at support@dwarkeshclothing.in with your phone/email\n` +
           `- Provide your order confirmation email or screenshot`;
       }
     } else if (isProductQuery && !isGeneralQuery) {
@@ -1579,8 +1579,8 @@ const chat = async (req, res) => {
       contextData = `\n\nSTORE CONTEXT:\n` +
         `- Total Products: ${storeInfo.total_products}\n` +
         `- Available Categories: ${storeInfo.categories.join(', ')}\n` +
-        `- Support Email: support@shriramclothings.in\n` +
-        `- Website: www.shriramclothings.in\n\n` +
+        `- Support Email: support@dwarkeshclothing.in\n` +
+        `- Website: www.dwarkeshclothing.in\n\n` +
         `NOTE: Customer is asking a general/policy question, NOT looking for products. Answer their question directly without showing product recommendations.`;
     }
     
@@ -1631,10 +1631,10 @@ SPECIAL HANDLING FOR ORDER NOT FOUND:
 - If similar orders shown, mention they can verify if any match
 
 STORE INFORMATION:
-- Website: www.shriramclothings.in
+- Website: www.dwarkeshclothing.in
 - Total Products: ${storeInfo.total_products}
 - Categories: ${storeInfo.categories.join(', ')}
-- Support: support@shriramclothings.in | +91 79846 26447
+- Support: support@dwarkeshclothing.in | +91 79846 26447
 - Returns: No Return / No Exchanges (as per policy)
 - Delivery: Free shipping on orders above ₹999 | 3-7 business days (Pan India)
 - Payment: COD, Online Payment (Paytm)
@@ -1677,7 +1677,7 @@ Your Response:`;
   } catch (err) {
     console.error('Chatbot error:', err.message);
     res.status(500).json({ 
-      message: 'Sorry, I encountered an error. Please try again or contact support@shriramclothings.in',
+      message: 'Sorry, I encountered an error. Please try again or contact support@dwarkeshclothing.in',
       error: err.message 
     });
   }
@@ -1732,7 +1732,7 @@ const getSuggestions = async (req, res) => {
         rating: parseFloat(p.avg_rating) || 0,
         review_count: parseInt(p.review_count) || 0,
         image: p.primary_image || p.first_image || 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400',
-        url: `https://www.shriramclothings.in/product/${p.id}`,
+        url: `https://www.dwarkeshclothing.in/product/${p.id}`,
       })),
       categories: categories.rows,
       quick_questions: [

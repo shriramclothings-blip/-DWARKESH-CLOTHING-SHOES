@@ -88,7 +88,7 @@ const Settings = () => {
           <div className="space-y-2">
             <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
               <div>
-                <p className="font-medium text-gray-900">support@shriramclothings.in</p>
+                <p className="font-medium text-gray-900">support@dwarkeshclothing.in</p>
                 <p className="text-sm text-gray-500">Default sender</p>
               </div>
               <Badge variant="success">Verified</Badge>

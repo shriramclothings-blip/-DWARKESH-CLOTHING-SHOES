@@ -75,7 +75,7 @@ const trackRedirect = async (req, res) => {
       `SELECT id, destination, is_active FROM src_utm_links WHERE slug = $1`, [slug]
     );
     if (!linkRes.rows.length || !linkRes.rows[0].is_active) {
-      return res.redirect('https://www.shriramclothings.in/');
+      return res.redirect('https://www.dwarkeshclothing.in/');
     }
     const link = linkRes.rows[0];
 
@@ -148,7 +148,7 @@ const trackRedirect = async (req, res) => {
 
   } catch (err) {
     console.error('trackRedirect error:', err.message);
-    res.redirect('https://www.shriramclothings.in/');
+    res.redirect('https://www.dwarkeshclothing.in/');
   }
 };
 

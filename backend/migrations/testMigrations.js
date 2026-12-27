@@ -11,7 +11,7 @@ require('dotenv').config();
 const { pool } = require('../config/db');
 
 async function verifyMigrations() {
-  console.log('🔍 Verifying Noren Messaging Database Schema...\n');
+  console.log('🔍 Verifying Dwarkesh Messaging Database Schema...\n');
 
   let passed = 0;
   let failed = 0;

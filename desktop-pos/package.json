@@ -1,9 +1,9 @@
 {
-  "name": "shri-ram-clothings-pos",
+  "name": "dwarkesh-clothing-shoes-pos",
   "productName": "Dwarkesh Clothing & Shoes POS",
   "version": "1.0.13",
   "description": "Enterprise Retail POS & Store Management Desktop Application for Dwarkesh Clothing & Shoes",
-  "author": "Dinesh Global Enterprise Private Limited",
+  "author": "Dinesh Global Enterprises Private Limited",
   "main": "electron/main.js",
   "private": true,
   "scripts": {
@@ -40,9 +40,9 @@
     "wait-on": "^8.0.1"
   },
   "build": {
-    "appId": "in.shriramclothings.pos.desktop",
+    "appId": "in.dwarkeshclothing.pos.desktop",
     "productName": "Dwarkesh Clothing & Shoes POS",
-    "copyright": "Copyright (c) 2026 Dwarkesh Clothing & Shoes | Managed by Dinesh Global Enterprise Private Limited",
+    "copyright": "Copyright (c) 2026 Dwarkesh Clothing & Shoes | Operation Partner: Dinesh Global Enterprises Private Limited",
     "publish": [
       {
         "provider": "generic",
@@ -75,10 +75,10 @@
           ]
         }
       ],
-      "artifactName": "ShriRamClothings-POS-${version}-${arch}.${ext}"
+      "artifactName": "DwarkeshPOS-${version}-${arch}.${ext}"
     },
     "nsis": {
-      "artifactName": "ShriRamClothings-POS-Setup-${version}-${arch}.${ext}",
+      "artifactName": "DwarkeshPOS-Setup-${version}-${arch}.${ext}",
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
@@ -88,7 +88,7 @@
       "uninstallDisplayName": "Dwarkesh Clothing & Shoes POS"
     },
     "portable": {
-      "artifactName": "ShriRamClothings-POS-Portable-${version}-${arch}.exe"
+      "artifactName": "DwarkeshPOS-Portable-${version}-${arch}.exe"
     }
   }
 }

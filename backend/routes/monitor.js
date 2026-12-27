@@ -1,6 +1,6 @@
 'use strict';
 /**
- * NOREN Monitor API  —  /api/monitor/*
+ * Dwarkesh Monitor API  —  /api/monitor/*
  * ──────────────────────────────────────
  * All endpoints query the LIVE database and the in-memory event bus.
  * No mocks, no demo data — everything is real.

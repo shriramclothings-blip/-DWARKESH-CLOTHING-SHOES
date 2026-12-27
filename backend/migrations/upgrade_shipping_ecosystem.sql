@@ -1,5 +1,5 @@
 -- ═══════════════════════════════════════════════════════════════════════════════
--- SHRI RAM CLOTHINGS — CENTRALIZED SHIPPING, PACKAGE, 4-CODE LABEL & PRINT ENGINE
+-- DWARKESH CLOTHING & SHOES — CENTRALIZED SHIPPING, PACKAGE, 4-CODE LABEL & PRINT ENGINE
 -- Safe, idempotent migration preserving all existing orders, shipments & barcodes
 -- ═══════════════════════════════════════════════════════════════════════════════
 
@@ -300,11 +300,11 @@ CREATE TABLE IF NOT EXISTS src_shipping_settings (
   default_mini_template_key VARCHAR(60) NOT NULL DEFAULT 'mini_qr_50x25',
   default_preset VARCHAR(40) NOT NULL DEFAULT 'standard_100x150',
   auto_recommend_size BOOLEAN NOT NULL DEFAULT TRUE,
-  sender_name VARCHAR(160) DEFAULT 'Shri Ram Clothings',
+  sender_name VARCHAR(160) DEFAULT 'Dwarkesh Clothing & Shoes',
   warehouse_address TEXT DEFAULT 'Silver Square Link, Near Sravan Choukdi, Bharuch, Gujarat - 392001',
-  return_address TEXT DEFAULT 'Shri Ram Clothings Return Desk, Silver Square Link, Bharuch, Gujarat - 392001',
+  return_address TEXT DEFAULT 'Dwarkesh Clothing & Shoes Return Desk, Silver Square Link, Bharuch, Gujarat - 392001',
   support_phone VARCHAR(40) DEFAULT '7984626447',
-  support_email VARCHAR(160) DEFAULT 'support@shriramclothings.in',
+  support_email VARCHAR(160) DEFAULT 'support@dwarkeshclothing.in',
   updated_by INTEGER REFERENCES src_users(id) ON DELETE SET NULL,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );

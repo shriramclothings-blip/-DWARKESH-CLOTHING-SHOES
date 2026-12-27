@@ -7,7 +7,7 @@ const { auth } = require('../middleware/auth');
 
 const attachStorage = new CloudinaryStorage({
   cloudinary,
-  params: { folder: 'shriram-clothings/attachments', allowed_formats: ['jpg','jpeg','png','pdf','webp'], transformation: [{ quality: 'auto' }] },
+  params: { folder: 'dwarkesh-clothing/attachments', allowed_formats: ['jpg','jpeg','png','pdf','webp'], transformation: [{ quality: 'auto' }] },
 });
 const uploadAttach = multer({ storage: attachStorage, limits: { fileSize: 5 * 1024 * 1024 } });
 

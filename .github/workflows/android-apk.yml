@@ -1,4 +1,4 @@
-name: Build & Sign Shri Ram Clothing's Android APK
+name: Build & Sign Dwarkesh Clothing & Shoes Android APK
 
 on:
   push:
@@ -62,9 +62,9 @@ jobs:
           KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           if [ -n "$KEYSTORE_B64" ]; then
-            printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/shriram-release.jks"
+            printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/dwarkesh-release.jks"
             printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
-              "$RUNNER_TEMP/shriram-release.jks" "$STORE_PASS" "$KEY_ALIAS" "$KEY_PASS" > android/key.properties
+              "$RUNNER_TEMP/dwarkesh-release.jks" "$STORE_PASS" "$KEY_ALIAS" "$KEY_PASS" > android/key.properties
             echo "REQUIRE_RELEASE_SIGNING=true" >> "$GITHUB_ENV"
             echo "HAS_KEYSTORE=true" >> "$GITHUB_ENV"
             echo "Configured permanent release signing keystore."
@@ -88,7 +88,7 @@ jobs:
 
       - name: Copy versioned APK & compute SHA-256
         run: |
-          APK_NAME="ShriRamClothings-Admin-v1.0.${{ github.run_number }}.apk"
+          APK_NAME="DwarkeshClothing-Admin-v1.0.${{ github.run_number }}.apk"
           cp build/app/outputs/flutter-apk/app-release.apk "build/app/outputs/flutter-apk/$APK_NAME"
           SHA256=$(sha256sum "build/app/outputs/flutter-apk/$APK_NAME" | awk '{print $1}')
           SIZE=$(stat -c%s "build/app/outputs/flutter-apk/$APK_NAME")
@@ -100,21 +100,21 @@ jobs:
       - name: Upload Release APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: shriram-clothings-admin-apk
-          path: src-mobile-app/ShriRamClothing-app/build/app/outputs/flutter-apk/ShriRamClothings-Admin-v1.0.${{ github.run_number }}.apk
+          name: dwarkesh-clothing-admin-apk
+          path: src-mobile-app/ShriRamClothing-app/build/app/outputs/flutter-apk/DwarkeshClothing-Admin-v1.0.${{ github.run_number }}.apk
 
       - name: Publish GitHub Release with Signed APK
         uses: softprops/action-gh-release@v2
         with:
           tag_name: mobile-v1.0.${{ github.run_number }}
-          name: Shri Ram Clothing's Mobile Admin v1.0.${{ github.run_number }}
+          name: Dwarkesh Clothing & Shoes Mobile Admin v1.0.${{ github.run_number }}
           body: |
-            Signed Android Release APK (`com.shriramclothing.shri_ram_clothing`).
+            Signed Android Release APK (`com.dwarkeshclothing.admin`).
             - Version: `1.0.${{ github.run_number }}` (Build `${{ github.run_number }}`)
             - Commit: `${{ github.sha }}`
             - SHA-256: `${{ env.APK_SHA256 }}`
           files: |
-            src-mobile-app/ShriRamClothing-app/build/app/outputs/flutter-apk/ShriRamClothings-Admin-v1.0.${{ github.run_number }}.apk
+            src-mobile-app/ShriRamClothing-app/build/app/outputs/flutter-apk/DwarkeshClothing-Admin-v1.0.${{ github.run_number }}.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -136,7 +136,7 @@ jobs:
             'apk_url': '$APK_URL',
             'sha256_checksum': os.environ.get('APK_SHA256', ''),
             'file_size_bytes': int(os.environ.get('APK_SIZE', '0') or 0),
-            'release_notes': 'Automated Shri Ram Clothings Mobile Admin release v1.0.${{ github.run_number }}'
+            'release_notes': 'Automated Dwarkesh Clothing & Shoes Mobile Admin release v1.0.${{ github.run_number }}'
           }))")
           if [ -n "$REL_SECRET" ]; then
             curl -fsSL -X POST "$TARGET_URL/api/mobile/releases/ci-publish" \

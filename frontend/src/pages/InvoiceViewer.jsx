@@ -298,9 +298,9 @@ export default function InvoiceViewer() {
             <div style={{ minWidth: 260, flex: '1 1 320px' }}>
               <BrandLogo variant="light" size="md" />
               <div style={{ marginTop: 14, fontSize: 12, color: '#d6d0c8', lineHeight: 1.7 }}>
-                <strong style={{ color: '#faf7f2' }}>Tech &amp; Operations:</strong> Dinesh Global Enterprise Private Limited<br />
+                <strong style={{ color: '#faf7f2' }}>Tech &amp; Operations:</strong> Dinesh Global Enterprises Private Limited<br />
                 Silver Square Link, Near Sravan Choukdi, Bharuch, Gujarat - 392001<br />
-                support@shriramclothings.in &nbsp;|&nbsp; +91 79846 26447 &nbsp;|&nbsp; www.shriramclothings.in
+                support@dwarkeshclothing.in &nbsp;|&nbsp; +91 79846 26447 &nbsp;|&nbsp; www.dwarkeshclothing.in
               </div>
             </div>
 
@@ -533,12 +533,12 @@ export default function InvoiceViewer() {
               <div style={{ fontWeight: 700, color: '#1e1b18', marginBottom: 4 }}>Terms &amp; Notes</div>
               <div>- This invoice is computer generated and does not require a physical signature.</div>
               <div>- No Return / No Exchanges policy applies as per Dwarkesh Clothing & Shoes terms.</div>
-              <div>- Support: support@shriramclothings.in &nbsp;|&nbsp; +91 79846 26447</div>
+              <div>- Support: support@dwarkeshclothing.in &nbsp;|&nbsp; +91 79846 26447</div>
             </div>
             <div style={{ textAlign: 'right', marginLeft: 'auto' }}>
               <div style={{ fontSize: 13, fontWeight: 800, color: '#1e1b18', letterSpacing: '0.08em' }}>STYLE | COMFORT | CONFIDENCE</div>
               <div style={{ fontSize: 11, fontWeight: 600, color: '#8c6d46', marginTop: 3 }}>TEAM DWARKESH CLOTHING & SHOES</div>
-              <div style={{ fontSize: 11, color: '#6d665c', marginTop: 4 }}>Technology &amp; Operations Partner: Dinesh Global Enterprise Private Limited</div>
+              <div style={{ fontSize: 11, color: '#6d665c', marginTop: 4 }}>Operation Partner: Dinesh Global Enterprises Private Limited</div>
             </div>
           </div>
         </div>

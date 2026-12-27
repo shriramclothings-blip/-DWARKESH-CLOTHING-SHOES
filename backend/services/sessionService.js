@@ -153,7 +153,7 @@ async function fetchGeoLocation(ip) {
     };
   }
 
-  const redisKey = `noren:geo:${ip}`;
+  const redisKey = `dwarkesh:geo:${ip}`;
 
   // 1. Try Redis cache
   const redisHit = await withRedis(r => r.get(redisKey));

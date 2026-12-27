@@ -84,7 +84,7 @@ export default function Login() {
             <Link to="/register" style={{ color: '#c9a96e', fontWeight: 700, textDecoration: 'none' }}>Create account</Link>
           </p>
           <p style={{ marginTop: 8, textAlign: 'center', fontSize: 12, color: '#94a3b8' }}>
-            <a href="https://www.shriramclothings.in" style={{ color: '#94a3b8', textDecoration: 'none' }}>← Back to Dwarkesh Clothing & Shoes store</a>
+            <a href="https://www.dwarkeshclothing.in" style={{ color: '#94a3b8', textDecoration: 'none' }}>← Back to Dwarkesh Clothing & Shoes store</a>
           </p>
         </div>
       </div>

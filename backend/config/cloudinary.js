@@ -11,7 +11,7 @@ cloudinary.config({
 const productStorage = new CloudinaryStorage({
   cloudinary,
   params: {
-    folder: 'shriram-clothings/products',
+    folder: 'dwarkesh-clothing/products',
     allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
     transformation: [{ width: 1200, crop: 'limit', quality: 'auto:good', fetch_format: 'auto' }],
   },
@@ -19,7 +19,7 @@ const productStorage = new CloudinaryStorage({
 
 const avatarStorage = new CloudinaryStorage({
   cloudinary,
-  params: { folder: 'shriram-clothings/avatars', allowed_formats: ['jpg', 'jpeg', 'png', 'webp'], transformation: [{ width: 400, height: 400, crop: 'fill', quality: 'auto' }] },
+  params: { folder: 'dwarkesh-clothing/avatars', allowed_formats: ['jpg', 'jpeg', 'png', 'webp'], transformation: [{ width: 400, height: 400, crop: 'fill', quality: 'auto' }] },
 });
 
 const fileFilter = (req, file, cb) => {

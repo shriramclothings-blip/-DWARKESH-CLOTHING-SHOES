@@ -13,7 +13,7 @@ const DEFAULT_FALLBACK_VIDEOS = [
     views_count: 1540,
     created_at: new Date().toISOString(),
     author_name: 'Dwarkesh Clothing & Shoes Official',
-    author_username: 'shriramclothings_official',
+    author_username: 'dwarkeshclothing_official',
     author_avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400',
     author_verified: true,
     media: [
@@ -33,7 +33,7 @@ const DEFAULT_FALLBACK_VIDEOS = [
     views_count: 890,
     created_at: new Date().toISOString(),
     author_name: 'Studio Dwarkesh',
-    author_username: 'studio_shriram',
+    author_username: 'studio_dwarkesh',
     author_avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400',
     author_verified: true,
     media: [

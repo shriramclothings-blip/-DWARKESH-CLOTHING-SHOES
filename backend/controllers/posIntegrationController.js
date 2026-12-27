@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * VENDEXA RetailOS™ × NOREN — POS Integration Controller
+ * DWARKESH CLOTHING & SHOES — POS Integration Controller
  *
  * Sections:
  *   A. Device management   – register, list, revoke POS terminals
@@ -872,9 +872,9 @@ const verifyInvoice = async (req, res) => {
       invoice_status: r.status,
       business_name:  r.business_name,
       issued_at:      r.created_at,
-      // HMAC signature so the frontend can show a "verified by NOREN" badge
+      // HMAC signature so the frontend can show a "verified by Dwarkesh" badge
       signature: crypto
-        .createHmac('sha256', process.env.JWT_SECRET || 'noren-verify')
+        .createHmac('sha256', process.env.JWT_SECRET || 'dwarkesh-verify')
         .update(`${r.bill_no}|${r.total}|${r.payment_status}`)
         .digest('hex')
         .slice(0, 16),
@@ -1204,7 +1204,7 @@ const sendReceiptEmail = async (req, res) => {
       <table width="600" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08)">
         <!-- Header -->
         <tr><td style="background:#1e1b18;padding:24px 32px;text-align:center;border-bottom:2px solid #c9a96e">
-          <img src="https://res.cloudinary.com/dhrrfafxm/image/upload/v1797316793/shriram-clothings/branding/logo-light-official.png" alt="Dwarkesh Clothing & Shoes" style="height:50px;width:auto;max-width:210px;display:block;margin:0 auto 8px" />
+          <img src="http://localhost:5173/logo-light.png" alt="Dwarkesh Clothing & Shoes" style="height:50px;width:auto;max-width:210px;display:block;margin:0 auto 8px" />
           <div style="color:#c9a96e;font-size:11px;letter-spacing:.18em">DIGITAL INVOICE</div>
         </td></tr>
         <!-- Greeting -->

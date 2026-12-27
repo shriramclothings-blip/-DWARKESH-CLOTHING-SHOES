@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════════
-// NOREN SHIPMENT & LOGISTICS PORTAL — DATABASE MIGRATION RUNNER (v2)
+// DWARKESH SHIPMENT & LOGISTICS PORTAL — DATABASE MIGRATION RUNNER (v2)
 // Idempotent: safe to re-run. Executes each statement individually so a
 // failure doesn't roll back the entire migration.
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -58,7 +58,7 @@ function splitStatements(sql) {
 
 async function run() {
   console.log('\n╔══════════════════════════════════════════════════════════════╗');
-  console.log('║   NOREN SHIPMENT & LOGISTICS PORTAL — DATABASE MIGRATION     ║');
+  console.log('║   DWARKESH SHIPMENT & LOGISTICS PORTAL — DATABASE MIGRATION     ║');
   console.log('╚══════════════════════════════════════════════════════════════╝\n');
 
   const sql = fs.readFileSync(MIGRATION_FILE, 'utf8');

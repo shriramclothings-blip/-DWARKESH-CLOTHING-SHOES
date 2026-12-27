@@ -16,19 +16,19 @@ router.post('/verify-otp', authRateLimit, ctrl.verifyRegistrationOTP);
 // ── Cloudinary storage for seller docs ──────────────────────────────────────
 const kycStorage = new CloudinaryStorage({
   cloudinary,
-  params: { folder: 'noren-sellers/kyc', allowed_formats: ['jpg','jpeg','png','pdf','webp'], resource_type: 'auto' },
+  params: { folder: 'dwarkesh-sellers/kyc', allowed_formats: ['jpg','jpeg','png','pdf','webp'], resource_type: 'auto' },
 });
 const uploadKYC = multer({ storage: kycStorage, limits: { fileSize: 5 * 1024 * 1024 } });
 
 const productImgStorage = new CloudinaryStorage({
   cloudinary,
-  params: { folder: 'noren-sellers/products', allowed_formats: ['jpg','jpeg','png','webp'], transformation: [{ quality: 'auto', fetch_format: 'auto' }] },
+  params: { folder: 'dwarkesh-sellers/products', allowed_formats: ['jpg','jpeg','png','webp'], transformation: [{ quality: 'auto', fetch_format: 'auto' }] },
 });
 const uploadProductImgs = multer({ storage: productImgStorage, limits: { fileSize: 5 * 1024 * 1024 } });
 
 const logoStorage = new CloudinaryStorage({
   cloudinary,
-  params: { folder: 'noren-sellers/logos', allowed_formats: ['jpg','jpeg','png','webp'], transformation: [{ width: 400, height: 400, crop: 'limit' }] },
+  params: { folder: 'dwarkesh-sellers/logos', allowed_formats: ['jpg','jpeg','png','webp'], transformation: [{ width: 400, height: 400, crop: 'limit' }] },
 });
 const uploadLogo = multer({ storage: logoStorage, limits: { fileSize: 2 * 1024 * 1024 } });
 

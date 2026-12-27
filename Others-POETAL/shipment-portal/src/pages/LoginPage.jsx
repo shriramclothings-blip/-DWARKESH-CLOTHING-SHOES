@@ -26,7 +26,7 @@ const LoginPage = () => {
     }
   }, [isAuthenticated, navigate, location]);
 
-  // SSO bridge: token passed from the main NOREN admin via URL hash (#auth=...)
+  // SSO bridge: token passed from the main Dwarkesh admin via URL hash (#auth=...)
   useEffect(() => {
     const hash = window.location.hash || '';
     const match = hash.match(/auth=([A-Za-z0-9._-]+)/);
@@ -116,7 +116,7 @@ const LoginPage = () => {
                   value={formData.email}
                   onChange={handleChange}
                   className="form-input pl-10"
-                  placeholder="your.email@shriramclothings.in"
+                  placeholder="your.email@dwarkeshclothing.in"
                   autoComplete="email"
                   disabled={loading}
                   required
@@ -221,8 +221,8 @@ const LoginPage = () => {
           <p>© {new Date().getFullYear()} Dwarkesh Clothing & Shoes. All rights reserved.</p>
           <p className="mt-1">
             Need help?{' '}
-            <a href="mailto:support@shriramclothings.in" className="text-zinc-900 font-medium hover:underline">
-              support@shriramclothings.in
+            <a href="mailto:support@dwarkeshclothing.in" className="text-zinc-900 font-medium hover:underline">
+              support@dwarkeshclothing.in
             </a>
           </p>
         </div>
@@ -250,8 +250,8 @@ const LoginPage = () => {
               </p>
               <p className="text-xs text-gray-500">
                 Contact your administrator or email{' '}
-                <a href="mailto:support@shriramclothings.in" className="text-zinc-900 font-medium underline">
-                  support@shriramclothings.in
+                <a href="mailto:support@dwarkeshclothing.in" className="text-zinc-900 font-medium underline">
+                  support@dwarkeshclothing.in
                 </a>{' '}
                 to reset your staff credentials.
               </p>

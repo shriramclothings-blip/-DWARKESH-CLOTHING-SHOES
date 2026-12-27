@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * NOREN EMAIL PORTAL - Analytics Controller
+ * Dwarkesh EMAIL PORTAL - Analytics Controller
  * Comprehensive email analytics and reporting
  */
 

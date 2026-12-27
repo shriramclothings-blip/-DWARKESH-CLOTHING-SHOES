@@ -39,7 +39,7 @@ const DashboardLayout = ({ children }) => {
         />
       )}
 
-      {/* NOREN AI Assistant Drawer */}
+      {/* Dwarkesh AI Assistant Drawer */}
       <AIAssistantDrawer isOpen={aiOpen} onClose={() => setAiOpen(false)} />
     </div>
   );

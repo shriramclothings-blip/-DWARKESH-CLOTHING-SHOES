@@ -1,15 +1,15 @@
 import { useEffect } from 'react';
 
 export const BRAND    = 'Dwarkesh Clothing & Shoes';
-export const OPERATOR = 'Dinesh Global Enterprise Private Limited';
+export const OPERATOR = 'Dinesh Global Enterprises Private Limited';
 export const COMPANY  = BRAND;
-export const EMAIL    = 'support@shriramclothings.in';
-export const SUPPORT  = 'support@shriramclothings.in';
+export const EMAIL    = 'support@dwarkeshclothing.in';
+export const SUPPORT  = 'support@dwarkeshclothing.in';
 export const ADDRESS  = 'Silver Square Link, Near Sravan Choukdi, Bharuch, Gujarat - 392001, India';
 export const PHONE    = '+91 7984626447';
-export const WEBSITE  = 'https://www.shriramclothings.in';
+export const WEBSITE  = 'https://www.dwarkeshclothing.in';
 export const GRIEVANCE_OFFICER = 'Mayur Rawal';
-export const GRIEVANCE_EMAIL   = 'support@shriramclothings.in';
+export const GRIEVANCE_EMAIL   = 'support@dwarkeshclothing.in';
 
 // Legal identity line used across all policy pages
 export const LEGAL_IDENTITY = `${BRAND} is a premium Indian and western fashion brand for men and women. Technology, operations, infrastructure, and platform management services are provided by our partner ${OPERATOR}. ${OPERATOR} acts solely as the technology, operational, and platform management partner for ${BRAND}, and is not the brand owner of ${BRAND}.`;

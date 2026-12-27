@@ -849,7 +849,7 @@ const executePosSaleTx = async (client, payload, actorUser) => {
   );
   const sale = saleRes.rows[0];
 
-  const ordEmail = finalEmail || storeInfo.email || coInfo.email || coInfo.support_email || 'pos-counter@shriramclothings.in';
+  const ordEmail = finalEmail || storeInfo.email || coInfo.email || coInfo.support_email || 'pos-counter@dwarkeshclothing.in';
   const ordAddress = custAddr || resolvedBillingCounterAddress;
   const ordCity = custAddr ? (custCity || counterCity) : '';
   const ordState = custAddr ? (custState || counterState) : '';

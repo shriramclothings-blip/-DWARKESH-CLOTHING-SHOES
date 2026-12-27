@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * NOREN EMAIL PORTAL - Segments Controller
+ * Dwarkesh EMAIL PORTAL - Segments Controller
  * Handles audience segmentation with dynamic filtering
  */
 

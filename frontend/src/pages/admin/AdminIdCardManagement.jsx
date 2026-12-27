@@ -331,7 +331,7 @@ export default function AdminIdCardManagement() {
                         <img src={c.photo_url} alt={c.full_name} className="w-9 h-9 rounded-lg object-cover bg-white border border-slate-200 shrink-0" />
                       ) : (
                         <div className="w-9 h-9 rounded-lg bg-[#112239] text-[#E6D5BE] font-bold text-xs flex items-center justify-center shrink-0">
-                          {String(c.full_name || 'SR').slice(0, 2).toUpperCase()}
+                          {String(c.full_name || 'DW').slice(0, 2).toUpperCase()}
                         </div>
                       )}
                       <div className="min-w-0">
@@ -465,7 +465,7 @@ export default function AdminIdCardManagement() {
                             <img src={emp.photo_url} alt={emp.full_name} className="w-10 h-10 rounded-xl object-cover border border-slate-200 bg-slate-100" />
                           ) : (
                             <div className="w-10 h-10 rounded-xl bg-[#112239] text-[#E6D5BE] font-extrabold text-xs flex items-center justify-center border border-[#C9A96E]/40">
-                              {String(emp.full_name || 'SR').slice(0, 2).toUpperCase()}
+                              {String(emp.full_name || 'DW').slice(0, 2).toUpperCase()}
                             </div>
                           )}
                           <label

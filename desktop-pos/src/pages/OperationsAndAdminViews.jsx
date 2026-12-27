@@ -972,7 +972,7 @@ export function SettingsView({
             </div>
             <div>
               <label style={{ display: 'block', fontSize: 11.5, fontWeight: 600, marginBottom: 3 }}>Store Email</label>
-              <input type="email" className="input" value={storeForm.store_email} onChange={(e) => setStoreForm({ ...storeForm, store_email: e.target.value })} placeholder="support@shriramclothings.in" />
+              <input type="email" className="input" value={storeForm.store_email} onChange={(e) => setStoreForm({ ...storeForm, store_email: e.target.value })} placeholder="support@dwarkeshclothing.in" />
             </div>
           </div>
 

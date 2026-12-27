@@ -60,7 +60,7 @@ class UpdateCheckResult {
 }
 
 class UpdateService {
-  static const MethodChannel _channel = MethodChannel('com.shriramclothing/updater');
+  static const MethodChannel _channel = MethodChannel('com.dwarkeshclothing/updater');
   static final ValueNotifier<UpdateCheckResult?> latestCheck = ValueNotifier<UpdateCheckResult?>(null);
 
   static Future<(String versionName, int versionCode)> currentAppVersion() async {
@@ -115,7 +115,7 @@ class UpdateService {
     }
     final tmpDir = await getTemporaryDirectory();
     final safeTag = release.versionName.replaceAll(RegExp(r'[^a-zA-Z0-9._-]'), '_');
-    final filePath = '${tmpDir.path}/ShriRamClothings-v$safeTag-${release.versionCode}.apk';
+    final filePath = '${tmpDir.path}/DwarkeshAdmin-v$safeTag-${release.versionCode}.apk';
 
     await ApiClient.downloadToFile(release.apkUrl, filePath, onProgress: onProgress);
 

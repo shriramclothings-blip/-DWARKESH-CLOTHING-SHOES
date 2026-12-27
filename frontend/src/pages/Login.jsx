@@ -220,7 +220,7 @@ function RecoveryHelpPanel() {
 
           {/* Divider note */}
           <p style={{ fontSize: 10, color: '#b8a898', textAlign: 'center', margin: '12px 0 0', letterSpacing: '0.06em' }}>
-            For urgent issues email <a href="mailto:support@shriramclothings.in" style={{ color: '#c9a96e', textDecoration: 'none' }}>support@shriramclothings.in</a>
+            For urgent issues email <a href="mailto:support@dwarkeshclothing.in" style={{ color: '#c9a96e', textDecoration: 'none' }}>support@dwarkeshclothing.in</a>
           </p>
         </div>
       )}

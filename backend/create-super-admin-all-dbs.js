@@ -15,9 +15,9 @@ function cleanUrl(raw) {
 
 async function createOnDb(dbName, url) {
     const pool = new Pool({ connectionString: cleanUrl(url), ssl: { rejectUnauthorized: false } });
-    const email    = process.env.ADMIN_EMAIL    || 'admin@norenfashion.in';
-    const password = process.env.ADMIN_PASSWORD || 'Noren@Admin2024';
-    const name     = 'NOREN Admin';
+    const email    = process.env.ADMIN_EMAIL    || 'admin@dwarkeshclothing.in';
+    const password = process.env.ADMIN_PASSWORD || 'CHANGE_ME_SET_ADMIN_PASSWORD';
+    const name     = 'Dwarkesh Admin';
 
     try {
         const hash = await bcrypt.hash(password, 10);
@@ -49,9 +49,9 @@ async function run() {
     for (const [name, url] of dbs) {
         await createOnDb(name, url);
     }
-    console.log('\nEmail   : admin@norenfashion.in');
-    console.log('Password: Noren@Admin2024');
-    console.log('Login   : https://norenfastion.shop/login\n');
+    console.log('\nEmail   : admin@dwarkeshclothing.in');
+    console.log('Password: CHANGE_ME_SET_ADMIN_PASSWORD');
+    console.log('Login   : https://dwarkeshclothing.in/login\n');
 }
 
 run().catch(e => { console.error('Fatal:', e.message); process.exit(1); });

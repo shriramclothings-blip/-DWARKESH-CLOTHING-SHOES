@@ -323,7 +323,7 @@ export default function WebRTCCallModal({ callData, onClose }) {
             <div className="flex flex-col items-center justify-center gap-4 text-center">
               <div className="relative">
                 <div className="w-32 h-32 rounded-full bg-gradient-to-tr from-amber-500 to-rose-500 flex items-center justify-center text-4xl font-extrabold text-white shadow-2xl animate-pulse ring-8 ring-white/10">
-                  {(callData.caller_name || callData.targetName || 'SR')?.[0]}
+                  {(callData.caller_name || callData.targetName || 'DW')?.[0]}
                 </div>
                 <div className="absolute -bottom-2 right-2 p-2 rounded-full bg-emerald-500 text-white shadow-lg">
                   <Volume2 className="w-5 h-5 animate-bounce" />

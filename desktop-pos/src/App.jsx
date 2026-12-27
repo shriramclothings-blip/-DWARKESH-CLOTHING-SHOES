@@ -438,12 +438,12 @@ export default function App() {
 
   const userRole = String(auth.user?.role || 'cashier').toLowerCase();
   const visibleNav = NAV_ITEMS.filter((item) => item.roles.includes('all') || item.roles.includes(userRole));
-  const userInitials = String(auth.user?.name || 'SR')
+  const userInitials = String(auth.user?.name || 'DW')
     .trim()
     .split(/\s+/)
     .slice(0, 2)
     .map((w) => w[0]?.toUpperCase() || '')
-    .join('') || 'SR';
+    .join('') || 'DW';
 
   const handleToggleFullscreen = async () => {
     try {

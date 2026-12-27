@@ -19,13 +19,13 @@ ALTER TABLE src_orders ADD COLUMN IF NOT EXISTS billing_counter_address TEXT;
 ALTER TABLE src_erp_sales ADD COLUMN IF NOT EXISTS counter_name VARCHAR(150);
 ALTER TABLE src_erp_sales ADD COLUMN IF NOT EXISTS billing_counter_address TEXT;
 
--- Ensure default primary store has verified Shri Ram Clothings Bharuch headquarters if address is empty
+-- Ensure default primary store has verified Dwarkesh Clothing & Shoes Bharuch headquarters if address is empty
 UPDATE src_stores
 SET address = 'Silver Square Link, Near Sravan Choukdi',
     city = COALESCE(NULLIF(city, ''), 'Bharuch'),
     state = COALESCE(NULLIF(state, ''), 'Gujarat'),
     pincode = COALESCE(NULLIF(pincode, ''), '392001'),
     phone = COALESCE(NULLIF(phone, ''), '+91 79846 26447'),
-    email = COALESCE(NULLIF(email, ''), 'support@shriramclothings.in'),
+    email = COALESCE(NULLIF(email, ''), 'support@dwarkeshclothing.in'),
     updated_at = NOW()
 WHERE (address IS NULL OR TRIM(address) = '');

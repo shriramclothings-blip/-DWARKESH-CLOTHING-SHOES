@@ -7,7 +7,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        // NOREN Shipment Portal Monochrome & Editorial Palette
+        // Dwarkesh Shipment Portal Monochrome & Editorial Palette
         canvas: '#f6f7f9',
         sidebar: {
           DEFAULT: '#121316',

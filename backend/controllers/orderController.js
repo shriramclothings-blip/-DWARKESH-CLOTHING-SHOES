@@ -143,7 +143,7 @@ function getIP(req) {
 // Cryptographically random order ID — no two calls can produce the same value
 // Format: SRC + base36(timestamp) + 8 random hex chars → e.g. SRCLxyz0A1B2C3D4
 const generateOrderId = () =>
-  'SRC' +
+  'DWK' +
   Date.now().toString(36).toUpperCase() +
   crypto.randomBytes(4).toString('hex').toUpperCase();
 

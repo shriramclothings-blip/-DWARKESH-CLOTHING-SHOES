@@ -1,4 +1,4 @@
-# NOREN Support Portal — Deployment Guide
+# Dwarkesh Support Portal — Deployment Guide
 
 ## Architecture
 
@@ -17,7 +17,7 @@ No second backend. No duplicate data.
 
 ## Prerequisites
 
-- The existing NOREN backend must be deployed and running
+- The existing DWARKESH backend must be deployed and running
 - The backend `.env` must be configured (see backend README)
 - Your backend URL must be accessible at `VITE_API_URL`
 
@@ -30,7 +30,7 @@ Copy `.env.example` to `.env` and fill in:
 ```env
 VITE_API_URL=https://your-noren-backend.onrender.com
 VITE_SOCKET_URL=https://your-noren-backend.onrender.com
-VITE_PORTAL_NAME=NOREN Support Portal
+VITE_PORTAL_NAME=Dwarkesh Support Portal
 ```
 
 **Never hardcode secrets in this file.**
@@ -148,7 +148,7 @@ All other data (customers, orders, sellers, influencers, UTM analytics) is read 
 ## 7. Development
 
 ```bash
-# Terminal 1: Start the existing NOREN backend
+# Terminal 1: Start the existing DWARKESH backend
 cd backend && npm run dev
 
 # Terminal 2: Start the support portal

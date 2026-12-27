@@ -88,7 +88,7 @@ export default function BarcodeLabelStudio({ user, notify, settings, focusProduc
     const company = settings?.company || {};
     return {
       brandName: company.brand_name || company.company_name || 'DWARKESH CLOTHING & SHOES',
-      brandShort: 'SRC',
+      brandShort: 'DWK',
     };
   }, [settings]);
 
@@ -221,7 +221,7 @@ export default function BarcodeLabelStudio({ user, notify, settings, focusProduc
                 title: p.title,
                 subtitle: `ID ${p.product_code || p.id} · ${p.category_name || 'Apparel'}`,
                 code: template === 'qr' && qrPayload === 'url'
-                  ? `https://shriramclothings.in/product/${p.product_code || p.id}`
+                  ? `https://dwarkeshclothing.in/product/${p.product_code || p.id}`
                   : masterCode(p),
                 codeText: masterSku(p) || masterCode(p),
                 priceText: formatINR(p.selling_price),
@@ -232,7 +232,7 @@ export default function BarcodeLabelStudio({ user, notify, settings, focusProduc
                   title: p.title,
                   subtitle: `${v.color ? `${v.color} · ` : ''}Size ${v.size}`,
                   code: template === 'qr' && qrPayload === 'url'
-                    ? `https://shriramclothings.in/product/${p.product_code || p.id}`
+                    ? `https://dwarkeshclothing.in/product/${p.product_code || p.id}`
                     : codes.barcode,
                   codeText: codes.sku || codes.barcode,
                   priceText: formatINR(v.selling_price || p.selling_price),
@@ -457,7 +457,7 @@ export default function BarcodeLabelStudio({ user, notify, settings, focusProduc
           ? {
               title: p.title,
               subtitle: `ID ${p.product_code || p.id}`,
-              code: template === 'qr' && qrPayload === 'url' ? `https://shriramclothings.in/product/${p.product_code || p.id}` : masterCode(p),
+              code: template === 'qr' && qrPayload === 'url' ? `https://dwarkeshclothing.in/product/${p.product_code || p.id}` : masterCode(p),
               codeText: masterSku(p) || masterCode(p),
               priceText: formatINR(p.selling_price),
             }
@@ -466,7 +466,7 @@ export default function BarcodeLabelStudio({ user, notify, settings, focusProduc
               return {
                 title: p.title,
                 subtitle: `Size ${v.size}${v.color ? ` · ${v.color}` : ''}`,
-                code: template === 'qr' && qrPayload === 'url' ? `https://shriramclothings.in/product/${p.product_code || p.id}` : codes.barcode,
+                code: template === 'qr' && qrPayload === 'url' ? `https://dwarkeshclothing.in/product/${p.product_code || p.id}` : codes.barcode,
                 codeText: codes.sku || codes.barcode,
                 priceText: formatINR(v.selling_price || p.selling_price),
               };

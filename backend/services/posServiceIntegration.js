@@ -1,7 +1,7 @@
 /**
  * POS Service Integration
  * 
- * Coordinates existing NOREN services (Email, AI, Messaging) with POS invoice sync.
+ * Coordinates existing DWARKESH services (Email, AI, Messaging) with POS invoice sync.
  * Automatically triggers appropriate services when invoices are synced from POS devices.
  */
 

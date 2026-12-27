@@ -330,7 +330,7 @@ function drawPortraitFrontPdf(doc, W, H, data, assets) {
     if (assets.logoBuf) {
       doc.image(assets.logoBuf, W * 0.07, H * 0.045, { fit: [W * 0.21, H * 0.1], align: 'center', valign: 'center' });
     } else {
-      doc.font('Helvetica-Bold').fontSize(15).fillColor(primary).text('SR', W * 0.08, H * 0.055);
+      doc.font('Helvetica-Bold').fontSize(15).fillColor(primary).text('DW', W * 0.08, H * 0.055);
     }
   }
   doc.font('Helvetica-Bold')
@@ -362,7 +362,7 @@ function drawPortraitFrontPdf(doc, W, H, data, assets) {
     doc.restore();
   } else {
     doc.font('Helvetica-Bold').fontSize(18).fillColor('#94A3B8')
-      .text(String(data.full_name || 'SR').slice(0, 2).toUpperCase(), photoX, photoY + photoH * 0.35, { width: photoW, align: 'center' });
+      .text(String(data.full_name || 'DW').slice(0, 2).toUpperCase(), photoX, photoY + photoH * 0.35, { width: photoW, align: 'center' });
   }
 
   // Category Pill Badge (top-left edge or under photo)
@@ -446,7 +446,7 @@ function drawPortraitFrontPdf(doc, W, H, data, assets) {
   doc.font('Helvetica')
     .fontSize(5.5)
     .fillColor('#F8FAFC')
-    .text(frontCfg.websiteFooter || 'www.shriramclothings.in', 8, H * 0.955, { width: W - 16, align: 'center' });
+    .text(frontCfg.websiteFooter || 'www.dwarkeshclothing.in', 8, H * 0.955, { width: W - 16, align: 'center' });
 }
 
 function drawPortraitBackPdf(doc, W, H, data, assets) {
@@ -620,7 +620,7 @@ function drawLandscapeFrontPdf(doc, W, H, data, assets) {
   doc.font('Helvetica').fontSize(4.6).fillColor(textMuted).text(frontCfg.signatureLabel || 'Authorized Signatory', W * 0.71, H * 0.81, { width: W * 0.27, align: 'center' });
 
   doc.font('Helvetica').fontSize(5.2).fillColor('#FFFFFF')
-    .text(frontCfg.websiteFooter || 'www.shriramclothings.in', 10, H * 0.925, { width: W - 20, align: 'center' });
+    .text(frontCfg.websiteFooter || 'www.dwarkeshclothing.in', 10, H * 0.925, { width: W - 20, align: 'center' });
 }
 
 function drawLandscapeBackPdf(doc, W, H, data, assets) {
@@ -797,7 +797,7 @@ async function generateCardPngBuffer(card, side = 'both') {
   const qrUri = bufToDataUri(assets.qrBuf);
   const barcodeUri = bufToDataUri(assets.barcodeBuf);
 
-  const initials = escapeXml(String(card.full_name || 'SR').slice(0, 2).toUpperCase());
+  const initials = escapeXml(String(card.full_name || 'DW').slice(0, 2).toUpperCase());
   const bullets = (Array.isArray(backCfg.policyBullets) && backCfg.policyBullets.length
     ? backCfg.policyBullets
     : [
@@ -816,7 +816,7 @@ async function generateCardPngBuffer(card, side = 'both') {
         <rect x="0" y="0" width="${W}" height="${H}" fill="${surface}" />
         <path d="M290,0 C460,95 585,180 ${W},255 L${W},0 Z" fill="${cream}" opacity="0.45" />
         <path d="M445,0 C540,42 600,90 ${W},132 L${W},0 Z" fill="${primary}" />
-        ${logoUri ? `<image href="${logoUri}" x="42" y="42" width="136" height="92" preserveAspectRatio="xMidYMid meet" />` : `<text x="58" y="102" font-size="48" font-weight="800" fill="${primary}">SR</text>`}
+        ${logoUri ? `<image href="${logoUri}" x="42" y="42" width="136" height="92" preserveAspectRatio="xMidYMid meet" />` : `<text x="58" y="102" font-size="48" font-weight="800" fill="${primary}">DW</text>`}
         <text x="192" y="84" font-family="Arial, sans-serif" font-size="31" font-weight="800" fill="${primary}">${escapeXml(frontCfg.brandTitle || 'Dwarkesh Clothing & Shoes')}</text>
         <text x="194" y="114" font-family="Arial, sans-serif" font-size="18" fill="${textMuted}">${escapeXml(frontCfg.tagline || 'Fashion • Style • Trust')}</text>
 
@@ -848,7 +848,7 @@ async function generateCardPngBuffer(card, side = 'both') {
 
         <path d="M0,925 C190,958 460,958 ${W},915 L${W},${H} L0,${H} Z" fill="${primary}" />
         <path d="M0,925 C190,958 460,958 ${W},915" fill="none" stroke="${gold}" stroke-width="4" />
-        <text x="${W / 2}" y="974" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#F8FAFC">${escapeXml(frontCfg.websiteFooter || 'www.shriramclothings.in')}</text>
+        <text x="${W / 2}" y="974" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#F8FAFC">${escapeXml(frontCfg.websiteFooter || 'www.dwarkeshclothing.in')}</text>
       </g>
       <rect x="0" y="0" width="${W}" height="${H}" rx="28" ry="28" fill="none" stroke="#CBD5E1" stroke-width="2" />
     </g>
@@ -920,7 +920,7 @@ async function generateCardPngBuffer(card, side = 'both') {
         <text x="856" y="492" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="${textMuted}">${escapeXml(frontCfg.signatureLabel || 'Authorized Signatory')}</text>
 
         <rect x="0" y="568" width="${W}" height="70" fill="${primary}" />
-        <text x="${W / 2}" y="612" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#FFFFFF">${escapeXml(frontCfg.websiteFooter || 'www.shriramclothings.in')}</text>
+        <text x="${W / 2}" y="612" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#FFFFFF">${escapeXml(frontCfg.websiteFooter || 'www.dwarkeshclothing.in')}</text>
       </g>
       <rect x="0" y="0" width="${W}" height="${H}" rx="26" ry="26" fill="none" stroke="#CBD5E1" stroke-width="2" />
     </g>

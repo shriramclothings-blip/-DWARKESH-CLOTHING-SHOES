@@ -1,4 +1,4 @@
-# Instructions for the AI integrating this app with the Shri Ram Clothing's website
+# Instructions for the AI integrating this app with the Dwarkesh Clothing & Shoes website
 
 Read `lib/main.dart` first. First inspect the existing backend and map these to its real models. All routes are HTTPS, require `Authorization: Bearer <admin key>`, and must reject anyone who is not admin. Never embed the key in the app.
 
@@ -20,7 +20,7 @@ Read `lib/main.dart` first. First inspect the existing backend and map these to 
 order.created, order status change, payment, POS sale, invoice created, invoice downloaded (by any customer), product added/updated, low stock, new customer, return/refund. Write them from one shared function so website and POS both use it.
 
 ## Alerts when the app is closed (required)
-1. Create a Firebase project, add Android app `com.shriramclothing.shri_ram_clothing`.
+1. Create a Firebase project, add Android app `com.dwarkeshclothing.admin`.
 2. Put `google-services.json` in `android/app/` and add the Google services Gradle plugin in setup.sh.
 3. On every event, send FCM to saved tokens with `notification:{title,body}` and `android:{priority:"high", notification:{channel_id:"srk_alerts", sound:"chime"}}`.
 4. Keep the service account key on the server only.

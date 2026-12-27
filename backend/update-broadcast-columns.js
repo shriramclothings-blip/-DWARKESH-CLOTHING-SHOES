@@ -39,7 +39,7 @@ async function updateDatabase(url, name) {
     try {
       await client.query(`
         UPDATE src_email_scheduled_broadcasts 
-        SET company_name = 'Dinesh Global Enterprises Pvt Ltd' 
+        SET company_name = 'Dinesh Global Enterprises Private Limited' 
         WHERE company_name = 'Dinesh Global Pvt Ltd' OR company_name IS NULL
       `);
       console.log('✅ Updated company name to full format');

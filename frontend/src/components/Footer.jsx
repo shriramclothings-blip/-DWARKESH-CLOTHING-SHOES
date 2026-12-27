@@ -71,13 +71,13 @@ const ACCOUNT_PORTAL_LINKS = [
 ];
 
 const EXTERNAL_LINKS = [
-  ['Seller Portal', 'https://seller.shriramclothings.in'],
-  ['Instagram Official', 'https://www.instagram.com/shriramclothings'],
-  ['Facebook Official', 'https://www.facebook.com/shriramclothings'],
-  ['YouTube Channel', 'https://www.youtube.com/@shriramclothings'],
-  ['Pinterest Lookbook', 'https://in.pinterest.com/shriramclothings'],
-  ['X (Twitter)', 'https://x.com/shriramclothings'],
-  ['LinkedIn Profile', 'https://www.linkedin.com/company/shriramclothings'],
+  ['Seller Portal', 'https://seller.dwarkeshclothing.in'],
+  ['Instagram Official', 'https://www.instagram.com/dwarkeshclothing'],
+  ['Facebook Official', 'https://www.facebook.com/dwarkeshclothing'],
+  ['YouTube Channel', 'https://www.youtube.com/@dwarkeshclothing'],
+  ['Pinterest Lookbook', 'https://in.pinterest.com/dwarkeshclothing'],
+  ['X (Twitter)', 'https://x.com/dwarkeshclothing'],
+  ['LinkedIn Profile', 'https://www.linkedin.com/company/dwarkeshclothing'],
   ['Google Maps Store', 'https://maps.google.com/?q=Silver+Square+Link+Near+Sravan+Choukdi+Bharuch+Gujarat+392001'],
 ];
 
@@ -145,7 +145,7 @@ export default function Footer() {
       : 'Dwarkesh Clothing & Shoes brings together timeless Indian elegance and contemporary fashion for men & women. Wear the elegance with style, comfort, and confidence.';
 
   const phone       = settings.footer_phone    || '+91 79846 26447';
-  const emailAddr   = settings.footer_email    || 'support@shriramclothings.in';
+  const emailAddr   = settings.footer_email    || 'support@dwarkeshclothing.in';
   const whatsapp    = (settings.footer_whatsapp || '917984626447').replace(/\D/g, '');
   const address     = settings.footer_address  || 'Silver Square Link, Near Sravan Choukdi, Bharuch, Gujarat - 392001, India';
   const rawDesc     = settings.footer_description || '';
@@ -175,9 +175,9 @@ export default function Footer() {
   const unhover   = (e) => e.currentTarget.style.color = '#9e9a94';
 
   const SOCIALS = [
-    { href: settings.footer_instagram || 'https://www.instagram.com/shriramclothings', Icon: InstagramIcon, label: 'Instagram', hoverBg: '#e1306c' },
-    { href: settings.footer_facebook  || 'https://www.facebook.com/shriramclothings',  Icon: FacebookIcon,  label: 'Facebook',  hoverBg: '#1877f2' },
-    { href: settings.footer_youtube   || 'https://www.youtube.com/@shriramclothings',   Icon: YoutubeIcon,   label: 'YouTube',   hoverBg: '#ff0000' },
+    { href: settings.footer_instagram || 'https://www.instagram.com/dwarkeshclothing', Icon: InstagramIcon, label: 'Instagram', hoverBg: '#e1306c' },
+    { href: settings.footer_facebook  || 'https://www.facebook.com/dwarkeshclothing',  Icon: FacebookIcon,  label: 'Facebook',  hoverBg: '#1877f2' },
+    { href: settings.footer_youtube   || 'https://www.youtube.com/@dwarkeshclothing',   Icon: YoutubeIcon,   label: 'YouTube',   hoverBg: '#ff0000' },
     { href: `https://wa.me/${whatsapp}`,                                                 Icon: WhatsAppIcon,  label: 'WhatsApp',  hoverBg: '#25d366' },
   ];
 
@@ -317,7 +317,7 @@ export default function Footer() {
               </p>
               <p style={{ fontSize: 12.5, color: '#8c877e' }}>
                 Technology, Operations &amp; Platform Management Partner:{' '}
-                <span style={{ color: '#c9a96e', fontWeight: 500 }}>Dinesh Global Enterprise Private Limited</span>
+                <span style={{ color: '#c9a96e', fontWeight: 500 }}>Dinesh Global Enterprises Private Limited</span>
               </p>
             </div>
             <p style={{ fontSize: 12.5, color: '#b8a898', letterSpacing: '0.06em', fontWeight: 500 }}>

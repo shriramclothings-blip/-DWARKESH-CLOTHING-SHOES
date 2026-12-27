@@ -478,7 +478,7 @@ export function ProductsView({ products, onRefresh }) {
                     title="Share product link with photo on WhatsApp"
                     onClick={() => {
                       const code = p.product_code || p.id;
-                      const url = `https://shriramclothings.in/product/${code}`;
+                      const url = `https://dwarkeshclothing.in/product/${code}`;
                       const priceVal = Number(p.discount_price || p.price || 0);
                       const msg = `${p.title} (ID: ${code})\nPrice: Rs.${priceVal.toLocaleString('en-IN')}\nShop now: ${url}`;
                       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');

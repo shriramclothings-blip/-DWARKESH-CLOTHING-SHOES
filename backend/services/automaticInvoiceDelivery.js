@@ -159,10 +159,10 @@ ${invoiceUrl}
 
 *Need Help?*
 Contact us: ${company.phone || '+91 79846 26447'}
-Email: ${company.email || 'support@shriramclothings.in'}
+Email: ${company.email || 'support@dwarkeshclothing.in'}
 
 _${company.company_name || 'Dwarkesh Clothing & Shoes'}_
-${company.website || 'www.shriramclothings.in'}`;
+${company.website || 'www.dwarkeshclothing.in'}`;
 
         const activeInstanceName = whatsappService.getDefaultInstance() || process.env.WA_DEFAULT_INSTANCE || 'default';
         const instance = whatsappService.instances?.get(activeInstanceName);

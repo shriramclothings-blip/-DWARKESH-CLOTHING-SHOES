@@ -1,5 +1,5 @@
 -- ============================================================================
--- NOREN EMAIL PORTAL - DATABASE SCHEMA
+-- Dwarkesh EMAIL PORTAL - DATABASE SCHEMA
 -- Migration 007: Email Portal Tables
 -- ============================================================================
 -- Purpose: Create tables for Email Operations & Marketing Portal
@@ -399,10 +399,10 @@ COMMENT ON TABLE src_email_campaign_recipients IS 'Individual recipient tracking
 -- ────────────────────────────────────────────────────────────────────────────
 INSERT INTO src_email_sender_identities (name, email, reply_to, identity_type, is_default, is_active, verification_status, verified_at)
 VALUES 
-  ('NOREN', 'noreply@norenfastion.shop', 'supportnoren1@gmail.com', 'system', TRUE, TRUE, 'verified', NOW()),
-  ('NOREN Support', 'supportnoren1@gmail.com', 'supportnoren1@gmail.com', 'system', FALSE, TRUE, 'verified', NOW()),
-  ('NOREN Marketing', 'marketing@norenfastion.shop', 'supportnoren1@gmail.com', 'domain', FALSE, TRUE, 'pending', NULL),
-  ('NOREN HR', 'hr@norenfastion.shop', 'supportnoren1@gmail.com', 'domain', FALSE, TRUE, 'pending', NULL)
+  ('DWARKESH', 'noreply@dwarkeshclothing.in', 'support@dwarkeshclothing.in', 'system', TRUE, TRUE, 'verified', NOW()),
+  ('Dwarkesh Support', 'support@dwarkeshclothing.in', 'support@dwarkeshclothing.in', 'system', FALSE, TRUE, 'verified', NOW()),
+  ('Dwarkesh Marketing', 'marketing@dwarkeshclothing.in', 'support@dwarkeshclothing.in', 'domain', FALSE, TRUE, 'pending', NULL),
+  ('Dwarkesh HR', 'hr@dwarkeshclothing.in', 'support@dwarkeshclothing.in', 'domain', FALSE, TRUE, 'pending', NULL)
 ON CONFLICT (email) DO NOTHING;
 
 -- ────────────────────────────────────────────────────────────────────────────

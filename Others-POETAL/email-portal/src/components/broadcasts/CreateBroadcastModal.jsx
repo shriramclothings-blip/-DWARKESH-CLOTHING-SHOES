@@ -14,7 +14,7 @@ const CreateBroadcastModal = ({ isOpen, onClose, onSuccess, editingBroadcast }) 
     description: '',
     subject: '',
     template_id: '',
-    company_name: 'Dinesh Global Enterprises Pvt Ltd',
+    company_name: 'Dinesh Global Enterprises Private Limited',
     custom_content: '',
     cta_text: '',
     cta_url: '',
@@ -45,7 +45,7 @@ const CreateBroadcastModal = ({ isOpen, onClose, onSuccess, editingBroadcast }) 
           description: editingBroadcast.description || '',
           subject: editingBroadcast.subject || '',
           template_id: editingBroadcast.template_id || '',
-          company_name: editingBroadcast.company_name || 'Dinesh Global Enterprises Pvt Ltd',
+          company_name: editingBroadcast.company_name || 'Dinesh Global Enterprises Private Limited',
           custom_content: editingBroadcast.custom_content || '',
           cta_text: editingBroadcast.cta_text || '',
           cta_url: editingBroadcast.cta_url || '',
@@ -66,7 +66,7 @@ const CreateBroadcastModal = ({ isOpen, onClose, onSuccess, editingBroadcast }) 
           description: '',
           subject: '',
           template_id: '',
-          company_name: 'Dinesh Global Enterprises Pvt Ltd',
+          company_name: 'Dinesh Global Enterprises Private Limited',
           custom_content: '',
           cta_text: '',
           cta_url: '',
@@ -236,7 +236,7 @@ const CreateBroadcastModal = ({ isOpen, onClose, onSuccess, editingBroadcast }) 
             name="company_name"
             value={formData.company_name}
             onChange={handleChange}
-            placeholder="Dinesh Global Enterprises Pvt Ltd"
+            placeholder="Dinesh Global Enterprises Private Limited"
           />
           <p className="text-xs text-gray-500 -mt-2">
             This will be displayed in the email template

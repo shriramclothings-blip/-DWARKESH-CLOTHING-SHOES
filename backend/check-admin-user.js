@@ -35,15 +35,15 @@ async function checkOrCreateAdmin() {
       console.log('⚠️  No admin users found. Creating one...\n');
       
       // Create admin user
-      const email = process.env.ADMIN_EMAIL || 'admin@norenfashion.in';
-      const password = process.env.ADMIN_PASSWORD || 'Noren@Admin2024';
+      const email = process.env.ADMIN_EMAIL || 'admin@dwarkeshclothing.in';
+      const password = process.env.ADMIN_PASSWORD || 'CHANGE_ME_SET_ADMIN_PASSWORD';
       const hashedPassword = await bcrypt.hash(password, 10);
       
       const newUser = await pool.query(`
         INSERT INTO src_users (name, email, password, role, is_verified, created_at)
         VALUES ($1, $2, $3, 'admin', true, NOW())
         RETURNING id, name, email, role
-      `, ['NOREN Admin', email, hashedPassword]);
+      `, ['Dwarkesh Admin', email, hashedPassword]);
       
       console.log('✅ Admin user created:\n');
       console.log(`   • ID: ${newUser.rows[0].id}`);
@@ -54,7 +54,7 @@ async function checkOrCreateAdmin() {
 
     console.log('\n🌐 Email Portal Login:');
     console.log('   URL: http://localhost:5177/login');
-    console.log('   Email: admin@norenfashion.in (or ADMIN_EMAIL from .env)');
+    console.log('   Email: admin@dwarkeshclothing.in (or ADMIN_EMAIL from .env)');
     console.log('   Password: Your ADMIN_PASSWORD from .env\n');
 
     process.exit(0);

@@ -1455,7 +1455,7 @@ const updateCounter = async (req, res) => {
 // E. DOWNLOAD, INSTALLATION, ACTIVATION ANALYTICS & APPLICATION RELEASES
 // ═════════════════════════════════════════════════════════════════════════════
 
-const GITHUB_REPO = process.env.GITHUB_POS_REPO || 'shriramclothings-blip/shri-ram-clothing-2.0.1';
+const GITHUB_REPO = process.env.GITHUB_POS_REPO || 'dwarkeshclothing/dwarkesh-clothing-shoes-2.0.1';
 const RELEASE_DIR = path.join(__dirname, '..', '..', 'desktop-pos', 'release');
 let _lastGitHubSyncAt = 0;
 
@@ -1467,7 +1467,7 @@ function fetchHttpsText(urlStr, extraHeaders = {}, redirectsLeft = 4) {
         hostname: u.hostname,
         path: u.pathname + u.search,
         headers: {
-          'User-Agent': 'ShriRamClothings-POS-Updater/1.0',
+          'User-Agent': 'DwarkeshPOS-Updater/1.0',
           Accept: 'application/vnd.github+json',
           ...extraHeaders,
         },
@@ -1516,8 +1516,8 @@ function computeFileSha512(filePath) {
 function findLocalExeForVersion(version, installerType = 'nsis') {
   if (!fs.existsSync(RELEASE_DIR)) return null;
   const exact = installerType === 'portable'
-    ? path.join(RELEASE_DIR, `ShriRamClothings-POS-Portable-${version}-x64.exe`)
-    : path.join(RELEASE_DIR, `ShriRamClothings-POS-Setup-${version}-x64.exe`);
+    ? path.join(RELEASE_DIR, `DwarkeshPOS-Portable-${version}-x64.exe`)
+    : path.join(RELEASE_DIR, `DwarkeshPOS-Setup-${version}-x64.exe`);
   if (fs.existsSync(exact)) return exact;
   return null;
 }
@@ -1807,11 +1807,11 @@ const getLatestReleasePublic = async (req, res) => {
         setup_available: setupAvailable,
         portable_available: portableAvailable,
         setup_download_url: origin
-          ? `${origin}/api/pos-releases/download/${rel.id}/ShriRamClothings-POS-Setup-${ver}-x64.exe?type=nsis&source=pos_app`
-          : `/api/pos-releases/download/${rel.id}/ShriRamClothings-POS-Setup-${ver}-x64.exe?type=nsis&source=pos_app`,
+          ? `${origin}/api/pos-releases/download/${rel.id}/DwarkeshPOS-Setup-${ver}-x64.exe?type=nsis&source=pos_app`
+          : `/api/pos-releases/download/${rel.id}/DwarkeshPOS-Setup-${ver}-x64.exe?type=nsis&source=pos_app`,
         portable_download_url: origin
-          ? `${origin}/api/pos-releases/download/${rel.id}/ShriRamClothings-POS-Portable-${ver}-x64.exe?type=portable&source=pos_app`
-          : `/api/pos-releases/download/${rel.id}/ShriRamClothings-POS-Portable-${ver}-x64.exe?type=portable&source=pos_app`,
+          ? `${origin}/api/pos-releases/download/${rel.id}/DwarkeshPOS-Portable-${ver}-x64.exe?type=portable&source=pos_app`
+          : `/api/pos-releases/download/${rel.id}/DwarkeshPOS-Portable-${ver}-x64.exe?type=portable&source=pos_app`,
         feed_url: origin ? `${origin}/api/pos-releases/feed` : '/api/pos-releases/feed',
       },
     });
@@ -1836,7 +1836,7 @@ const getUpdateFeedYml = async (req, res) => {
       return res.status(404).send('No active release published');
     }
 
-    const setupName = `ShriRamClothings-POS-Setup-${rel.version}-x64.exe`;
+    const setupName = `DwarkeshPOS-Setup-${rel.version}-x64.exe`;
     let sha512 = rel.sha512_checksum || null;
     let size = Number(rel.file_size_bytes || 0);
 
@@ -1952,8 +1952,8 @@ const downloadReleaseTracked = async (req, res) => {
     await pool.query(`UPDATE src_app_releases SET download_count = download_count + 1 WHERE id=$1`, [rel.id]);
 
     const exactFilename = installerType === 'portable'
-      ? `ShriRamClothings-POS-Portable-${rel.version}-x64.exe`
-      : `ShriRamClothings-POS-Setup-${rel.version}-x64.exe`;
+      ? `DwarkeshPOS-Portable-${rel.version}-x64.exe`
+      : `DwarkeshPOS-Setup-${rel.version}-x64.exe`;
 
     // 1. Direct local binary matching exact version
     const localFile = findLocalExeForVersion(rel.version, installerType);

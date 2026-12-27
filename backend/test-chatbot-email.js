@@ -11,7 +11,7 @@ async function testChatbotEmail() {
   console.log('🤖 Testing AI Chatbot Email Feature\n');
   
   // Your Gmail address for testing
-  const testEmail = 'supportnoren1@gmail.com';
+  const testEmail = 'support@dwarkeshclothing.in';
   
   console.log(`📧 Testing with email: ${testEmail}`);
   console.log('🔄 Making API call to chatbot...\n');
@@ -39,7 +39,7 @@ async function testChatbotEmail() {
     console.log('📊 Email Data:', JSON.stringify(emailResponse.data, null, 2));
   }
   
-  console.log('\n🎉 Test completed! Check your email: supportnoren1@gmail.com');
+  console.log('\n🎉 Test completed! Check your email: support@dwarkeshclothing.in');
   console.log('📌 Don\'t forget to check spam/junk folder if not in inbox!');
 }
 

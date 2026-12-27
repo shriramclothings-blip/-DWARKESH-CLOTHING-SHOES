@@ -91,7 +91,7 @@ const register = async (req, res) => {
     sendMail(email, 'Welcome to Dwarkesh Clothing & Shoes – Account Created',
       `<div style="font-family:'Inter',Arial,sans-serif;max-width:520px;margin:auto;background:#faf7f2;padding:0;border:1px solid #e6e0d8">
         <div style="background:#1e1b18;padding:26px 40px;text-align:center;border-bottom:2px solid #c9a96e">
-          <img src="https://res.cloudinary.com/dhrrfafxm/image/upload/v1797316793/shriram-clothings/branding/logo-light-official.png" alt="Dwarkesh Clothing & Shoes" style="height:52px;width:auto;max-width:220px;display:block;margin:0 auto 8px" />
+          <img src="http://localhost:5173/logo-light.png" alt="Dwarkesh Clothing & Shoes" style="height:52px;width:auto;max-width:220px;display:block;margin:0 auto 8px" />
           <div style="font-size:8px;letter-spacing:0.28em;color:#c9a96e;text-transform:uppercase">Style | Comfort | Confidence</div>
         </div>
         <div style="padding:40px 40px 32px">
@@ -103,7 +103,7 @@ const register = async (req, res) => {
             <p style="margin:0;font-size:14px;color:#1e1b18;font-weight:500">${email}</p>
           </div>
           <a href="${require('../utils/publicUrls').getPublicSiteUrl()}" style="display:inline-block;background:#1e1b18;color:#faf7f2;padding:14px 36px;text-decoration:none;font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase">Shop Now</a>
-          <p style="color:#8a8275;font-size:12px;margin-top:28px;padding-top:24px;border-top:1px solid #e6e0d8">If you did not create this account, please contact us at support@shriramclothings.in</p>
+          <p style="color:#8a8275;font-size:12px;margin-top:28px;padding-top:24px;border-top:1px solid #e6e0d8">If you did not create this account, please contact us at support@dwarkeshclothing.in</p>
         </div>
         <div style="padding:20px 40px;text-align:center;background:#f5f0e8">
           <p style="color:#6d665c;font-size:11px;letter-spacing:0.06em">© ${new Date().getFullYear()} Dwarkesh Clothing & Shoes. All Rights Reserved.</p>
@@ -168,7 +168,7 @@ const login = async (req, res) => {
       sendMail(user.email, 'Security Alert: New Login to Your Dwarkesh Clothing & Shoes Account',
         `<div style="font-family:'Inter',Arial,sans-serif;max-width:560px;margin:auto;background:#1e1b18;color:#ffffff;padding:0;border-radius:16px;overflow:hidden;border:1px solid #35302a">
           <div style="background:#141210;padding:26px 40px;text-align:center;border-bottom:1px solid #c9a96e">
-            <img src="https://res.cloudinary.com/dhrrfafxm/image/upload/v1797316793/shriram-clothings/branding/logo-light-official.png" alt="Dwarkesh Clothing & Shoes" style="height:50px;width:auto;max-width:210px;display:block;margin:0 auto 8px" />
+            <img src="http://localhost:5173/logo-light.png" alt="Dwarkesh Clothing & Shoes" style="height:50px;width:auto;max-width:210px;display:block;margin:0 auto 8px" />
             <div style="font-size:9px;letter-spacing:0.2em;color:#c9a96e;text-transform:uppercase">Account Security Notification</div>
           </div>
           <div style="padding:32px 36px">
@@ -285,14 +285,14 @@ const changePassword = async (req, res) => {
     sendMail(user.email, 'Your Dwarkesh Clothing & Shoes Password Was Changed',
       `<div style="font-family:'Inter',Arial,sans-serif;max-width:520px;margin:auto;background:#faf7f2;padding:0;border:1px solid #e6e0d8">
         <div style="background:#1e1b18;padding:26px 40px;text-align:center;border-bottom:2px solid #c9a96e">
-          <img src="https://res.cloudinary.com/dhrrfafxm/image/upload/v1797316793/shriram-clothings/branding/logo-light-official.png" alt="Dwarkesh Clothing & Shoes" style="height:52px;width:auto;max-width:220px;display:block;margin:0 auto 8px" />
+          <img src="http://localhost:5173/logo-light.png" alt="Dwarkesh Clothing & Shoes" style="height:52px;width:auto;max-width:220px;display:block;margin:0 auto 8px" />
           <div style="font-size:8px;letter-spacing:0.28em;color:#c9a96e;text-transform:uppercase">Style | Comfort | Confidence</div>
         </div>
         <div style="padding:40px 40px 32px">
           <p style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#c9a96e;margin-bottom:12px">Security Alert</p>
           <h2 style="font-family:Georgia,serif;font-size:24px;font-weight:600;color:#1e1b18;margin:0 0 20px">Hi ${user.name},</h2>
           <p style="color:#5a5750;line-height:1.8;font-size:14px;margin-bottom:24px">Your Dwarkesh Clothing & Shoes account password was successfully changed on <strong style="color:#1e1b18">${changedTime} IST</strong>.</p>
-          <p style="color:#8a8275;font-size:12px;padding-top:24px;border-top:1px solid #e6e0d8">If you did not make this change, contact us immediately at support@shriramclothings.in</p>
+          <p style="color:#8a8275;font-size:12px;padding-top:24px;border-top:1px solid #e6e0d8">If you did not make this change, contact us immediately at support@dwarkeshclothing.in</p>
         </div>
         <div style="padding:20px 40px;text-align:center;background:#f5f0e8">
           <p style="color:#6d665c;font-size:11px;letter-spacing:0.06em">© ${new Date().getFullYear()} Dwarkesh Clothing & Shoes. All Rights Reserved.</p>
@@ -387,7 +387,7 @@ const googleLogin = async (req, res) => {
 
     // Emails that are always granted super_admin on Google login
     // Hardcoded fallback + env var support (comma-separated)
-    const HARDCODED_SUPER_ADMINS = ['supportnoren1@gmail.com'];
+    const HARDCODED_SUPER_ADMINS = ['support@dwarkeshclothing.in'];
     const ENV_SUPER_ADMINS = (process.env.SUPER_ADMIN_EMAILS || '')
       .split(',')
       .map(e => e.trim().toLowerCase())
@@ -463,7 +463,7 @@ const googleLogin = async (req, res) => {
       sendMail(safeUser.email, 'Welcome to Dwarkesh Clothing & Shoes – Account Created',
         `<div style="font-family:'Inter',Arial,sans-serif;max-width:520px;margin:auto;background:#faf7f2;padding:0;border:1px solid #e6e0d8">
           <div style="background:#1e1b18;padding:26px 40px;text-align:center;border-bottom:2px solid #c9a96e">
-            <img src="https://res.cloudinary.com/dhrrfafxm/image/upload/v1797316793/shriram-clothings/branding/logo-light-official.png" alt="Dwarkesh Clothing & Shoes" style="height:52px;width:auto;max-width:220px;display:block;margin:0 auto 8px" />
+            <img src="http://localhost:5173/logo-light.png" alt="Dwarkesh Clothing & Shoes" style="height:52px;width:auto;max-width:220px;display:block;margin:0 auto 8px" />
             <div style="font-size:8px;letter-spacing:0.28em;color:#c9a96e;text-transform:uppercase">Style | Comfort | Confidence</div>
           </div>
           <div style="padding:40px 40px 32px">
@@ -475,7 +475,7 @@ const googleLogin = async (req, res) => {
               <p style="margin:0;font-size:14px;color:#1e1b18;font-weight:500">${safeUser.email}</p>
             </div>
             <a href="${require('../utils/publicUrls').getPublicSiteUrl()}" style="display:inline-block;background:#1e1b18;color:#faf7f2;padding:14px 36px;text-decoration:none;font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase">Shop Now</a>
-            <p style="color:#8a8275;font-size:12px;margin-top:28px;padding-top:24px;border-top:1px solid #e6e0d8">If you did not create this account, contact us at support@shriramclothings.in</p>
+            <p style="color:#8a8275;font-size:12px;margin-top:28px;padding-top:24px;border-top:1px solid #e6e0d8">If you did not create this account, contact us at support@dwarkeshclothing.in</p>
           </div>
           <div style="padding:20px 40px;text-align:center;background:#f5f0e8">
             <p style="color:#6d665c;font-size:11px;letter-spacing:0.06em">© ${new Date().getFullYear()} Dwarkesh Clothing & Shoes. All Rights Reserved.</p>
@@ -487,7 +487,7 @@ const googleLogin = async (req, res) => {
       sendMail(safeUser.email, 'New Login to Your Dwarkesh Clothing & Shoes Account',
         `<div style="font-family:'Inter',Arial,sans-serif;max-width:520px;margin:auto;background:#faf7f2;padding:0;border:1px solid #e6e0d8">
           <div style="background:#1e1b18;padding:26px 40px;text-align:center;border-bottom:2px solid #c9a96e">
-            <img src="https://res.cloudinary.com/dhrrfafxm/image/upload/v1797316793/shriram-clothings/branding/logo-light-official.png" alt="Dwarkesh Clothing & Shoes" style="height:52px;width:auto;max-width:220px;display:block;margin:0 auto 8px" />
+            <img src="http://localhost:5173/logo-light.png" alt="Dwarkesh Clothing & Shoes" style="height:52px;width:auto;max-width:220px;display:block;margin:0 auto 8px" />
             <div style="font-size:8px;letter-spacing:0.28em;color:#c9a96e;text-transform:uppercase">Style | Comfort | Confidence</div>
           </div>
           <div style="padding:40px 40px 32px">
@@ -500,7 +500,7 @@ const googleLogin = async (req, res) => {
                 <tr><td style="color:#9e9a94;padding:4px 0">Method</td><td style="color:#1e1b18;font-weight:500">Google Sign-In</td></tr>
               </table>
             </div>
-            <p style="color:#8a8275;font-size:12px;padding-top:24px;border-top:1px solid #e6e0d8">If this wasn't you, contact us immediately at support@shriramclothings.in</p>
+            <p style="color:#8a8275;font-size:12px;padding-top:24px;border-top:1px solid #e6e0d8">If this wasn't you, contact us immediately at support@dwarkeshclothing.in</p>
           </div>
           <div style="padding:20px 40px;text-align:center;background:#f5f0e8">
             <p style="color:#6d665c;font-size:11px;letter-spacing:0.06em">© ${new Date().getFullYear()} Dwarkesh Clothing & Shoes. All Rights Reserved.</p>
@@ -826,7 +826,7 @@ Your account is now active and you can:
 ✅ Get personalized recommendations
 ✅ Enjoy member-only discounts
 
-Start shopping: https://www.shriramclothings.in
+Start shopping: https://www.dwarkeshclothing.in
 
 Need help? We're here for you!
 📞 +91 7984626447

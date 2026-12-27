@@ -15,8 +15,8 @@ const { getPublicSiteUrl } = require('../utils/publicUrls');
 const { generateCardsPdfBuffer, buildVerifyUrl, evaluateCardState } = require('./IdCardService');
 
 const YEAR = new Date().getFullYear();
-const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL || 'support@shriramclothings.in';
-const LOGO_LIGHT_URL = 'https://res.cloudinary.com/dhrrfafxm/image/upload/v1797316793/shriram-clothings/branding/logo-light-official.png';
+const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL || 'support@dwarkeshclothing.in';
+const LOGO_LIGHT_URL = 'http://localhost:5173/logo-light.png';
 
 const inr = (n) =>
   '₹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -130,8 +130,8 @@ function buildEmpEmailHtml({ badgeText = 'Staff Update', badgeColor = '#c9a96e',
     </div>
     <div style="padding:20px 28px;text-align:center;border-top:1px solid #e6e0d8;background:#f5f0e8;">
       <p style="color:#112239;font-size:11px;font-weight:700;margin:0;">&copy; ${YEAR} Dwarkesh Clothing & Shoes. All Rights Reserved.</p>
-      <p style="color:#6d665c;font-size:10px;margin:5px 0 0;">HR &amp; Support: <a href="mailto:${SUPPORT_EMAIL}" style="color:#8f6e33;text-decoration:none;">${SUPPORT_EMAIL}</a> &bull; <a href="${esc(site)}" style="color:#8f6e33;text-decoration:none;">www.shriramclothings.in</a></p>
-      <p style="color:#8a8275;font-size:10px;margin:4px 0 0;">Technology &amp; Operations Partner: Dinesh Global Enterprise Private Limited</p>
+      <p style="color:#6d665c;font-size:10px;margin:5px 0 0;">HR &amp; Support: <a href="mailto:${SUPPORT_EMAIL}" style="color:#8f6e33;text-decoration:none;">${SUPPORT_EMAIL}</a> &bull; <a href="${esc(site)}" style="color:#8f6e33;text-decoration:none;">www.dwarkeshclothing.in</a></p>
+      <p style="color:#8a8275;font-size:10px;margin:4px 0 0;">Operation Partner: Dinesh Global Enterprises Private Limited</p>
     </div>
   </div>
 </body>
@@ -421,7 +421,7 @@ async function notifyEmployeeOnboarded(employeeOrId, { tempPassword = null, acto
     `• Dept: ${emp.department || 'Operations'} | Branch: ${emp.branch_name || 'Main Branch'}\n` +
     `• Email: ${emp.email}\n` +
     (tempPassword ? `• Temp Password: \`${tempPassword}\`\n` : '') +
-    `\nLog in at: ${site}/login\n_Shri Ram Clothings HR Team_`;
+    `\nLog in at: ${site}/login\n_Dwarkesh Clothing & Shoes HR Team_`;
 
   return dispatchEmployeeNotification({
     employee: emp,

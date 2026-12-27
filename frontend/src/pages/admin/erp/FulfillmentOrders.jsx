@@ -1,5 +1,5 @@
 /**
- * NOREN Fulfillment Orders List
+ * Dwarkesh Fulfillment Orders List
  * Paginated, filterable order list with quick stage controls and barcode.
  */
 import { useState, useEffect, useCallback } from 'react';

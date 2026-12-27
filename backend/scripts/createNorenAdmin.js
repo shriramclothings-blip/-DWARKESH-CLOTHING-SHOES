@@ -2,9 +2,9 @@ require('dotenv').config({ path: require('path').join(__dirname, '../.env') });
 const bcrypt = require('bcryptjs');
 const { Pool } = require('pg');
 
-const ADMIN_EMAIL    = 'admin@norenfashion.in';
-const ADMIN_PASSWORD = 'Noren@Admin2024';
-const ADMIN_NAME     = 'NOREN Super Admin';
+const ADMIN_EMAIL    = 'admin@dwarkeshclothing.in';
+const ADMIN_PASSWORD = 'CHANGE_ME_SET_ADMIN_PASSWORD';
+const ADMIN_NAME     = 'Dwarkesh Super Admin';
 
 // Try DB2 first (DB1 has quota issues), then DB3
 const DB_URLS = [
@@ -55,7 +55,7 @@ async function createAdmin() {
       await pool.end();
 
       console.log('\n===========================================');
-      console.log('  NOREN ADMIN CREATED / UPDATED');
+      console.log('  DWARKESH ADMIN CREATED / UPDATED');
       console.log('===========================================');
       console.log('  Email    :', ADMIN_EMAIL);
       console.log('  Password :', ADMIN_PASSWORD);

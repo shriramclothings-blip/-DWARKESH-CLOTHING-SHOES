@@ -1,5 +1,5 @@
 -- ============================================================================
--- SHRI RAM CLOTHINGS — Enterprise POS, Central Inventory, Multi-Device,
+-- DWARKESH CLOTHING & SHOES — Enterprise POS, Central Inventory, Multi-Device,
 -- Multi-Store/Counter, Download/Install Analytics & App Releases Migration
 -- ============================================================================
 
@@ -248,7 +248,7 @@ CREATE TABLE IF NOT EXISTS src_app_update_logs (
 
 -- Seed initial 1.0.0 Windows release entry if none exists
 INSERT INTO src_app_releases (version, platform, channel, release_notes, signature_verified, is_active)
-SELECT '1.0.0', 'win32', 'stable', 'Initial SHRI RAM CLOTHINGS Enterprise Desktop POS Windows release.', FALSE, TRUE
+SELECT '1.0.0', 'win32', 'stable', 'Initial DWARKESH CLOTHING & SHOES Enterprise Desktop POS Windows release.', FALSE, TRUE
 WHERE NOT EXISTS (SELECT 1 FROM src_app_releases WHERE version = '1.0.0');
 
 -- 8. Sales & Orders Counter/Device Attribution

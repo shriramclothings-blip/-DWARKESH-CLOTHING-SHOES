@@ -412,7 +412,7 @@ export default function Register() {
           )}
 
           <p style={{ marginTop: 16, textAlign: 'center', fontSize: 12, color: '#94a3b8' }}>
-            <a href="https://www.shriramclothings.in" style={{ color: '#94a3b8', textDecoration: 'none' }}>← Back to Dwarkesh Clothing & Shoes store</a>
+            <a href="https://www.dwarkeshclothing.in" style={{ color: '#94a3b8', textDecoration: 'none' }}>← Back to Dwarkesh Clothing & Shoes store</a>
           </p>
         </div>
       </div>

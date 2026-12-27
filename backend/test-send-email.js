@@ -28,11 +28,11 @@ async function testEmailPortal() {
     console.log('1️⃣  Testing basic email send...');
     const basicEmail = await sendMail(
       testEmail,
-      'Test Email from NOREN Email Portal',
+      'Test Email from Dwarkesh Email Portal',
       `
         <div style="font-family: Arial, sans-serif; padding: 20px;">
           <h1 style="color: #2563eb;">✅ Email Portal Test Successful!</h1>
-          <p>This email was sent from the NOREN Email Portal.</p>
+          <p>This email was sent from the Dwarkesh Email Portal.</p>
           <p><strong>Timestamp:</strong> ${new Date().toLocaleString()}</p>
           <hr style="margin: 20px 0;">
           <p style="color: #666; font-size: 14px;">
@@ -82,10 +82,10 @@ async function testEmailPortal() {
       INSERT INTO src_email_sent (
         user_id, sender_email, sender_name, recipient_email, 
         subject, body_html, email_type, status, sent_at
-      ) VALUES (1, $1, 'NOREN Test', $2, $3, $4, 'individual', 'sent', NOW())
+      ) VALUES (1, $1, 'DWARKESH Test', $2, $3, $4, 'individual', 'sent', NOW())
       RETURNING id
     `, [
-      'admin@norenfashion.in',
+      'admin@dwarkeshclothing.in',
       testEmail,
       'Email Portal Test',
       '<p>Test email recorded</p>'

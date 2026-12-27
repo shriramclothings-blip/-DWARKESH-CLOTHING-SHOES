@@ -1,4 +1,4 @@
-# NOREN Email Portal - Frontend Setup Complete
+# Dwarkesh Email Portal - Frontend Setup Complete
 
 ## Phase 4 Status: Foundation Complete ✅
 

@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * NOREN EMAIL PORTAL - Suppression Controller
+ * Dwarkesh EMAIL PORTAL - Suppression Controller
  * Manages global email suppression list for compliance
  */
 
@@ -327,7 +327,7 @@ const exportSuppressionList = async (req, res) => {
       const csv = csvHeaders + csvRows;
 
       res.setHeader('Content-Type', 'text/csv');
-      res.setHeader('Content-Disposition', `attachment; filename="shriram-suppression-list-${Date.now()}.csv"`);
+      res.setHeader('Content-Disposition', `attachment; filename="dwarkesh-suppression-list-${Date.now()}.csv"`);
       res.send(csv);
     } else {
       // Return JSON

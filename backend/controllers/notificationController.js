@@ -2,7 +2,7 @@ const webpush = require('web-push');
 const { pool } = require('../config/db');
 const { sendMail } = require('../services/mailService');
 
-const vapidEmail = process.env.VAPID_EMAIL || 'mailto:support@shriramclothings.in';
+const vapidEmail = process.env.VAPID_EMAIL || 'mailto:support@dwarkeshclothing.in';
 const vapidPublicKey = process.env.VAPID_PUBLIC_KEY;
 const vapidPrivateKey = process.env.VAPID_PRIVATE_KEY;
 const vapidEnabled = Boolean(vapidPublicKey && vapidPrivateKey);

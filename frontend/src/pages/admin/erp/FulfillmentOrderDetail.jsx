@@ -1,5 +1,5 @@
 /**
- * NOREN Fulfillment Order Detail
+ * Dwarkesh Fulfillment Order Detail
  * Full order data viewer: items, address, payment, stage timeline,
  * barcode/QR, activity log, COD collection, payment plan, mark-paid.
  */

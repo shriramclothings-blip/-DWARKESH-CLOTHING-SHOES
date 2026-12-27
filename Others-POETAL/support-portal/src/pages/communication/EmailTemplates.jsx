@@ -201,7 +201,7 @@ export default function EmailTemplates() {
       .replace(/{{refund_amount}}/g, '₹1,499')
       .replace(/{{product_name}}/g, 'Classic Polo T-Shirt')
       .replace(/{{store_name}}/g, 'Dwarkesh Clothing & Shoes')
-      .replace(/{{support_email}}/g, 'support@shriramclothings.in')
+      .replace(/{{support_email}}/g, 'support@dwarkeshclothing.in')
       .replace(/{{resolution_date}}/g, new Date().toLocaleDateString('en-IN'));
   };
 

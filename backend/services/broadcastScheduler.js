@@ -199,7 +199,7 @@ class BroadcastScheduler {
         <html>
           <body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
             <div style="background: #1e1b18; padding: 26px 30px; text-align: center; border-bottom: 2px solid #c9a96e;">
-              <img src="https://res.cloudinary.com/dhrrfafxm/image/upload/v1797316793/shriram-clothings/branding/logo-light-official.png" alt="Dwarkesh Clothing & Shoes" style="height: 52px; width: auto; max-width: 220px; display: block; margin: 0 auto 8px;" />
+              <img src="http://localhost:5173/logo-light.png" alt="Dwarkesh Clothing & Shoes" style="height: 52px; width: auto; max-width: 220px; display: block; margin: 0 auto 8px;" />
               <div style="color: #c9a96e; font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase;">${broadcast.company_name || 'Dwarkesh Clothing & Shoes'}</div>
             </div>
             <div style="padding: 30px;">
@@ -223,10 +223,10 @@ class BroadcastScheduler {
       .replace(/{{company_name}}/g, broadcast.company_name || 'Dwarkesh Clothing & Shoes')
       .replace(/{{subject}}/g, broadcast.subject)
       .replace(/{{current_year}}/g, new Date().getFullYear())
-      .replace(/{{contact_email}}/g, 'support@shriramclothings.in')
-      .replace(/{{website_url}}/g, 'https://www.shriramclothings.in')
-      .replace(/{{social_facebook}}/g, 'https://www.shriramclothings.in')
-      .replace(/{{social_twitter}}/g, 'https://www.shriramclothings.in')
+      .replace(/{{contact_email}}/g, 'support@dwarkeshclothing.in')
+      .replace(/{{website_url}}/g, 'https://www.dwarkeshclothing.in')
+      .replace(/{{social_facebook}}/g, 'https://www.dwarkeshclothing.in')
+      .replace(/{{social_twitter}}/g, 'https://www.dwarkeshclothing.in')
       .replace(/{{unsubscribe_url}}/g, '#')
       .replace(/{{preferences_url}}/g, '#');
 

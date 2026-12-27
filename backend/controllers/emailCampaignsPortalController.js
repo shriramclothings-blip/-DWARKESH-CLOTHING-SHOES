@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * NOREN EMAIL PORTAL - Campaigns Controller
+ * Dwarkesh EMAIL PORTAL - Campaigns Controller
  * Handles campaign creation, scheduling, approval, and sending
  */
 

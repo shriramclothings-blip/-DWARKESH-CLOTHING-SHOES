@@ -26,9 +26,9 @@ async function run() {
         ssl: { rejectUnauthorized: false }
     });
 
-    const email    = process.env.ADMIN_EMAIL    || 'admin@norenfashion.in';
-    const password = process.env.ADMIN_PASSWORD || 'Noren@Admin2024';
-    const name     = process.env.ADMIN_NAME     || 'NOREN Admin';
+    const email    = process.env.ADMIN_EMAIL    || 'admin@dwarkeshclothing.in';
+    const password = process.env.ADMIN_PASSWORD || 'CHANGE_ME_SET_ADMIN_PASSWORD';
+    const name     = process.env.ADMIN_NAME     || 'Dwarkesh Admin';
 
     console.log('Connecting to database...');
     const hash = await bcrypt.hash(password, 10);
@@ -53,7 +53,7 @@ async function run() {
     console.log('Password:', password);
     console.log('Role    :', u.role);
     console.log('═══════════════════════════════════════════════════');
-    console.log('Login at: https://norenfastion.shop/login');
+    console.log('Login at: https://dwarkeshclothing.in/login');
     console.log('════════════��══════════════════════════════════════');
 
     await pool.end();

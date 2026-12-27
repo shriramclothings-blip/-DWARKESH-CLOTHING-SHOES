@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * NOREN EMAIL PORTAL - Contacts Controller
+ * Dwarkesh EMAIL PORTAL - Contacts Controller
  * Unified contact management across all user types
  */
 
@@ -269,7 +269,7 @@ const exportContacts = async (req, res) => {
       const csv = csvHeaders + csvRows;
 
       res.setHeader('Content-Type', 'text/csv');
-      res.setHeader('Content-Disposition', `attachment; filename="shriram-contacts-${Date.now()}.csv"`);
+      res.setHeader('Content-Disposition', `attachment; filename="dwarkesh-contacts-${Date.now()}.csv"`);
       res.send(csv);
     } else {
       // Return JSON

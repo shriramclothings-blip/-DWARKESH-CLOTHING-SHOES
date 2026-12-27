@@ -2,7 +2,7 @@ require('dotenv').config();
 const { pool } = require('../config/db');
 
 async function runSocialMigration() {
-  console.log('🚀 Starting Noren Messaging Database Migration...');
+  console.log('🚀 Starting Dwarkesh Messaging Database Migration...');
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
@@ -307,7 +307,7 @@ async function runSocialMigration() {
 
       const seedPost1 = await client.query(
         `INSERT INTO src_social_posts (user_id, caption, location, privacy)
-         VALUES ($1, '✨ Welcome to NOREN Social! Discover spring couture & urban streetwear. #NOREN #Fashion', 'Mumbai, India', 'public')
+         VALUES ($1, '✨ Welcome to Dwarkesh Social! Discover spring couture & urban streetwear. #DwarkeshClothing #Fashion', 'Mumbai, India', 'public')
          RETURNING id`,
         [seedUserId]
       );
@@ -340,7 +340,7 @@ async function runSocialMigration() {
         `INSERT INTO src_social_reels (user_id, video_url, thumbnail_url, caption, audio_title, is_hidden)
          VALUES ($1, 'https://assets.mixkit.co/videos/preview/mixkit-fashion-model-in-a-photoshoot-40244-large.mp4',
                  'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800',
-                 '✨ Official NOREN Runway Collection 2026 #FashionReel #Style', 'Original Audio - Noren Trends', FALSE)`,
+                 '✨ Official Dwarkesh Runway Collection 2026 #FashionReel #Style', 'Original Audio - Dwarkesh Trends', FALSE)`,
         [seedUserId]
       );
 
@@ -348,13 +348,13 @@ async function runSocialMigration() {
         `INSERT INTO src_social_reels (user_id, video_url, thumbnail_url, caption, audio_title, is_hidden)
          VALUES ($1, 'https://assets.mixkit.co/videos/preview/mixkit-girl-in-neon-sign-lit-street-40250-large.mp4',
                  'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800',
-                 '🔥 Urban Neon Fashion Nightout #StreetStyle #Reels', 'Noren Beat - Trending', FALSE)`,
+                 '🔥 Urban Neon Fashion Nightout #StreetStyle #Reels', 'Dwarkesh Beat - Trending', FALSE)`,
         [seedUserId]
       );
     }
 
     await client.query('COMMIT');
-    console.log('✅ Noren Messaging Database Migration completed successfully!');
+    console.log('✅ Dwarkesh Messaging Database Migration completed successfully!');
   } catch (err) {
     await client.query('ROLLBACK');
     console.error('❌ Migration failed:', err.message);

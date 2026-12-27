@@ -26,7 +26,7 @@ export const SocketProvider = ({ children }) => {
     });
 
     newSocket.on('connect', () => {
-      console.log('⚡ Socket connected to Noren Realtime server');
+      console.log('⚡ Socket connected to Dwarkesh Realtime server');
     });
 
     newSocket.on('user:list', (list) => {

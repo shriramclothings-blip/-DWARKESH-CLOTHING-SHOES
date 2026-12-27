@@ -2039,8 +2039,8 @@ const getLatestMobileRelease = async (req, res) => {
       try {
         const axios = require('axios');
         const gh = await axios.get(
-          'https://api.github.com/repos/shriramclothings-blip/shri-ram-clothing-2.0.1/releases?per_page=10',
-          { timeout: 6000, headers: { 'User-Agent': 'ShriRamClothings-Backend' } }
+          'https://api.github.com/repos/dwarkeshclothing/dwarkesh-clothing-shoes-2.0.1/releases?per_page=10',
+          { timeout: 6000, headers: { 'User-Agent': 'DwarkeshClothing-Backend' } }
         );
         const mobileRel = (gh.data || []).find((r) => String(r.tag_name || '').startsWith('mobile-v'));
         const apkAsset = mobileRel?.assets?.find((a) => String(a.name || '').endsWith('.apk'));

@@ -1,6 +1,6 @@
 @echo off
 echo ============================================
-echo Shri Ram Clothings Email Portal - Development Server
+echo Dwarkesh Clothing & Shoes Email Portal - Development Server
 echo ============================================
 echo.
 

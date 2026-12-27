@@ -13,7 +13,7 @@ const DarkProductCard = ({ product }) => {
   
   return (
     <a
-      href={product.url || `https://www.shriramclothings.in/product/${product.id}`}
+      href={product.url || `https://www.dwarkeshclothing.in/product/${product.id}`}
       target="_blank"
       rel="noopener noreferrer"
       className="dark-product-card"
@@ -230,7 +230,7 @@ export default function ChatBotDark() {
       console.error('Chatbot error:', error);
       const errorMessage = {
         role: 'assistant',
-        content: 'Sorry, I encountered an error. Please try again or contact support@shriramclothings.in.',
+        content: 'Sorry, I encountered an error. Please try again or contact support@dwarkeshclothing.in.',
         timestamp: new Date().toISOString(),
         isError: true,
       };

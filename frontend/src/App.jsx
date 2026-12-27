@@ -101,7 +101,7 @@ export default function App() {
     }
 
     // Inject site-wide Organization + ClothingStore schema once on mount
-    const SITE = 'https://shriramclothings.in';
+    const SITE = 'https://dwarkeshclothing.in';
     const orgSchema = {
       '@context': 'https://schema.org',
       '@graph': [
@@ -134,12 +134,12 @@ export default function App() {
             availableLanguage:  ['en', 'hi', 'gu'],
           },
           sameAs: [
-            'https://www.instagram.com/shriramclothings',
-            'https://www.facebook.com/shriramclothings',
-            'https://www.youtube.com/@shriramclothings',
-            'https://in.pinterest.com/shriramclothings',
+            'https://www.instagram.com/dwarkeshclothing',
+            'https://www.facebook.com/dwarkeshclothing',
+            'https://www.youtube.com/@dwarkeshclothing',
+            'https://in.pinterest.com/dwarkeshclothing',
           ],
-          email:         'support@shriramclothings.in',
+          email:         'support@dwarkeshclothing.in',
           priceRange:    '₹₹',
           currenciesAccepted: 'INR',
           paymentAccepted:    'Cash, Credit Card, Debit Card, UPI',

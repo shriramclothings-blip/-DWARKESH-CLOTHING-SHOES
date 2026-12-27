@@ -23,8 +23,8 @@ ON CONFLICT (instance_name) DO UPDATE SET
     ELSE TRUE
   END;
 
--- Ensure business identity is strictly Shri Ram Clothings in WhatsApp settings
+-- Ensure business identity is strictly Dwarkesh Clothing & Shoes in WhatsApp settings
 UPDATE wa_settings
-SET setting_value = 'Shri Ram Clothings', updated_at = CURRENT_TIMESTAMP
+SET setting_value = 'Dwarkesh Clothing & Shoes', updated_at = CURRENT_TIMESTAMP
 WHERE setting_key = 'wa_business_name'
   AND (setting_value IS NULL OR setting_value ILIKE '%noren%');

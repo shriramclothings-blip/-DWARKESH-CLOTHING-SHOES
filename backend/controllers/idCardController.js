@@ -87,7 +87,7 @@ async function getSettingsRow() {
     employee_code_prefix: 'EMP',
     default_validity_months: 24,
     default_company_name: 'DWARKESH CLOTHING & SHOES',
-    default_website_url: 'www.shriramclothings.in',
+    default_website_url: 'www.dwarkeshclothing.in',
     default_tagline: 'Fashion • Style • Trust',
     default_back_policy:
       'This card is valid only for Dwarkesh Clothing & Shoes.\nMisuse of this card is punishable under company policy.\nPlease return this card if found.',
@@ -844,7 +844,7 @@ const updateSettings = async (req, res) => {
         b.employee_code_prefix || cur.employee_code_prefix || 'EMP',
         parseInt(b.default_validity_months ?? cur.default_validity_months, 10) || 24,
         b.default_company_name || cur.default_company_name || 'DWARKESH CLOTHING & SHOES',
-        b.default_website_url || cur.default_website_url || 'www.shriramclothings.in',
+        b.default_website_url || cur.default_website_url || 'www.dwarkeshclothing.in',
         b.default_tagline || cur.default_tagline || 'Fashion • Style • Trust',
         b.default_back_policy ?? cur.default_back_policy,
         b.default_signature_url !== undefined ? b.default_signature_url : cur.default_signature_url,

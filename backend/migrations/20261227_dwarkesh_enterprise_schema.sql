@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS dw_organizations (
   id                UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   slug              VARCHAR(120) UNIQUE NOT NULL,
   brand_name        VARCHAR(200) NOT NULL DEFAULT 'DWARKESH CLOTHING & SHOES',
-  legal_entity_name VARCHAR(250) NOT NULL DEFAULT 'Dinesh Global Enterprise Private Limited',
+  legal_entity_name VARCHAR(250) NOT NULL DEFAULT 'Dinesh Global Enterprises Private Limited',
   currency          VARCHAR(10)  NOT NULL DEFAULT 'INR',
   timezone          VARCHAR(64)  NOT NULL DEFAULT 'Asia/Kolkata',
   primary_color     VARCHAR(16)  NOT NULL DEFAULT '#0F2A47',
@@ -363,11 +363,11 @@ INSERT INTO dw_organizations (slug, brand_name, legal_entity_name, primary_color
 VALUES (
   'dwarkesh-clothing-shoes',
   'DWARKESH CLOTHING & SHOES',
-  'Dinesh Global Enterprise Private Limited',
+  'Dinesh Global Enterprises Private Limited',
   '#0F2A47',
   '#B89347',
   '#F5F1E8',
-  'support@shriramclothings.in',
+  'support@dwarkeshclothing.in',
   '+917984626447',
   'Silver Square Link, Near Sravan Choukdi, Bharuch, Gujarat - 392001'
 )

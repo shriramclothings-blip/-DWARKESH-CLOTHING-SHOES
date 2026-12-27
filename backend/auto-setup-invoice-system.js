@@ -89,8 +89,8 @@ async function runSetupOnClient(client) {
       signature_url    TEXT,
       address          TEXT    DEFAULT 'Silver Square Link, Near Sravan Choukdi, Bharuch, Gujarat - 392001',
       phone            VARCHAR(20)  DEFAULT '+91 79846 26447',
-      email            VARCHAR(100) DEFAULT 'support@shriramclothings.in',
-      website          VARCHAR(255) DEFAULT 'www.shriramclothings.in',
+      email            VARCHAR(100) DEFAULT 'support@dwarkeshclothing.in',
+      website          VARCHAR(255) DEFAULT 'www.dwarkeshclothing.in',
       gstin            VARCHAR(20),
       pan              VARCHAR(20),
       invoice_footer   TEXT    DEFAULT 'Thank you for shopping with Dwarkesh Clothing & Shoes!',
@@ -104,17 +104,17 @@ async function runSetupOnClient(client) {
       'STYLE | COMFORT | CONFIDENCE',
       'Silver Square Link, Near Sravan Choukdi, Bharuch, Gujarat - 392001',
       '+91 79846 26447',
-      'support@shriramclothings.in',
-      'www.shriramclothings.in',
+      'support@dwarkeshclothing.in',
+      'www.dwarkeshclothing.in',
       'Thank you for shopping with Dwarkesh Clothing & Shoes!'
     WHERE NOT EXISTS (SELECT 1 FROM src_company_settings LIMIT 1);
 
     UPDATE src_company_settings
        SET company_name    = 'Dwarkesh Clothing & Shoes',
            company_tagline = 'STYLE | COMFORT | CONFIDENCE',
-           address         = CASE WHEN address IS NULL OR address ILIKE '%SURAT%' OR address ILIKE '%NOREN%' THEN 'Silver Square Link, Near Sravan Choukdi, Bharuch, Gujarat - 392001' ELSE address END,
-           email           = CASE WHEN email IS NULL OR email ILIKE '%noren%' THEN 'support@shriramclothings.in' ELSE email END,
-           website         = CASE WHEN website IS NULL OR website ILIKE '%noren%' THEN 'www.shriramclothings.in' ELSE website END,
+           address         = CASE WHEN address IS NULL OR address ILIKE '%SURAT%' OR address ILIKE '%DWARKESH%' THEN 'Silver Square Link, Near Sravan Choukdi, Bharuch, Gujarat - 392001' ELSE address END,
+           email           = CASE WHEN email IS NULL OR email ILIKE '%noren%' THEN 'support@dwarkeshclothing.in' ELSE email END,
+           website         = CASE WHEN website IS NULL OR website ILIKE '%noren%' THEN 'www.dwarkeshclothing.in' ELSE website END,
            invoice_footer  = CASE WHEN invoice_footer IS NULL OR invoice_footer ILIKE '%noren%' THEN 'Thank you for shopping with Dwarkesh Clothing & Shoes!' ELSE invoice_footer END,
            updated_at      = NOW()
      WHERE company_name ILIKE '%noren%' OR email ILIKE '%noren%' OR website ILIKE '%noren%';

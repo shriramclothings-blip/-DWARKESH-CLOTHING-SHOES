@@ -27,12 +27,12 @@ async function testResendEmail() {
     
     // Test email
     const testEmail = {
-      from: fromEmail || 'NOREN <onboarding@resend.dev>',
-      to: ['supportnoren1@gmail.com'], // Your Gmail
-      subject: '🧪 Test Email - NOREN AI Chatbot',
+      from: fromEmail || 'DWARKESH <onboarding@resend.dev>',
+      to: ['support@dwarkeshclothing.in'], // Your Gmail
+      subject: '🧪 Test Email - DWARKESH AI Chatbot',
       html: `
         <h1>✅ Email Configuration Test</h1>
-        <p>This is a test email from your NOREN AI Chatbot feature.</p>
+        <p>This is a test email from your DWARKESH AI Chatbot feature.</p>
         <p><strong>Time:</strong> ${new Date().toLocaleString()}</p>
         <p><strong>From:</strong> Resend API</p>
         <p>If you receive this, your email configuration is working correctly! 🎉</p>
@@ -69,7 +69,7 @@ async function testGmailConfig() {
 
 // Main test function
 async function runEmailTests() {
-  console.log('🚀 NOREN Email Configuration Test\n');
+  console.log('🚀 Dwarkesh Email Configuration Test\n');
   console.log('=' .repeat(50));
   
   const resendWorking = await testResendEmail();
@@ -83,7 +83,7 @@ async function runEmailTests() {
   if (!resendWorking) {
     console.log('\n🔧 RECOMMENDATIONS:');
     console.log('1. Check your Resend API key at https://resend.com/api-keys');
-    console.log('2. Verify domain "norenfastion.shop" is added in Resend dashboard');
+    console.log('2. Verify domain "dwarkeshclothing.in" is added in Resend dashboard');
     console.log('3. Or use a verified Resend email like "onboarding@resend.dev"');
     console.log('4. Consider switching to Gmail SMTP if Resend issues persist');
   }

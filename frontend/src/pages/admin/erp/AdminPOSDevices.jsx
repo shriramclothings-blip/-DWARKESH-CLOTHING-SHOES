@@ -309,8 +309,8 @@ export default function AdminPOSDevices({ initialTab = 'devices', initialFilter 
       const ver = targetRel?.version || 'latest';
       const relId = targetRel?.id || 'latest';
       const exeName = type === 'portable'
-        ? `ShriRamClothings-POS-Portable-${ver}-x64.exe`
-        : `ShriRamClothings-POS-Setup-${ver}-x64.exe`;
+        ? `DwarkeshPOS-Portable-${ver}-x64.exe`
+        : `DwarkeshPOS-Setup-${ver}-x64.exe`;
       const url = `${backendOrigin}/api/pos-releases/download/${relId}/${encodeURIComponent(exeName)}?type=${type}&source=admin_panel`;
 
       // Pre-check that backend does not return a 404/410 JSON error before initiating browser download

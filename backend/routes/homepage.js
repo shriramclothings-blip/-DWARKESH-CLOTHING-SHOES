@@ -13,7 +13,7 @@ const bannerStorage = new CloudinaryStorage({
   params: (req, file) => {
     const isVideo = file.mimetype.startsWith('video/');
     return {
-      folder: 'shriram-clothings/banners',
+      folder: 'dwarkesh-clothing/banners',
       resource_type: isVideo ? 'video' : 'image',
       allowed_formats: isVideo ? ['mp4','mov','webm'] : ['jpg','jpeg','png','webp'],
       transformation: isVideo ? [] : [{ quality: 'auto', fetch_format: 'auto' }],
@@ -25,7 +25,7 @@ const bannerStorage = new CloudinaryStorage({
 const reelStorage = new CloudinaryStorage({
   cloudinary,
   params: (req, file) => ({
-    folder: 'shriram-clothings/reels',
+    folder: 'dwarkesh-clothing/reels',
     resource_type: file.mimetype.startsWith('video') ? 'video' : 'image',
     allowed_formats: file.mimetype.startsWith('video') ? ['mp4','mov','webm'] : ['jpg','jpeg','png','webp'],
   }),

@@ -11,7 +11,7 @@ const useAuthStore = create(
       user: MOCK_MODE ? { 
         id: 1,
         name: 'Admin User', 
-        email: 'support@shriramclothings.in', 
+        email: 'support@dwarkeshclothing.in', 
         role: 'admin' 
       } : null,
       token: MOCK_MODE ? 'mock-jwt-token-12345' : null,
@@ -26,7 +26,7 @@ const useAuthStore = create(
             user: { 
               id: 1,
               name: 'Admin User', 
-              email: 'support@shriramclothings.in', 
+              email: 'support@dwarkeshclothing.in', 
               role: 'admin' 
             },
             token: 'mock-jwt-token-12345',

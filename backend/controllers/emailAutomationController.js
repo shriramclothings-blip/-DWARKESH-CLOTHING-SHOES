@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * NOREN EMAIL PORTAL - Automation Controller
+ * Dwarkesh EMAIL PORTAL - Automation Controller
  * Handles automated email workflows and triggers
  */
 

@@ -165,7 +165,7 @@ INSERT INTO wa_settings (setting_key, setting_value, setting_type, category, des
 ('wa_rate_limit_per_minute', '20', 'number', 'general', 'Maximum messages per minute (Baileys limit)'),
 ('wa_retry_failed_messages', 'true', 'boolean', 'general', 'Automatically retry failed messages'),
 ('wa_max_retries', '3', 'number', 'general', 'Maximum retry attempts for failed messages'),
-('wa_business_name', 'Shri Ram Clothings', 'string', 'general', 'Business name shown in messages'),
+('wa_business_name', 'Dwarkesh Clothing & Shoes', 'string', 'general', 'Business name shown in messages'),
 ('wa_support_phone', '+917984626447', 'string', 'general', 'Support WhatsApp number')
 ON CONFLICT (setting_key) DO NOTHING;
 
@@ -180,7 +180,7 @@ INSERT INTO wa_message_templates (template_name, template_type, category, subjec
 
 Hello {{customerName}}! 👋
 
-Thank you for your order at Shri Ram Clothings! 🛍️
+Thank you for your order at Dwarkesh Clothing & Shoes! 🛍️
 
 📦 *Order Details:*
 Order ID: #{{orderNumber}}
@@ -194,7 +194,7 @@ Track your order: {{trackingUrl}}
 
 Need help? Reply to this message or call us at +91 7984626447
 
-*Shri Ram Clothings* - Style | Comfort | Confidence ✨',
+*Dwarkesh Clothing & Shoes* - Style | Comfort | Confidence ✨',
     '["customerName", "orderNumber", "amount", "itemCount", "deliveryDate", "trackingUrl"]',
     true
 ),
@@ -226,7 +226,7 @@ Your package will reach you soon! 💫
 Questions? We''re here to help!
 📞 +91 7984626447
 
-*Shri Ram Clothings* 🛍️',
+*Dwarkesh Clothing & Shoes* 🛍️',
     '["customerName", "orderNumber", "trackingId", "courierName", "deliveryAddress", "deliveryDate", "trackingUrl"]',
     true
 ),
@@ -253,9 +253,9 @@ Get 10% off on your next order! Use code: THANKYOU10
 Any issues? Let us know immediately.
 📞 +91 7984626447
 
-Shop again: https://www.shriramclothings.in
+Shop again: https://www.dwarkeshclothing.in
 
-*Shri Ram Clothings* - Thank you for shopping with us! 🙏',
+*Dwarkesh Clothing & Shoes* - Thank you for shopping with us! 🙏',
     '["customerName", "orderNumber", "deliveredDate", "reviewUrl"]',
     true
 ),
@@ -279,12 +279,12 @@ Expected in: {{refundDays}} business days
 
 We''re sorry to see this order go! 😔
 
-🛍️ Browse our latest collection: https://www.shriramclothings.in
+🛍️ Browse our latest collection: https://www.dwarkeshclothing.in
 
 Need assistance? We''re here to help!
 📞 +91 7984626447
 
-*Shri Ram Clothings* 🙏',
+*Dwarkesh Clothing & Shoes* 🙏',
     '["customerName", "orderNumber", "amount", "refundMethod", "refundDays", "cancellationReason"]',
     true
 ),
@@ -297,7 +297,7 @@ Need assistance? We''re here to help!
 
 Hi {{userName}}! 👋
 
-A new login was detected on your Shri Ram Clothings account.
+A new login was detected on your Dwarkesh Clothing & Shoes account.
 
 📱 *Login Details:*
 Device: {{deviceName}}
@@ -316,7 +316,7 @@ Secure your account immediately:
 
 🔒 Account security is our priority!
 
-*Shri Ram Clothings Security Team*',
+*Dwarkesh Clothing & Shoes Security Team*',
     '["userName", "deviceName", "location", "ipAddress", "loginTime"]',
     true
 ),
@@ -329,7 +329,7 @@ Secure your account immediately:
 
 Hey {{customerName}}! 🎉
 
-Fresh styles just dropped at Shri Ram Clothings! 🔥
+Fresh styles just dropped at Dwarkesh Clothing & Shoes! 🔥
 
 👗 *What''s New:*
 • Latest fashion trends
@@ -348,7 +348,7 @@ Don''t miss out! Limited time offer! ⏰
 
 Unsubscribe: Reply STOP
 
-*Shri Ram Clothings* - Style | Comfort | Confidence 💫',
+*Dwarkesh Clothing & Shoes* - Style | Comfort | Confidence 💫',
     '["customerName", "discountPercentage", "promoCode", "validTill", "shopUrl"]',
     true
 ),
@@ -378,7 +378,7 @@ Hurry! Stocks are flying! 🚀
 
 Reply STOP to unsubscribe
 
-*Shri Ram Clothings* 🛍️',
+*Dwarkesh Clothing & Shoes* 🛍️',
     '["customerName", "saleTitle", "discountText", "duration", "categories", "promoCode", "shopUrl"]',
     true
 )

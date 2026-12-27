@@ -1,4 +1,5 @@
 {
+  "version": 2,
   "framework": "vite",
   "installCommand": "npm install --legacy-peer-deps",
   "buildCommand": "npm run build:production",
@@ -14,21 +15,21 @@
     {
       "source": "/googleedc3ac1f0c50fd9b.html",
       "headers": [
-        { "key": "Content-Type",  "value": "text/html; charset=utf-8" },
+        { "key": "Content-Type", "value": "text/html; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
       ]
     },
     {
       "source": "/robots.txt",
       "headers": [
-        { "key": "Content-Type",  "value": "text/plain; charset=utf-8" },
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=3600" }
       ]
     },
     {
       "source": "/(sitemap|sitemap_index|sitemap-images).xml",
       "headers": [
-        { "key": "Content-Type",  "value": "application/xml; charset=utf-8" },
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=3600" }
       ]
     },
@@ -37,28 +38,17 @@
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
     }
   ],
   "rewrites": [
-    {
-      "source": "/product/:id",
-      "has": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": "(?i).*(whatsapp|facebookexternalhit|facebot|meta-external|instagram|threads|twitterbot|telegrambot|linkedinbot|slackbot|discordbot|pinterest|snapchat|googlebot|adsbot-google|mediapartners-google|bingbot|bingpreview|applebot|vkshare|w3c_validator|redditbot|embedly|iframely|skypeuripreview|signal|viber|kakaotalk|curl|wget|okhttp).*"
-        }
-      ],
-      "destination": "http://localhost:5000/og/product/:id"
-    },
-    {
-      "source": "/inf/r/:refCode",
-      "destination": "http://localhost:5000/inf/r/:refCode"
-    },
-    {
-      "source": "/p/:id",
-      "destination": "http://localhost:5000/og/product/:id"
-    },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

@@ -1,5 +1,5 @@
 /**
- * Scalable One-Command Online Release Publisher for Shri Ram Clothings POS
+ * Scalable One-Command Online Release Publisher for Dwarkesh Clothing & Shoes POS
  * Publishes built Setup EXE, Portable EXE, blockmap & latest.yml to GitHub Releases
  * and notifies the live website backend (/api/pos-releases/ci-publish) so every
  * online POS device receives Check -> Download -> Update App immediately.
@@ -17,14 +17,14 @@ const REPO_ROOT = path.join(ROOT, '..');
 const RELEASE_DIR = path.join(ROOT, 'release');
 const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 
-const GITHUB_REPO = process.env.GITHUB_POS_REPO || 'shriramclothings-blip/shri-ram-clothing-2.0.1';
+const GITHUB_REPO = process.env.GITHUB_POS_REPO || 'dwarkeshclothing/dwarkesh-clothing-shoes-2.0.1';
 const BACKEND_URL = (process.env.BACKEND_URL || 'http://localhost:5000').replace(/\/+$/, '');
 
 const version = String(PKG.version).trim();
 const tag = `pos-v${version}`;
-const setupName = `ShriRamClothings-POS-Setup-${version}-x64.exe`;
+const setupName = `DwarkeshPOS-Setup-${version}-x64.exe`;
 const blockmapName = `${setupName}.blockmap`;
-const portableName = `ShriRamClothings-POS-Portable-${version}-x64.exe`;
+const portableName = `DwarkeshPOS-Portable-${version}-x64.exe`;
 const ymlName = 'latest.yml';
 
 const setupPath = path.join(RELEASE_DIR, setupName);
@@ -55,7 +55,7 @@ const commitSha = (() => {
 const relNumArg = process.argv.find((a) => /^SRC-REL-/i.test(a));
 const notesArg = process.argv.find((a) => a.startsWith('--notes='))?.slice(8);
 const relNumber = relNumArg ? relNumArg.toUpperCase() : `SRC-REL-${version.replace(/\./g, '').padStart(4, '0')}`;
-const releaseNotes = notesArg || `Shri Ram Clothings POS v${version} (${relNumber}) — Online OTA Update & Windows Installers`;
+const releaseNotes = notesArg || `Dwarkesh Clothing & Shoes POS v${version} (${relNumber}) — Online OTA Update & Windows Installers`;
 
 const uploadFiles = [setupPath, ymlPath];
 if (fs.existsSync(portablePath)) uploadFiles.push(portablePath);
@@ -78,7 +78,7 @@ if (exists) {
   );
   execFileSync(
     'gh',
-    ['release', 'edit', tag, '--repo', GITHUB_REPO, '--title', `Shri Ram Clothings POS v${version} (${relNumber})`, '--notes', releaseNotes],
+    ['release', 'edit', tag, '--repo', GITHUB_REPO, '--title', `Dwarkesh Clothing & Shoes POS v${version} (${relNumber})`, '--notes', releaseNotes],
     { stdio: 'inherit' }
   );
 } else {
@@ -92,7 +92,7 @@ if (exists) {
       '--repo',
       GITHUB_REPO,
       '--title',
-      `Shri Ram Clothings POS v${version} (${relNumber})`,
+      `Dwarkesh Clothing & Shoes POS v${version} (${relNumber})`,
       '--notes',
       releaseNotes,
     ],

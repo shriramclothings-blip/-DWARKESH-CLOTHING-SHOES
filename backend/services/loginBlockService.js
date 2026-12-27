@@ -6,7 +6,7 @@
  * State persists in database + in-memory cache for performance.
  *
  * Redis layer: when Redis is available the block state is mirrored to
- * noren:loginblock so ALL Render instances see the change immediately,
+ * dwarkesh:loginblock so ALL Render instances see the change immediately,
  * with no polling lag between processes. Falls back to DB-only mode
  * when Redis is unavailable.
  *
@@ -19,7 +19,7 @@
 const { pool } = require('../config/db');
 const { withRedis } = require('../config/redis');
 
-const REDIS_KEY = 'noren:loginblock';
+const REDIS_KEY = 'dwarkesh:loginblock';
 
 // ── In-memory cache for instant checks (no DB hit on every auth request) ──
 let cachedState = {

@@ -32,8 +32,8 @@ function makePool(url) {
 }
 
 async function createAdminInDatabase(pool, dbName) {
-  const email = (process.env.ADMIN_EMAIL || 'admin@norenfashion.in').trim();
-  const password = (process.env.ADMIN_PASSWORD || 'Noren@Admin2024').trim();
+  const email = (process.env.ADMIN_EMAIL || 'admin@dwarkeshclothing.in').trim();
+  const password = (process.env.ADMIN_PASSWORD || 'CHANGE_ME_SET_ADMIN_PASSWORD').trim();
   const name = 'Super Admin';
   
   console.log(`\n📝 Processing ${dbName}...`);
@@ -153,8 +153,8 @@ async function fixAdminLogin() {
   
   if (successful > 0) {
     console.log('✅ Admin login fixed! You can now log in with:\n');
-    console.log(`   Email: ${process.env.ADMIN_EMAIL || 'admin@norenfashion.in'}`);
-    console.log(`   Password: ${process.env.ADMIN_PASSWORD || 'Noren@Admin2024'}`);
+    console.log(`   Email: ${process.env.ADMIN_EMAIL || 'admin@dwarkeshclothing.in'}`);
+    console.log(`   Password: ${process.env.ADMIN_PASSWORD || 'CHANGE_ME_SET_ADMIN_PASSWORD'}`);
     console.log('\n');
   }
   

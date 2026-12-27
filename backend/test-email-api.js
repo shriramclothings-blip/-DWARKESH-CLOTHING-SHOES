@@ -102,7 +102,7 @@ async function runTest(name, path, expectedStatus = 200, method = 'GET', data = 
 // Main test suite
 async function runTests() {
   console.log('╔════════════════════════════════════════════════════════════╗');
-  console.log('║   NOREN EMAIL PORTAL - API TEST SUITE                     ║');
+  console.log('║   Dwarkesh EMAIL PORTAL - API TEST SUITE                     ║');
   console.log('╚════════════════════════════════════════════════════════════╝\n');
   console.log(`Base URL: ${BASE_URL}`);
   console.log(`Token: ${JWT_TOKEN.substring(0, 20)}...`);

@@ -2,7 +2,7 @@ require('dotenv').config();
 const { pool } = require('../config/db');
 
 async function testSocialPlatform() {
-  console.log('🧪 Starting Noren Messaging Automated Integration & Verification Test Suite...\n');
+  console.log('🧪 Starting Dwarkesh Messaging Automated Integration & Verification Test Suite...\n');
   let passed = 0;
   let failed = 0;
 

@@ -17,10 +17,10 @@ async function seedEmailPortal() {
     console.log('📧 Creating sender identities...');
     
     const senders = [
-      { email: 'admin@norenfashion.in', name: 'NOREN Admin', reply_to: 'admin@norenfashion.in', is_default: true },
-      { email: 'support@norenfashion.in', name: 'NOREN Support', reply_to: 'support@norenfashion.in', is_default: false },
-      { email: 'marketing@norenfashion.in', name: 'NOREN Marketing', reply_to: 'marketing@norenfashion.in', is_default: false },
-      { email: 'noreply@norenfashion.in', name: 'NOREN', reply_to: null, is_default: false },
+      { email: 'admin@dwarkeshclothing.in', name: 'Dwarkesh Admin', reply_to: 'admin@dwarkeshclothing.in', is_default: true },
+      { email: 'support@dwarkeshclothing.in', name: 'Dwarkesh Support', reply_to: 'support@dwarkeshclothing.in', is_default: false },
+      { email: 'marketing@dwarkeshclothing.in', name: 'Dwarkesh Marketing', reply_to: 'marketing@dwarkeshclothing.in', is_default: false },
+      { email: 'noreply@dwarkeshclothing.in', name: 'DWARKESH', reply_to: null, is_default: false },
     ];
 
     for (const sender of senders) {
@@ -49,12 +49,12 @@ async function seedEmailPortal() {
         subject: 'Welcome to Dwarkesh Clothing & Shoes! 🎉',
         body_html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-            <h1 style="color: #2563eb;">Welcome to NOREN!</h1>
+            <h1 style="color: #2563eb;">Welcome to DWARKESH!</h1>
             <p>Hi {{first_name}},</p>
             <p>Thank you for joining Dwarkesh Clothing &amp; Shoes. We're excited to have you!</p>
             <p>Explore our latest collection and enjoy exclusive offers.</p>
-            <a href="https://www.norenfastion.shop" style="background: #2563eb; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">Shop Now</a>
-            <p style="margin-top: 30px; color: #666; font-size: 14px;">Best regards,<br>NOREN Team</p>
+            <a href="https://www.dwarkeshclothing.in" style="background: #2563eb; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">Shop Now</a>
+            <p style="margin-top: 30px; color: #666; font-size: 14px;">Best regards,<br>Dwarkesh Team</p>
           </div>
         `,
         variables: ['first_name']
@@ -74,8 +74,8 @@ async function seedEmailPortal() {
               <p><strong>Total:</strong> ₹{{order_total}}</p>
               <p><strong>Estimated Delivery:</strong> {{delivery_date}}</p>
             </div>
-            <p>Track your order: <a href="https://www.norenfastion.shop/orders/{{order_id}}">View Order</a></p>
-            <p style="margin-top: 30px; color: #666; font-size: 14px;">Best regards,<br>NOREN Team</p>
+            <p>Track your order: <a href="https://www.dwarkeshclothing.in/orders/{{order_id}}">View Order</a></p>
+            <p style="margin-top: 30px; color: #666; font-size: 14px;">Best regards,<br>Dwarkesh Team</p>
           </div>
         `,
         variables: ['customer_name', 'order_id', 'order_total', 'delivery_date']
@@ -87,7 +87,7 @@ async function seedEmailPortal() {
         subject: '🔥 New Arrivals - Exclusive Collection',
         body_html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-            <img src="https://via.placeholder.com/600x200/2563eb/ffffff?text=NOREN+Fashion" style="width: 100%; border-radius: 8px;" alt="Banner">
+            <img src="https://via.placeholder.com/600x200/2563eb/ffffff?text=DWARKESH+Fashion" style="width: 100%; border-radius: 8px;" alt="Banner">
             <h1 style="color: #2563eb;">New Arrivals Just Dropped!</h1>
             <p>Hi {{first_name}},</p>
             <p>Check out our latest collection with exclusive designs just for you.</p>
@@ -96,9 +96,9 @@ async function seedEmailPortal() {
               <p><strong>Get 20% OFF</strong> on your next purchase!</p>
               <p>Use code: <strong>{{promo_code}}</strong></p>
             </div>
-            <a href="https://www.norenfastion.shop/shop" style="background: #2563eb; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">Shop Now</a>
+            <a href="https://www.dwarkeshclothing.in/shop" style="background: #2563eb; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">Shop Now</a>
             <p style="margin-top: 30px; color: #666; font-size: 12px;">
-              You're receiving this because you subscribed to NOREN updates.<br>
+              You're receiving this because you subscribed to DWARKESH updates.<br>
               <a href="{{unsubscribe_url}}">Unsubscribe</a>
             </p>
           </div>
@@ -109,7 +109,7 @@ async function seedEmailPortal() {
         name: 'Password Reset',
         slug: 'password-reset',
         category: 'transactional',
-        subject: 'Reset Your NOREN Password',
+        subject: 'Reset Your DWARKESH Password',
         body_html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
             <h1 style="color: #ef4444;">Reset Your Password</h1>
@@ -118,7 +118,7 @@ async function seedEmailPortal() {
             <a href="{{reset_link}}" style="background: #ef4444; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block; margin: 20px 0;">Reset Password</a>
             <p style="color: #666; font-size: 14px;">This link expires in 1 hour.</p>
             <p style="color: #666; font-size: 14px;">If you didn't request this, please ignore this email.</p>
-            <p style="margin-top: 30px; color: #666; font-size: 14px;">Best regards,<br>NOREN Team</p>
+            <p style="margin-top: 30px; color: #666; font-size: 14px;">Best regards,<br>Dwarkesh Team</p>
           </div>
         `,
         variables: ['user_name', 'reset_link']

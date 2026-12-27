@@ -16,7 +16,7 @@ CREATE TABLE src_email_scheduled_broadcasts (
   description TEXT,
   subject VARCHAR(500) NOT NULL,
   template_id INTEGER REFERENCES src_email_templates(id) ON DELETE SET NULL,
-  company_name VARCHAR(255) DEFAULT 'Dinesh Global Enterprises Pvt Ltd',
+  company_name VARCHAR(255) DEFAULT 'Dinesh Global Enterprises Private Limited',
   
   -- Content customization
   custom_content TEXT, -- Custom email content

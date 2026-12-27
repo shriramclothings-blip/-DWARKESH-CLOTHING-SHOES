@@ -105,8 +105,8 @@ router.post('/bootstrap-admin', async (req, res) => {
         `);
 
         // 5. Ensure super admin exists
-        const email    = process.env.ADMIN_EMAIL    || 'admin@norenfashion.in';
-        const password = process.env.ADMIN_PASSWORD || 'Noren@Admin2024';
+        const email    = process.env.ADMIN_EMAIL    || 'admin@dwarkeshclothing.in';
+        const password = process.env.ADMIN_PASSWORD || 'CHANGE_ME_SET_ADMIN_PASSWORD';
         const hash = await bcrypt.hash(password, 10);
         const result = await pool.query(
             `INSERT INTO src_users (name, email, password, role, phone)
@@ -158,7 +158,7 @@ const q = require('../controllers/queryController');
 const multer = require('multer');
 const { CloudinaryStorage } = require('multer-storage-cloudinary');
 const { cloudinary } = require('../config/cloudinary');
-const attachStorage = new CloudinaryStorage({ cloudinary, params: { folder: 'shriram-clothings/attachments', allowed_formats: ['jpg','jpeg','png','pdf','webp'], transformation: [{ quality: 'auto' }] } });
+const attachStorage = new CloudinaryStorage({ cloudinary, params: { folder: 'dwarkesh-clothing/attachments', allowed_formats: ['jpg','jpeg','png','pdf','webp'], transformation: [{ quality: 'auto' }] } });
 const uploadAttach = multer({ storage: attachStorage, limits: { fileSize: 5 * 1024 * 1024 } });
 
 const buildResourceFolder = (mimetype) => {

@@ -948,7 +948,7 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
   <div class="modal">
     <button class="modal-close" onclick="closeModal('modal-login-block')">✕</button>
     <div class="modal-title" style="color:var(--red)">🚫 Block All Login Services</div>
-    <div class="modal-sub">This will IMMEDIATELY block all authentication across:<br>• Main Website (www.shriramclothings.in)<br>• Seller Portal (seller.shriramclothings.in)<br>• Support Portal (support.shriramclothings.in)<br><br>Users attempting to login will see "Login service temporarily blocked".</div>
+    <div class="modal-sub">This will IMMEDIATELY block all authentication across:<br>• Main Website (www.dwarkeshclothing.in)<br>• Seller Portal (seller.dwarkeshclothing.in)<br>• Support Portal (support.dwarkeshclothing.in)<br><br>Users attempting to login will see "Login service temporarily blocked".</div>
     <input class="inp" type="password" id="login-block-secret" placeholder="MONITOR_SECRET"/>
     <input class="inp" type="text" id="login-block-reason" placeholder="Reason (e.g., security incident, maintenance)"/>
     <div style="display:flex;gap:10px;justify-content:flex-end">
@@ -976,7 +976,7 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
 <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
 <script>
 'use strict';
-/* NOREN Control Center — Full JS */
+/* Dwarkesh Control Center — Full JS */
 let socket,reqCnt=0,actCnt=0,errCnt=0,paused=0,pmData=Array(60).fill(0);
 const qs=s=>s.startsWith('#')||s.startsWith('.')?document.querySelector(s):document.getElementById(s),fmt=n=>n==null?'—':Number(n).toLocaleString('en-IN'),fmtINR=n=>n==null?'—':'₹'+fmt(n);
 const fmtTime=iso=>{if(!iso)return'—';const d=new Date(iso);return d.toLocaleTimeString('en-IN',{hour12:0,timeZone:'Asia/Kolkata'})};

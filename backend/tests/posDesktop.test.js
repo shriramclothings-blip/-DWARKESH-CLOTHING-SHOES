@@ -101,7 +101,7 @@ async function req(method, path, { token, body, expectJson = true } = {}) {
     const custPhone = `9899${Math.floor(100000 + Math.random() * 899999)}`;
     const custRes = await req('POST', '/pos/customers', {
       token,
-      body: { name: 'POS Integration Test Customer', phone: custPhone, email: 'pos-test@shriramclothings.in' },
+      body: { name: 'POS Integration Test Customer', phone: custPhone, email: 'pos-test@dwarkeshclothing.in' },
     });
     assert(custRes.status === 200 || custRes.status === 201, `Create customer failed: ${custRes.status}`);
     const cust = custRes.data.customer;
@@ -235,7 +235,7 @@ async function req(method, path, { token, body, expectJson = true } = {}) {
     assert(waPayloadRes.data.pdf_base64 && waPayloadRes.data.pdf_base64.length > 100, 'Local POS WA payload must include PDF base64');
     assert(waPayloadRes.data.wa_me_url && waPayloadRes.data.wa_me_url.startsWith('https://wa.me/'), 'Local POS WA payload must include wa_me_url');
     assert(!/localhost|127\.0\.0\.1/i.test(waPayloadRes.data.caption || ''), `Invoice WhatsApp caption must never contain localhost: ${waPayloadRes.data.caption}`);
-    assert(waPayloadRes.data.caption.includes('https://shriramclothings.in/'), 'Invoice WhatsApp link must point to live online domain');
+    assert(waPayloadRes.data.caption.includes('https://dwarkeshclothing.in/'), 'Invoice WhatsApp link must point to live online domain');
 
     const waLogRecRes = await req('POST', '/pos/whatsapp/logs/record', {
       token,

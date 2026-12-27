@@ -124,7 +124,7 @@ export default function RecoveryKeyLogin() {
                 <ShieldAlert size={14} color="#b45309" style={{ marginTop: 1, flexShrink: 0 }} />
                 <p style={{ fontSize: 12, color: '#b45309', margin: 0, lineHeight: 1.6 }}>
                   Recovery keys are <strong>single-use</strong> and expire after the date set by support.
-                  Contact <a href="mailto:support@shriramclothings.in" style={{ color: '#c9a96e' }}>support@shriramclothings.in</a> if you need a new one.
+                  Contact <a href="mailto:support@dwarkeshclothing.in" style={{ color: '#c9a96e' }}>support@dwarkeshclothing.in</a> if you need a new one.
                 </p>
               </div>
 

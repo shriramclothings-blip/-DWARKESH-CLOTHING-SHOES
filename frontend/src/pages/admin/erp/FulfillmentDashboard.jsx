@@ -1,5 +1,5 @@
 /**
- * NOREN Fulfillment Dashboard
+ * Dwarkesh Fulfillment Dashboard
  * Full KPI view: orders, revenue, COD, pipeline, overdue, daily flow chart,
  * top products, pending payment reviews.
  */

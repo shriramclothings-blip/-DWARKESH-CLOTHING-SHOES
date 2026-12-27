@@ -316,7 +316,7 @@ function ensureAppUpdateYml(origin) {
       const content = [
         'provider: generic',
         `url: ${origin}/api/pos-releases/feed`,
-        'updaterCacheDirName: shri-ram-clothings-pos-updater',
+        'updaterCacheDirName: dwarkesh-clothing-pos-updater',
         '',
       ].join('\n');
       fs.writeFileSync(ymlPath, content, 'utf8');
@@ -338,7 +338,7 @@ function fetchJsonHttp(urlStr, redirectsLeft = 4) {
         hostname: u.hostname,
         port: u.port || undefined,
         path: u.pathname + u.search,
-        headers: { 'User-Agent': `ShriRamClothings-POS/${app.getVersion()}`, Accept: 'application/json' },
+        headers: { 'User-Agent': `DwarkeshPOS/${app.getVersion()}`, Accept: 'application/json' },
         timeout: 12000,
       },
       (res) => {
@@ -373,7 +373,7 @@ function downloadExeWithProgress(urlStr, destPath, { expectedSha512 = null, vers
         hostname: u.hostname,
         port: u.port || undefined,
         path: u.pathname + u.search,
-        headers: { 'User-Agent': `ShriRamClothings-POS/${app.getVersion()}` },
+        headers: { 'User-Agent': `DwarkeshPOS/${app.getVersion()}` },
         timeout: 30000,
       },
       (res) => {
@@ -546,7 +546,7 @@ ipcMain.handle('app:check-updates', async (_e, opts = {}) => {
 
     const setupUrl =
       rel.setup_download_url ||
-      `${origin}/api/pos-releases/download/${rel.id || 'latest'}/ShriRamClothings-POS-Setup-${rel.version}-x64.exe?type=nsis&source=pos_app`;
+      `${origin}/api/pos-releases/download/${rel.id || 'latest'}/DwarkeshPOS-Setup-${rel.version}-x64.exe?type=nsis&source=pos_app`;
 
     updateRuntime = {
       ...updateRuntime,
@@ -619,7 +619,7 @@ ipcMain.handle('app:download-update', async (_e, opts = {}) => {
       sha512 = rel.sha512_checksum || null;
       downloadUrl =
         rel.setup_download_url ||
-        `${origin}/api/pos-releases/download/${rel.id || 'latest'}/ShriRamClothings-POS-Setup-${targetVer}-x64.exe?type=nsis&source=pos_app`;
+        `${origin}/api/pos-releases/download/${rel.id || 'latest'}/DwarkeshPOS-Setup-${targetVer}-x64.exe?type=nsis&source=pos_app`;
       updateRuntime.fileSizeBytes = Number(rel.file_size_bytes || 0);
       updateRuntime.releaseNumber = rel.release_number || null;
       updateRuntime.releaseNotes = rel.release_notes || '';
@@ -652,7 +652,7 @@ ipcMain.handle('app:download-update', async (_e, opts = {}) => {
     }
 
     // Verified direct HTTPS installer fallback (works on ANY install: NSIS, old builds, portable, unpacked)
-    const tmpExe = path.join(app.getPath('temp'), `ShriRamClothings-POS-Setup-${targetVer}-x64.exe`);
+    const tmpExe = path.join(app.getPath('temp'), `DwarkeshPOS-Setup-${targetVer}-x64.exe`);
     await downloadExeWithProgress(downloadUrl, tmpExe, { expectedSha512: sha512, version: targetVer });
     updateRuntime.mode = 'direct-exe';
     updateRuntime.downloadedInstallerPath = tmpExe;

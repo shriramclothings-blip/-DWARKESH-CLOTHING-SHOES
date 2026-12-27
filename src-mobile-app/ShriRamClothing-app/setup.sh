@@ -3,7 +3,7 @@
 set -e
 
 if [ ! -f "android/app/build.gradle" ]; then
-  flutter create --platforms android --org com.shriramclothing .
+  flutter create --platforms android --org com.dwarkeshclothing .
 fi
 
 rm -f test/widget_test.dart
@@ -11,7 +11,7 @@ rm -f test/widget_test.dart
 # AndroidManifest permissions + app name + HTTPS-only policy (usesCleartextTraffic=false)
 M="android/app/src/main/AndroidManifest.xml"
 grep -q POST_NOTIFICATIONS "$M" || sed -i '/<manifest/a <uses-permission android:name="android.permission.INTERNET"/><uses-permission android:name="android.permission.POST_NOTIFICATIONS"/><uses-permission android:name="android.permission.CAMERA"/><uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/><uses-permission android:name="android.permission.WAKE_LOCK"/><uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>' "$M"
-sed -i "s/android:label=\"[^\"]*\"/android:label=\"Shri Ram Clothing's\"/" "$M"
+sed -i "s/android:label=\"[^\"]*\"/android:label=\"Dwarkesh Clothing & Shoes\"/" "$M"
 grep -q usesCleartextTraffic "$M" || sed -i 's/<application/<application android:usesCleartextTraffic="false"/' "$M"
 grep -q default_notification_channel_id "$M" || sed -i '/<\/application>/i \        <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="srk_alerts" />\n        <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@mipmap/ic_launcher" />' "$M"
 

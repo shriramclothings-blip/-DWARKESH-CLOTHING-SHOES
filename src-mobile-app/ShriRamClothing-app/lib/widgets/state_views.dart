@@ -24,7 +24,7 @@ class BrandMonogram extends StatelessWidget {
           fit: BoxFit.contain,
           errorBuilder: (_, __, ___) => Center(
             child: Text(
-              'SR',
+              'DW',
               style: TextStyle(
                 color: BrandTheme.gold,
                 fontSize: size * 0.44,

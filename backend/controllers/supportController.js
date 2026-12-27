@@ -299,7 +299,7 @@ const createTicket = async (req, res) => {
     sendMail(email, `Support Ticket Created – ${ticket_number}`,
       `<div style="font-family:sans-serif;max-width:540px;margin:auto">
         <div style="background:#1e1b18;padding:22px 32px;text-align:center;border-bottom:2px solid #c9a96e">
-          <img src="https://res.cloudinary.com/dhrrfafxm/image/upload/v1797316793/shriram-clothings/branding/logo-light-official.png" alt="Dwarkesh Clothing & Shoes" style="height:48px;width:auto;max-width:200px;display:block;margin:0 auto" />
+          <img src="http://localhost:5173/logo-light.png" alt="Dwarkesh Clothing & Shoes" style="height:48px;width:auto;max-width:200px;display:block;margin:0 auto" />
         </div>
         <div style="padding:32px;border:1px solid #e5e1da;border-top:none">
           <p style="font-size:14px;color:#1a1a18">Hi ${name},</p>
@@ -392,14 +392,14 @@ const addReply = async (req, res) => {
       sendMail(ticket.email, `Re: [${ticket.ticket_number}] ${ticket.subject}`,
         `<div style="font-family:sans-serif;max-width:540px;margin:auto">
           <div style="background:#1e1b18;padding:20px 32px;text-align:center;border-bottom:2px solid #c9a96e">
-            <img src="https://res.cloudinary.com/dhrrfafxm/image/upload/v1797316793/shriram-clothings/branding/logo-light-official.png" alt="Dwarkesh Clothing & Shoes" style="height:46px;width:auto;max-width:190px;display:block;margin:0 auto 6px" />
+            <img src="http://localhost:5173/logo-light.png" alt="Dwarkesh Clothing & Shoes" style="height:46px;width:auto;max-width:190px;display:block;margin:0 auto 6px" />
             <div style="font-size:8px;letter-spacing:0.24em;color:#c9a96e;text-transform:uppercase">Customer Support</div>
           </div>
           <div style="padding:28px 32px;border:1px solid #e5e1da;border-top:none">
             <p style="font-size:14px;color:#1a1a18">Hi ${ticket.name},</p>
             <p style="font-size:14px;color:#1a1a18;margin-bottom:4px">Our support team has replied to your ticket <strong>${ticket.ticket_number}</strong>:</p>
             <div style="background:#f8f7f5;padding:16px 20px;border-left:3px solid #c9a96e;margin:16px 0;white-space:pre-wrap;font-size:14px;color:#1a1a18">${body}</div>
-            <p style="font-size:12px;color:#9a9590">If you have further questions, please reply to this email or contact us at support@shriramclothings.in</p>
+            <p style="font-size:12px;color:#9a9590">If you have further questions, please reply to this email or contact us at support@dwarkeshclothing.in</p>
           </div>
         </div>`
       ).catch(() => {});

@@ -1,4 +1,4 @@
-package com.shriramclothing.shri_ram_clothing
+package com.dwarkeshclothing.admin
 
 import android.content.Context
 import android.content.Intent
@@ -13,7 +13,7 @@ import io.flutter.plugin.common.MethodChannel
 import java.io.File
 
 class MainActivity : FlutterActivity() {
-    private val CHANNEL = "com.shriramclothing/updater"
+    private val CHANNEL = "com.dwarkeshclothing/updater"
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)

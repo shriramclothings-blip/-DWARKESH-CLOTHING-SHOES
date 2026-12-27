@@ -13,7 +13,7 @@ if (keystorePropsFile.exists()) {
 def hasReleaseKeystore = keystorePropsFile.exists() || (System.getenv("ANDROID_KEYSTORE_PATH") != null && !System.getenv("ANDROID_KEYSTORE_PATH").isEmpty())
 
 android {
-    namespace = "com.shriramclothing.shri_ram_clothing"
+    namespace = "com.dwarkeshclothing.admin"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -28,7 +28,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.shriramclothing.shri_ram_clothing"
+        applicationId = "com.dwarkeshclothing.admin"
         minSdk = 21
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

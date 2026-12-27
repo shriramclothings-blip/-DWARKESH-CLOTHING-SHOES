@@ -21,7 +21,7 @@ async function run() {
         process.env.DATABASE_URL_3,
     ].filter(Boolean);
 
-    const hash = await bcrypt.hash('Noren@Admin2024', 10);
+    const hash = await bcrypt.hash('CHANGE_ME_SET_ADMIN_PASSWORD', 10);
 
     for (let i = 0; i < urls.length; i++) {
         const pool = new Pool({ 
@@ -37,7 +37,7 @@ async function run() {
 
             const res = await pool.query(
                 `INSERT INTO src_users (name, email, password, role, phone)
-                 VALUES ('NOREN Admin', 'admin@norenfashion.in', $1, 'super_admin', '+919999999999')
+                 VALUES ('Dwarkesh Admin', 'admin@dwarkeshclothing.in', $1, 'super_admin', '+919999999999')
                  ON CONFLICT (email) DO UPDATE
                    SET password = $1, role = 'super_admin'
                  RETURNING id, email, role`,
@@ -51,8 +51,8 @@ async function run() {
         }
     }
 
-    console.log('\nEmail   : admin@norenfashion.in');
-    console.log('Password: Noren@Admin2024');
+    console.log('\nEmail   : admin@dwarkeshclothing.in');
+    console.log('Password: CHANGE_ME_SET_ADMIN_PASSWORD');
 }
 
 run().catch(e => { console.error('Fatal:', e.message); process.exit(1); });

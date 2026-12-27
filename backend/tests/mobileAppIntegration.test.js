@@ -240,7 +240,7 @@ async function req(baseUrl, method, path, { token, body, headers = {}, expectJso
     const scanGenuineUrl = await req(
       baseUrl,
       'GET',
-      `/scan?code=${encodeURIComponent(`https://www.shriramclothings.in/invoice/${tokGenuine}`)}`,
+      `/scan?code=${encodeURIComponent(`https://www.dwarkeshclothing.in/invoice/${tokGenuine}`)}`,
       { token: ownerAccess }
     );
     assert.strictEqual(scanGenuineUrl.status, 200);

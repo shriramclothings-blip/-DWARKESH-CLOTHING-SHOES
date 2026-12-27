@@ -1,8 +1,9 @@
 {
+  "version": 2,
+  "framework": null,
+  "installCommand": "echo skip",
   "buildCommand": "cd frontend && npm install --legacy-peer-deps && npm run build:production",
   "outputDirectory": "frontend/dist",
-  "installCommand": "echo skip",
-  "framework": null,
   "headers": [
     {
       "source": "/sw.js",
@@ -14,21 +15,21 @@
     {
       "source": "/googleedc3ac1f0c50fd9b.html",
       "headers": [
-        { "key": "Content-Type",  "value": "text/html; charset=utf-8" },
+        { "key": "Content-Type", "value": "text/html; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
       ]
     },
     {
       "source": "/robots.txt",
       "headers": [
-        { "key": "Content-Type",  "value": "text/plain; charset=utf-8" },
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=3600" }
       ]
     },
     {
       "source": "/(sitemap|sitemap_index|sitemap-images).xml",
       "headers": [
-        { "key": "Content-Type",  "value": "application/xml; charset=utf-8" },
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=3600" }
       ]
     },
@@ -36,6 +37,14 @@
       "source": "/assets/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
       ]
     }
   ],
@@ -45,16 +54,10 @@
     }
   },
   "rewrites": [
-    { "source": "/inf/r/:refCode", "destination": "http://localhost:5000/inf/r/:refCode" },
     { "source": "/product/:id", "destination": "/api/product-og?id=:id" },
     { "source": "/product/:id/", "destination": "/api/product-og?id=:id" },
     { "source": "/p/:id", "destination": "/api/product-og?id=:id" },
     { "source": "/p/:id/", "destination": "/api/product-og?id=:id" },
     { "source": "/(.*)", "destination": "/index.html" }
-  ],
-  "env": {
-    "VITE_API_URL": "http://localhost:5000/api",
-    "VITE_BACKEND_URL": "http://localhost:5000",
-    "VITE_SITE_URL": "https://shriramclothings.in"
-  }
+  ]
 }

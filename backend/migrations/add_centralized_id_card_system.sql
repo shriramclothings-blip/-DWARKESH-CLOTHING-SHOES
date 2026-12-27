@@ -8,7 +8,7 @@ ALTER TABLE src_users ADD COLUMN IF NOT EXISTS date_of_birth DATE;
 ALTER TABLE src_users ADD COLUMN IF NOT EXISTS gender VARCHAR(20);
 ALTER TABLE src_users ADD COLUMN IF NOT EXISTS blood_group VARCHAR(10);
 ALTER TABLE src_users ADD COLUMN IF NOT EXISTS residential_address TEXT;
-ALTER TABLE src_users ADD COLUMN IF NOT EXISTS company_name VARCHAR(200) DEFAULT 'SHRI RAM CLOTHINGS';
+ALTER TABLE src_users ADD COLUMN IF NOT EXISTS company_name VARCHAR(200) DEFAULT 'DWARKESH CLOTHING & SHOES';
 ALTER TABLE src_users ADD COLUMN IF NOT EXISTS department VARCHAR(120);
 ALTER TABLE src_users ADD COLUMN IF NOT EXISTS designation VARCHAR(120);
 ALTER TABLE src_users ADD COLUMN IF NOT EXISTS branch_name VARCHAR(150);
@@ -31,10 +31,10 @@ CREATE TABLE IF NOT EXISTS src_id_card_settings (
   card_number_prefix VARCHAR(20) NOT NULL DEFAULT 'SRCL',
   employee_code_prefix VARCHAR(20) NOT NULL DEFAULT 'EMP',
   default_validity_months INTEGER NOT NULL DEFAULT 24,
-  default_company_name VARCHAR(200) NOT NULL DEFAULT 'SHRI RAM CLOTHINGS',
-  default_website_url VARCHAR(200) NOT NULL DEFAULT 'www.shriramclothings.in',
+  default_company_name VARCHAR(200) NOT NULL DEFAULT 'DWARKESH CLOTHING & SHOES',
+  default_website_url VARCHAR(200) NOT NULL DEFAULT 'www.dwarkeshclothing.in',
   default_tagline VARCHAR(200) NOT NULL DEFAULT 'Fashion • Style • Trust',
-  default_back_policy TEXT NOT NULL DEFAULT E'This card is valid only for Shri Ram Clothings.\nMisuse of this card is punishable under company policy.\nPlease return this card if found.',
+  default_back_policy TEXT NOT NULL DEFAULT E'This card is valid only for Dwarkesh Clothing & Shoes.\nMisuse of this card is punishable under company policy.\nPlease return this card if found.',
   default_signature_url TEXT,
   default_logo_url TEXT NOT NULL DEFAULT '/logo-dark.png',
   require_approval BOOLEAN NOT NULL DEFAULT FALSE,
@@ -96,7 +96,7 @@ CREATE TABLE IF NOT EXISTS src_id_card_templates (
 -- Seed flagship Portrait CR80 template (53.98 x 85.60 mm) + Landscape CR80 template (85.60 x 53.98 mm)
 INSERT INTO src_id_card_templates (name, orientation, width_mm, height_mm, is_default, logo_url, design_json)
 SELECT
-  'Shri Ram Clothings — Executive Portrait (CR80)',
+  'Dwarkesh Clothing & Shoes — Executive Portrait (CR80)',
   'portrait',
   53.98,
   85.60,
@@ -120,9 +120,9 @@ SELECT
     },
     "front": {
       "showLogo": true,
-      "brandTitle": "Shri Ram Clothings",
+      "brandTitle": "Dwarkesh Clothing & Shoes",
       "tagline": "Fashion • Style • Trust",
-      "websiteFooter": "www.shriramclothings.in",
+      "websiteFooter": "www.dwarkeshclothing.in",
       "signatureLabel": "Authorized Signatory",
       "showQr": true,
       "showSignature": true,
@@ -143,7 +143,7 @@ SELECT
       "aboutBadge": "About Me",
       "aboutHeadline": "Building a better tomorrow together.",
       "policyBullets": [
-        "This card is valid only for Shri Ram Clothings.",
+        "This card is valid only for Dwarkesh Clothing & Shoes.",
         "Misuse of this card is punishable under company policy.",
         "Please return this card if found."
       ],
@@ -166,7 +166,7 @@ WHERE NOT EXISTS (SELECT 1 FROM src_id_card_templates WHERE orientation = 'portr
 
 INSERT INTO src_id_card_templates (name, orientation, width_mm, height_mm, is_default, logo_url, design_json)
 SELECT
-  'Shri Ram Clothings — Corporate Landscape (CR80)',
+  'Dwarkesh Clothing & Shoes — Corporate Landscape (CR80)',
   'landscape',
   85.60,
   53.98,
@@ -190,9 +190,9 @@ SELECT
     },
     "front": {
       "showLogo": true,
-      "brandTitle": "Shri Ram Clothings",
+      "brandTitle": "Dwarkesh Clothing & Shoes",
       "tagline": "Fashion • Style • Trust",
-      "websiteFooter": "www.shriramclothings.in",
+      "websiteFooter": "www.dwarkeshclothing.in",
       "signatureLabel": "Authorized Signatory",
       "showQr": true,
       "showSignature": true,
@@ -213,7 +213,7 @@ SELECT
       "aboutBadge": "Notice & Policy",
       "aboutHeadline": "Authorized Personnel Identification",
       "policyBullets": [
-        "This card is valid only for Shri Ram Clothings.",
+        "This card is valid only for Dwarkesh Clothing & Shoes.",
         "Misuse of this card is punishable under company policy.",
         "Please return this card if found."
       ],

@@ -36,14 +36,14 @@ async function run() {
   const created = { empId: null, cardIds: [], noticeIds: [] };
 
   try {
-    const adminUser = { id: 1, name: 'Test Admin', email: 'admin@shriramclothings.in', role: 'super_admin', business_id: 1, permissions: [] };
+    const adminUser = { id: 1, name: 'Test Admin', email: 'admin@dwarkeshclothing.in', role: 'super_admin', business_id: 1, permissions: [] };
 
     // 1. Seed Employee + Active ID Card + Second ID Card (Reissue)
     const empRes = await pool.query(
       `INSERT INTO src_users (name, email, password, role, phone, business_id, store_id, employee_code, department, designation, branch_name, employment_status, auth_provider)
        VALUES ($1, $2, 'x', 'employee', $3, 1, 1, $4, 'Retail Sales', 'Sales Executive', 'Main Branch', 'active', 'local')
        RETURNING id, name, email, phone, role, employee_code, department, branch_name`,
-      ['Comm Employee Test', `comm.${tag}@shriramclothings.in`, `98${String(Date.now()).slice(-8)}`, `EMPC-${tag.slice(-4)}`]
+      ['Comm Employee Test', `comm.${tag}@dwarkeshclothing.in`, `98${String(Date.now()).slice(-8)}`, `EMPC-${tag.slice(-4)}`]
     );
     const emp = empRes.rows[0];
     created.empId = emp.id;

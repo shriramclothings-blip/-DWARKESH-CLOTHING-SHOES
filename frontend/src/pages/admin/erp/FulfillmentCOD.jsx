@@ -1,5 +1,5 @@
 /**
- * NOREN COD Collection Manager
+ * DWARKESH COD Collection Manager
  * Lists all COD orders with collection status, confirm & record actions.
  */
 import { useState, useEffect, useCallback } from 'react';

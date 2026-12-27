@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shri_ram_clothing/services/api_client.dart';
-import 'package:shri_ram_clothing/services/update_service.dart';
-import 'package:shri_ram_clothing/theme/brand_theme.dart';
+import 'package:dwarkesh_clothing_admin/services/api_client.dart';
+import 'package:dwarkesh_clothing_admin/services/update_service.dart';
+import 'package:dwarkesh_clothing_admin/theme/brand_theme.dart';
 
 void main() {
   test('URL normalization removes trailing slashes and api suffix', () {

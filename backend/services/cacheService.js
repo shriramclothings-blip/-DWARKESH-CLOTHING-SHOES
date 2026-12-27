@@ -31,7 +31,7 @@ const CACHE = {
   DAY:    86_400,
 };
 
-const PREFIX = 'noren:cache:';
+const PREFIX = 'dwarkesh:cache:';
 
 /**
  * Get a cached value or compute it.
@@ -66,8 +66,8 @@ async function cached(key, ttl = CACHE.MEDIUM, loader) {
 /**
  * Delete one key or a glob pattern.
  *
- * invalidate('products:all')    → deletes noren:cache:products:all
- * invalidate('products:*')      → deletes all noren:cache:products:* keys
+ * invalidate('products:all')    → deletes dwarkesh:cache:products:all
+ * invalidate('products:*')      → deletes all dwarkesh:cache:products:* keys
  *
  * Falls back gracefully when Redis is unavailable.
  */

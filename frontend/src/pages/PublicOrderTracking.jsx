@@ -114,7 +114,7 @@ export default function PublicOrderTracking() {
         <XCircle size={40} color="#ef4444" style={{ marginBottom: 16 }} />
         <h2 style={{ fontSize: 18, fontWeight: 700, color: '#1a1a18', marginBottom: 8 }}>Link Not Found</h2>
         <p style={{ color: '#9e9a94', fontSize: 13, marginBottom: 24 }}>{error}</p>
-        <a href="https://www.shriramclothings.in" style={{ display: 'inline-block', background: '#1a1a18', color: '#faf9f7', padding: '12px 24px', fontSize: 12, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', textDecoration: 'none' }}>
+        <a href="https://www.dwarkeshclothing.in" style={{ display: 'inline-block', background: '#1a1a18', color: '#faf9f7', padding: '12px 24px', fontSize: 12, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', textDecoration: 'none' }}>
           Go to Dwarkesh Clothing & Shoes
         </a>
       </div>
@@ -135,7 +135,7 @@ export default function PublicOrderTracking() {
     <div style={{ minHeight: '100vh', background: '#f5f0e8', paddingBottom: 60 }}>
       {/* ── Header ── */}
       <div style={{ background: '#1a1a18', padding: '14px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <a href="https://www.shriramclothings.in" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: '#faf9f6' }}>
+        <a href="https://www.dwarkeshclothing.in" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: '#faf9f6' }}>
           <img src="/logo-light.png" alt="Dwarkesh Clothing & Shoes" style={{ height: 38, width: 'auto', objectFit: 'contain' }} />
         </a>
         <div style={{ display: 'flex', gap: 10 }}>
@@ -337,7 +337,7 @@ export default function PublicOrderTracking() {
                 <div>
                   <p style={{ fontSize: 20, fontWeight: 700, color: '#1a1a18', fontFamily: "'Playfair Display', Georgia, serif" }}>Dwarkesh Clothing & Shoes</p>
                   <p style={{ fontSize: 11, color: '#9e9a94' }}>Wear the Elegance · Style | Comfort | Confidence</p>
-                  <p style={{ fontSize: 11, color: '#9e9a94' }}>Support: support@shriramclothings.in</p>
+                  <p style={{ fontSize: 11, color: '#9e9a94' }}>Support: support@dwarkeshclothing.in</p>
                 </div>
                 <div style={{ textAlign: 'right' }}>
                   <p style={{ fontSize: 11, color: '#9e9a94', marginBottom: 2 }}>Invoice / Order Summary</p>
@@ -430,13 +430,13 @@ export default function PublicOrderTracking() {
         {/* ── Footer ── */}
         <div style={{ textAlign: 'center', paddingTop: 16 }}>
           <p style={{ fontSize: 11, color: '#8c877e', marginBottom: 8 }}>
-            <strong style={{ color: '#c9a96e' }}>Dwarkesh Clothing & Shoes</strong> &middot; Tech &amp; Ops by Dinesh Global Enterprise Pvt. Ltd.
+            <strong style={{ color: '#c9a96e' }}>Dwarkesh Clothing & Shoes</strong> &middot; Tech &amp; Ops by Dinesh Global Enterprises Private Limited
           </p>
           <p style={{ fontSize: 11, color: '#8c877e' }}>
             Questions?{' '}
-            <a href="mailto:support@shriramclothings.in" style={{ color: '#c9a96e', textDecoration: 'none' }}>support@shriramclothings.in</a>
+            <a href="mailto:support@dwarkeshclothing.in" style={{ color: '#c9a96e', textDecoration: 'none' }}>support@dwarkeshclothing.in</a>
             {' '}·{' '}
-            <a href="https://www.shriramclothings.in" style={{ color: '#c9a96e', textDecoration: 'none' }}>www.shriramclothings.in</a>
+            <a href="https://www.dwarkeshclothing.in" style={{ color: '#c9a96e', textDecoration: 'none' }}>www.dwarkeshclothing.in</a>
           </p>
         </div>
       </div>

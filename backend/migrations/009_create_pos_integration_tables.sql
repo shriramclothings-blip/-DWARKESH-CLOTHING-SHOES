@@ -1,5 +1,5 @@
 -- ============================================================================
--- VENDEXA RetailOS™ × NOREN — POS Integration Tables
+-- DWARKESH CLOTHING & SHOES — POS Integration Tables
 -- Migration 009: POS Device Registry, Invoice Tokens, Sync Queue, Audit Events
 -- ============================================================================
 -- Rules:

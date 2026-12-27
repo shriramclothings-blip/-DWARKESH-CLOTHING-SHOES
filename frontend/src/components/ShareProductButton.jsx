@@ -103,7 +103,7 @@ export function getLiveProductShareUrl(product) {
   const origin =
     typeof window !== 'undefined' && !/^https?:\/\/(localhost|127\.0\.0\.1)/i.test(window.location.origin)
       ? window.location.origin
-      : 'https://shriramclothings.in';
+      : 'https://dwarkeshclothing.in';
   const code = product?.product_code || product?.id || '';
   return `${origin}/product/${code}`;
 }
@@ -113,7 +113,7 @@ export function buildProductShareText(product) {
   const disc = Number(product?.discount_percent || 0);
   const finalPrice = disc > 0 ? Math.round(basePrice * (1 - disc / 100)) : Math.round(basePrice);
   const code = product?.product_code || product?.id || '';
-  return `${product?.title || 'Featured Piece'} — ₹${finalPrice.toLocaleString('en-IN')}\nProduct ID: ${code}\nShri Ram Clothings`;
+  return `${product?.title || 'Featured Piece'} — ₹${finalPrice.toLocaleString('en-IN')}\nProduct ID: ${code}\nDwarkesh Clothing & Shoes`;
 }
 
 // ── Main component ────────────────────────────────────────────────────────────

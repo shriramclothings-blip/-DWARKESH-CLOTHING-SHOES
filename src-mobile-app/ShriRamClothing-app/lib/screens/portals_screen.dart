@@ -661,7 +661,7 @@ class _InfluencerPortalTabState extends State<_InfluencerPortalTab> {
         separatorBuilder: (_, __) => const SizedBox(height: 8),
         itemBuilder: (_, idx) {
           final inf = _influencers[idx];
-          final refUrl = '${inf['tracking_url'] ?? inf['referral_link'] ?? 'https://shriramclothings.in/?ref=${inf['referral_code'] ?? ''}'}';
+          final refUrl = '${inf['tracking_url'] ?? inf['referral_link'] ?? 'https://dwarkeshclothing.in/?ref=${inf['referral_code'] ?? ''}'}';
           return Container(
             padding: const EdgeInsets.all(13),
             decoration: BoxDecoration(

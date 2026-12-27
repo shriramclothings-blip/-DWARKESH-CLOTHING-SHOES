@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import api from '../utils/api';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 
-const SITE_URL         = 'https://shriramclothings.in';  // locked — matches Google Search Console property
+const SITE_URL         = 'https://dwarkeshclothing.in';  // locked — matches Google Search Console property
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 const BRAND            = 'Dwarkesh Clothing & Shoes';
 
@@ -84,7 +84,7 @@ function buildImageObjects(products, limit = 24) {
       creditText:  BRAND,
       creator:         { '@type': 'Organization', name: BRAND },
       copyrightHolder: { '@type': 'Organization', name: BRAND },
-      license:     'https://shriramclothings.in/terms',
+      license:     'https://dwarkeshclothing.in/terms',
       acquireLicensePage: `${SITE_URL}/contact`,
     };
   }).filter(Boolean);
@@ -284,7 +284,7 @@ function injectProductSchema(p, productUrl) {
       creditText:          BRAND,
       creator:             { '@type': 'Organization', name: BRAND },
       copyrightHolder:     { '@type': 'Organization', name: BRAND },
-      license:             'https://shriramclothings.in/terms',
+      license:             'https://dwarkeshclothing.in/terms',
       acquireLicensePage:  `${SITE_URL}/contact`,
     };
     if (idx === 0) obj.representativeOfPage = true;
@@ -456,7 +456,7 @@ export default function SeoManager() {
           creator:             { '@type': 'Organization', name: BRAND },
           copyrightHolder:     { '@type': 'Organization', name: BRAND },
           representativeOfPage: true,
-          license:             'https://shriramclothings.in/terms',
+          license:             'https://dwarkeshclothing.in/terms',
         };
         const webPage = {
           '@context':         'https://schema.org',

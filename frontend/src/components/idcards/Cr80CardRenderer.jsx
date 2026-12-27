@@ -248,7 +248,7 @@ export default function Cr80CardRenderer({
               {logoUrl ? (
                 <img src={logoUrl} alt="Logo" className="max-w-full max-h-full object-contain" />
               ) : (
-                <span style={{ color: primary, fontWeight: 900, fontSize: 18 * scale }}>SR</span>
+                <span style={{ color: primary, fontWeight: 900, fontSize: 18 * scale }}>DW</span>
               )}
             </div>
           ))}
@@ -273,7 +273,7 @@ export default function Cr80CardRenderer({
                 <img src={photo} alt={fullName} className="w-full h-full object-cover" />
               ) : (
                 <span style={{ fontSize: 22 * scale, fontWeight: 800, color: '#94A3B8' }}>
-                  {String(fullName || 'SR').slice(0, 2).toUpperCase()}
+                  {String(fullName || 'DW').slice(0, 2).toUpperCase()}
                 </span>
               )}
             </div>
@@ -355,7 +355,7 @@ export default function Cr80CardRenderer({
               pointerEvents: 'none',
             }}
           >
-            {frontCfg.websiteFooter || 'www.shriramclothings.in'}
+            {frontCfg.websiteFooter || 'www.dwarkeshclothing.in'}
           </div>
         </>
       )}

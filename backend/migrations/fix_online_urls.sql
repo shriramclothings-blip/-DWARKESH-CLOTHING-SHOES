@@ -1,6 +1,6 @@
 -- Normalize any stored ID card verification QR URLs that captured localhost or comma-separated origins
 UPDATE src_id_cards
-SET qr_url = 'https://shriramclothings.in/verify/' || qr_token,
+SET qr_url = 'https://dwarkeshclothing.in/verify/' || qr_token,
     updated_at = NOW()
 WHERE qr_token IS NOT NULL
   AND qr_token <> ''

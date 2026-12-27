@@ -477,7 +477,7 @@ function renderSingleLabelBodyHtml({
   const warehouseAddr = settings.warehouse_address || 'Silver Square Link, Near Sravan Choukdi, Bharuch, Gujarat - 392001';
   const returnAddr = settings.return_address || warehouseAddr;
   const supportPhone = settings.support_phone || '7984626447';
-  const supportEmail = settings.support_email || 'support@shriramclothings.in';
+  const supportEmail = settings.support_email || 'support@dwarkeshclothing.in';
 
   // ── TEMPLATE F: PRINT ONLY QR CODE (FULL CUSTOMER & SHIPPING DATA EMBEDDED) ──
   if (is_qr_only || tplKey === 'qr_only' || assets?.mode === 'qr_only_full_data') {
@@ -494,7 +494,7 @@ function renderSingleLabelBodyHtml({
 
   const logoTag = OFFICIAL_LOGO_DATA_URI
     ? `<img src="${OFFICIAL_LOGO_DATA_URI}" alt="DWARKESH CLOTHING & SHOES" style="height:${is_mini ? 4.5 : 8}mm;max-width:${is_mini ? 14 : 26}mm;object-fit:contain;display:block;flex-shrink:0;" />`
-    : `<strong style="font-size:${is_mini ? 2.6 : 3.6}mm;letter-spacing:0.3px;">SRC</strong>`;
+    : `<strong style="font-size:${is_mini ? 2.6 : 3.6}mm;letter-spacing:0.3px;">DWK</strong>`;
 
   // ── TEMPLATE E: 50 × 25 mm MINI QR LABEL (STRICTLY 1 QR CODE ONLY) ──
   if (is_mini || tplKey === 'mini_qr_50x25') {
@@ -667,7 +667,7 @@ function renderSingleLabelBodyHtml({
         <div style="font-size:${f(1.75)};line-height:1.25;min-width:0;">
           <div><strong>From:</strong> ${esc(clip(warehouseAddr, isCompact ? 55 : 85))}</div>
           ${cfg.showReturnAddress !== false ? `<div><strong>Return:</strong> ${esc(clip(returnAddr, isCompact ? 55 : 85))}</div>` : ''}
-          <div style="color:#333;margin-top:0.3mm;">Dinesh Global Enterprise Pvt. Ltd. (Tech &amp; Ops)</div>
+          <div style="color:#333;margin-top:0.3mm;">Dinesh Global Enterprises Private Limited (Tech &amp; Ops)</div>
         </div>
         <div style="text-align:center;">
           <div style="width:${qrBoxSize}mm;height:${qrBoxSize}mm;border:0.25mm solid #000;padding:0.4mm;box-sizing:border-box;">

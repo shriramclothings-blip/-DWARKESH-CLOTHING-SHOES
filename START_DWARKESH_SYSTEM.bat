@@ -1,8 +1,8 @@
 @echo off
-title DWARKESH CLOTHING ^& SHOES - Full Local System
+title DWARKESH CLOTHING ^& SHOES - Local System
 color 0B
 echo.
-echo  Starting DWARKESH CLOTHING ^& SHOES (Local Backend + Website + Admin + All Portals + POS)...
+echo  Starting DWARKESH CLOTHING ^& SHOES (Low-RAM Mode: Backend + Website + Admin + All Portals + POS)...
 echo.
 where node >nul 2>nul
 if errorlevel 1 (
@@ -11,5 +11,6 @@ if errorlevel 1 (
   exit /b 1
 )
 cd /d "%~dp0"
-node "scripts\start-local-system.js"
+set "GOMAXPROCS=1"
+node "scripts\start-local-system.js" %*
 pause

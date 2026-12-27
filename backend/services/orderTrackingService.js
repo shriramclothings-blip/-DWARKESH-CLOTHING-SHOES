@@ -62,8 +62,8 @@ async function getOrCreateTrackingLink(orderId) {
             [
                 `Order #${order.order_id} Tracking`,
                 utmSlugRaw,
-                `${destination}?utm_source=shriramclothings&utm_medium=tracking&utm_campaign=${order.order_id}`,
-                'shriramclothings',
+                `${destination}?utm_source=dwarkeshclothing&utm_medium=tracking&utm_campaign=${order.order_id}`,
+                'dwarkeshclothing',
                 'tracking',
                 order.order_id,
             ]

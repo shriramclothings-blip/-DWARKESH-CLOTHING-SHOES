@@ -1,5 +1,5 @@
-# Shri Ram Clothings
-# https://shriramclothings.in
+# Dwarkesh Clothing & Shoes
+# https://dwarkeshclothing.in
 
 User-agent: *
 Allow: /
@@ -49,6 +49,6 @@ Allow: /product/
 Crawl-delay: 1
 
 # Sitemaps
-Sitemap: https://shriramclothings.in/sitemap.xml
-Sitemap: https://shriramclothings.in/sitemap-images.xml
-Sitemap: https://shriramclothings.in/sitemap_index.xml
+Sitemap: https://dwarkeshclothing.in/sitemap.xml
+Sitemap: https://dwarkeshclothing.in/sitemap-images.xml
+Sitemap: https://dwarkeshclothing.in/sitemap_index.xml

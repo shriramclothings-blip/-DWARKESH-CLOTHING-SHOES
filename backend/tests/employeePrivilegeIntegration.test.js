@@ -54,13 +54,13 @@ async function run() {
       `INSERT INTO src_users (name, email, password, role, phone, business_id, store_id, employee_code, department, designation, employment_status, auth_provider)
        VALUES ($1, $2, 'x', 'employee', $3, 1, 1, $4, 'Retail Sales', 'Sales Executive', 'active', 'local')
        RETURNING id, name, email, phone, role, business_id, employee_code`,
-      ['Privileged Emp Test', `emp.${tag}@shriramclothings.in`, `99${String(Date.now()).slice(-8)}`, `EMPT-${tag.slice(-4)}`]
+      ['Privileged Emp Test', `emp.${tag}@dwarkeshclothing.in`, `99${String(Date.now()).slice(-8)}`, `EMPT-${tag.slice(-4)}`]
     );
     const employee = { ...empRes.rows[0], permissions: [] };
     createdIds.users.push(employee.id);
 
-    const adminUser = { id: 1, name: 'Test Admin', email: 'admin@shriramclothings.in', role: 'super_admin', business_id: 1, permissions: [] };
-    const cashierUser = { id: 1, name: 'Store Cashier', email: 'cashier@shriramclothings.in', role: 'cashier', business_id: 1, store_id: 1, permissions: ['employee_benefits.verify_pos', 'erp.manage_pos'] };
+    const adminUser = { id: 1, name: 'Test Admin', email: 'admin@dwarkeshclothing.in', role: 'super_admin', business_id: 1, permissions: [] };
+    const cashierUser = { id: 1, name: 'Store Cashier', email: 'cashier@dwarkeshclothing.in', role: 'cashier', business_id: 1, store_id: 1, permissions: ['employee_benefits.verify_pos', 'erp.manage_pos'] };
 
     // Create ID card for employee
     const cardRes = mockRes();
@@ -320,7 +320,7 @@ async function run() {
       await pool.query('DELETE FROM src_variant_inventory_history WHERE reference_id LIKE $1', ['POS-%']).catch(() => {});
       await pool.query('DELETE FROM src_pos_audit_events WHERE detail LIKE $1', ['%EMPT-%']).catch(() => {});
       await pool.query('DELETE FROM src_erp_sales WHERE id = ANY($1::int[])', [createdIds.sales]).catch(() => {});
-      await pool.query('DELETE FROM src_erp_customers WHERE phone = $1 OR email = $2', [`99${String(Date.now()).slice(-8)}`, `emp.${tag}@shriramclothings.in`]).catch(() => {});
+      await pool.query('DELETE FROM src_erp_customers WHERE phone = $1 OR email = $2', [`99${String(Date.now()).slice(-8)}`, `emp.${tag}@dwarkeshclothing.in`]).catch(() => {});
     }
     if (createdIds.orders.length) {
       await pool.query('DELETE FROM src_employee_benefit_transactions WHERE order_id = ANY($1::int[])', [createdIds.orders]).catch(() => {});

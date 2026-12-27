@@ -12,8 +12,8 @@ async function ensureAdmin() {
     console.log('🔧 Initializing database connection...');
     await initDB();
     
-    const email = process.env.ADMIN_EMAIL || 'admin@norenfashion.in';
-    const password = process.env.ADMIN_PASSWORD || 'Noren@Admin2024';
+    const email = process.env.ADMIN_EMAIL || 'admin@dwarkeshclothing.in';
+    const password = process.env.ADMIN_PASSWORD || 'CHANGE_ME_SET_ADMIN_PASSWORD';
     const name = 'Super Admin';
     
     console.log(`\n📝 Admin Configuration:`);
@@ -49,7 +49,7 @@ async function ensureAdmin() {
       console.log(`   Email: ${email}`);
       console.log(`   Password: ${password}`);
       console.log(`\n✅ You can now login to:`);
-      console.log(`   - Admin Dashboard: https://www.norenfastion.shop/admin`);
+      console.log(`   - Admin Dashboard: https://www.dwarkeshclothing.in/admin`);
       console.log(`   - POS Backend API: http://localhost:5000/api`);
     }
     

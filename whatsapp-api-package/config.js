@@ -28,8 +28,8 @@ module.exports = {
   AUTH_TOKEN: null, // Set this to your JWT token if you have one
   
   // Option 2: Provide credentials to auto-login
-  AUTH_EMAIL: 'admin@norenfashion.in',
-  AUTH_PASSWORD: 'Noren@Admin2024',
+  AUTH_EMAIL: 'admin@dwarkeshclothing.in',
+  AUTH_PASSWORD: 'CHANGE_ME_SET_ADMIN_PASSWORD',
   
   // ═══════════════════════════════════════════════════════════════
   // 🎨 Custom Branding (OPTIONAL)
@@ -43,13 +43,13 @@ module.exports = {
     supportPhone: '+917984626447',
     
     // Your website URL
-    websiteUrl: 'https://www.shriramclothings.in',
+    websiteUrl: 'https://www.dwarkeshclothing.in',
     
     // Company info for message footers
     companyInfo: {
       name: 'Dwarkesh Clothing & Shoes',
       address: 'Silver Square Link, Near Sravan Choukdi, Bharuch, Gujarat - 392001',
-      email: 'support@shriramclothings.in'
+      email: 'support@dwarkeshclothing.in'
     }
   },
   

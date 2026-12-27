@@ -135,7 +135,7 @@ export default function SearchView() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-90 p-3 flex flex-col justify-end">
                   <div className="flex items-center gap-1.5 text-xs text-white font-bold truncate">
-                    <span>@{reel.author_username || 'shriramclothings'}</span>
+                    <span>@{reel.author_username || 'dwarkeshclothing'}</span>
                   </div>
                   <div className="flex items-center gap-3 text-[11px] text-neutral-300 mt-1 font-semibold">
                     <span className="flex items-center gap-1"><Eye className="w-3 h-3 text-amber-400" /> {reel.views_count || 0}</span>

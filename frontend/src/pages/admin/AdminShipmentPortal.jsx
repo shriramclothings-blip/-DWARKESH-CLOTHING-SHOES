@@ -21,7 +21,7 @@ import {
 
 const SHIPMENT_PORTAL_URL =
   import.meta?.env?.VITE_SHIPMENT_PORTAL_URL ||
-  'https://shipment.shriramclothings.in';
+  'https://shipment.dwarkeshclothing.in';
 
 const getAuthToken = () => {
   try {

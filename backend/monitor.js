@@ -1,6 +1,6 @@
 'use strict';
 /**
- * NOREN Real-Time Monitor — Central Event Bus
+ * Dwarkesh Real-Time Monitor — Central Event Bus
  * ─────────────────────────────────────────────
  * All server events (HTTP requests, errors, emails, OTPs, orders, DB)
  * flow through here. Socket.IO picks them up and streams to the dashboard.

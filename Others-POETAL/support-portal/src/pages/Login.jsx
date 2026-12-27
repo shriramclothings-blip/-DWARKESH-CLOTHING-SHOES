@@ -79,7 +79,7 @@ export default function Login() {
               <input
                 type="email"
                 className="input"
-                placeholder="admin@shriramclothings.in"
+                placeholder="admin@dwarkeshclothing.in"
                 value={form.email}
                 onChange={e => setForm(p => ({ ...p, email: e.target.value }))}
                 autoComplete="email"

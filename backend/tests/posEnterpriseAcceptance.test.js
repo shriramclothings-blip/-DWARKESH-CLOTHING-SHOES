@@ -192,7 +192,7 @@ async function apiReq(method, path, { token, deviceHeaders = {}, body, expectJso
         size_system: 'letter',
         action_mode: 'publish',
         store_id: storeId,
-        image_urls: ['https://www.shriramclothings.in/logo.png'],
+        image_urls: ['https://www.dwarkeshclothing.in/logo.png'],
         variants: [
           { size: 'M', stock: 1, sku: `ACCM-${Date.now()}`, low_stock_threshold: 2 },
           { size: 'L', stock: 4, sku: `ACCL-${Date.now()}`, low_stock_threshold: 2 },

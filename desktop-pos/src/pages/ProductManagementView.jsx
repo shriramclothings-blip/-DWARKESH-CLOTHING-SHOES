@@ -552,7 +552,7 @@ export default function ProductManagementView({ user, notify, onCatalogChanged, 
         <div>
           <h2 style={{ fontSize: 17, fontWeight: 800 }}>Central Product Upload, Variants & Website Publishing</h2>
           <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
-            Create products with images, clothing size variants, pricing & publish directly to www.shriramclothings.in
+            Create products with images, clothing size variants, pricing & publish directly to www.dwarkeshclothing.in
           </div>
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -696,7 +696,7 @@ export default function ProductManagementView({ user, notify, onCatalogChanged, 
                         title="Share product link with preview photo on WhatsApp"
                         onClick={() => {
                           const code = p.product_code || p.id;
-                          const url = `https://shriramclothings.in/product/${code}`;
+                          const url = `https://dwarkeshclothing.in/product/${code}`;
                           const priceVal = Number(p.selling_price || p.price || 0);
                           const msg = `${p.title} (ID: ${code})\nPrice: Rs.${priceVal.toLocaleString('en-IN')}\nShop now: ${url}`;
                           window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');

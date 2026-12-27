@@ -22,7 +22,7 @@ for (const template of ['barcode', 'qr']) {
   for (const mode of ['roll', 'sheet']) {
     const html = await buildLabelSheetHtml(items, {
       template, mode, w: 50, h: 25, guides: mode === 'sheet', gapMm: 2, symbology: 'auto',
-      brand: { brandName: 'SHRI RAM CLOTHINGS', brandShort: 'SRC' },
+      brand: { brandName: 'DWARKESH CLOTHING & SHOES', brandShort: 'DWK' },
     });
     assert(html.includes('<svg'), `${template}/${mode}: print document embeds generated SVG`);
     assert(/width:\s*50mm/.test(html) && /height:\s*25mm/.test(html), `${template}/${mode}: labels use exact mm dimensions`);
@@ -36,7 +36,7 @@ for (const template of ['barcode', 'qr']) {
 
 const preview = await buildSingleLabelPreviewHtml(items[0], {
   template: 'barcode', mode: 'roll', w: 50, h: 25, guides: false, gapMm: 0, symbology: 'auto',
-  brand: { brandName: 'SHRI RAM CLOTHINGS', brandShort: 'SRC' },
+  brand: { brandName: 'DWARKESH CLOTHING & SHOES', brandShort: 'DWK' },
 });
 assert(preview.includes('<svg') && preview.includes('lbl-scale'), 'single-label preview markup generated');
 assert(!/(^|[.\s;}])body\s*\{/.test(preview), 'preview CSS never styles the app <body>');

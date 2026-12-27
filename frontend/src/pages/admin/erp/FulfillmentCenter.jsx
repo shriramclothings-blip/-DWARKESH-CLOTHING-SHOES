@@ -1,5 +1,5 @@
 /**
- * NOREN Fulfillment Center
+ * Dwarkesh Fulfillment Center
  * Top-level shell that hosts Dashboard / Orders / COD / Order Detail.
  * Registered in AdminDashboard as case 'fulfillment'.
  */

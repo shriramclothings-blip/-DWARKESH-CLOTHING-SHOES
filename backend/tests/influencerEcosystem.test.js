@@ -31,7 +31,7 @@ async function req(method, path, { token, body, redirect = 'manual' } = {}) {
   let createdProductId = null;
   let createdOrderId = null;
   const suffix = Date.now();
-  const infEmail = `test.inf.${suffix}@shriramclothings.test`;
+  const infEmail = `test.inf.${suffix}@dwarkeshclothing.test`;
 
   try {
     console.log('1. Authenticating active super_admin...');

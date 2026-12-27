@@ -1,8 +1,9 @@
 services:
-  # ── BACKEND API (Node.js Web Service) ────────────────────────────────────────
+  # ── BACKEND API (Node.js Web Service on Render) ─────────────────────────────
   - type: web
     name: dwarkesh-clothing-shoes-api
     runtime: node
+    plan: starter
     rootDir: backend
     buildCommand: npm install
     startCommand: npm start
@@ -17,10 +18,22 @@ services:
         value: "true"
       - key: AUTO_SYNC_ENABLED
         value: "true"
-      - key: RENDER_EXTERNAL_URL
-        value: http://localhost:5000
 
-      # Multi-Database PostgreSQL (Neon)
+      # Public Service URLs (set after first deploy in Render Dashboard)
+      - key: PUBLIC_BACKEND_URL
+        sync: false
+      - key: BACKEND_URL
+        sync: false
+      - key: SITE_URL
+        value: https://dwarkeshclothing.in
+      - key: PUBLIC_SITE_URL
+        value: https://dwarkeshclothing.in
+      - key: SELLER_PORTAL_URL
+        value: https://seller.dwarkeshclothing.in
+      - key: FRONTEND_URL
+        value: https://dwarkeshclothing.in,https://www.dwarkeshclothing.in,https://seller.dwarkeshclothing.in,https://support.dwarkeshclothing.in,https://shipment.dwarkeshclothing.in,https://email.dwarkeshclothing.in,https://social.dwarkeshclothing.in
+
+      # Multi-Database PostgreSQL (Neon — DB1 Primary + DB2 Failover)
       - key: DATABASE_URL_1
         sync: false
       - key: DATABASE_URL_2
@@ -30,15 +43,7 @@ services:
       - key: REDIS_URL
         sync: false
 
-      # Frontend & Portal Origins (comma-separated for CORS)
-      - key: SITE_URL
-        value: https://shriramclothings.in
-      - key: SELLER_PORTAL_URL
-        value: https://seller.shriramclothings.in
-      - key: FRONTEND_URL
-        value: https://shriramclothings.in,https://www.shriramclothings.in,https://seller.shriramclothings.in
-
-      # Auth & Admin
+      # Auth, Secrets & Super Admin Bootstrap
       - key: JWT_SECRET
         sync: false
       - key: ADMIN_SECRET_KEY
@@ -46,6 +51,12 @@ services:
       - key: MONITOR_SECRET
         sync: false
       - key: SUPER_ADMIN_EMAILS
+        value: admin@dwarkeshclothing.in
+      - key: ADMIN_EMAIL
+        value: admin@dwarkeshclothing.in
+      - key: ADMIN_NAME
+        value: Dwarkesh Super Admin
+      - key: ADMIN_PASSWORD
         sync: false
 
       # Cloudinary Media Storage
@@ -56,13 +67,15 @@ services:
       - key: CLOUDINARY_API_SECRET
         sync: false
 
-      # Resend Email Service
+      # Email (Resend)
       - key: RESEND_API_KEY
         sync: false
       - key: EMAIL_FROM
-        value: Shri Ram Clothings <noreply@shriramclothings.in>
+        value: Dwarkesh Clothing & Shoes <noreply@dwarkeshclothing.in>
       - key: EMAIL_USER
-        value: support@shriramclothings.in
+        value: support@dwarkeshclothing.in
+      - key: SUPPORT_EMAIL
+        value: support@dwarkeshclothing.in
 
       # Google OAuth & Web Push VAPID
       - key: GOOGLE_CLIENT_ID
@@ -74,7 +87,7 @@ services:
       - key: VAPID_PRIVATE_KEY
         sync: false
       - key: VAPID_EMAIL
-        value: mailto:support@shriramclothings.in
+        value: mailto:support@dwarkeshclothing.in
 
       # Payments (Paytm)
       - key: PAYTM_MID
@@ -88,9 +101,9 @@ services:
       - key: PAYTM_CHANNEL_ID
         value: WEB
       - key: PAYTM_CALLBACK_URL
-        value: http://localhost:5000/api/orders/paytm/callback
+        sync: false
       - key: PAYTM_FRONTEND_URL
-        value: https://shriramclothings.in
+        value: https://dwarkeshclothing.in
       - key: PAYTM_ENV
         value: production
 
@@ -100,7 +113,7 @@ services:
       - key: DELHIVERY_MODE
         value: production
       - key: DELHIVERY_PICKUP_NAME
-        sync: false
+        value: DWARKESH
       - key: DELHIVERY_RETURN_PINCODE
         sync: false
       - key: DELHIVERY_RETURN_CITY
@@ -138,6 +151,6 @@ services:
       - key: WA_MAX_RETRIES
         value: "3"
       - key: WA_BUSINESS_NAME
-        value: Shri Ram Clothings
+        value: Dwarkesh Clothing & Shoes
       - key: WA_SUPPORT_PHONE
         value: "+917984626447"

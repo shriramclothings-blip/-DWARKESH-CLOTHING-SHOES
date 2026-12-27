@@ -1,6 +1,6 @@
 # 🚀 Integration Guide - Copy-Paste into ANY Project
 
-This guide shows you how to integrate the NOREN WhatsApp API into different types of projects.
+This guide shows you how to integrate the DWARKESH WhatsApp API into different types of projects.
 
 ---
 
@@ -29,8 +29,8 @@ npm install
 Edit `whatsapp-api-package/config.js`:
 ```javascript
 BACKEND_URL: 'http://localhost:5000',
-AUTH_EMAIL: 'admin@norenfashion.in',
-AUTH_PASSWORD: 'Noren@Admin2024',
+AUTH_EMAIL: 'admin@dwarkeshclothing.in',
+AUTH_PASSWORD: 'CHANGE_ME_SET_ADMIN_PASSWORD',
 BRANDING: {
   businessName: 'YOUR BUSINESS NAME HERE'
 }
@@ -372,7 +372,7 @@ wp-content/plugins/noren-whatsapp/
 ```php
 <?php
 /**
- * Plugin Name: NOREN WhatsApp Integration
+ * Plugin Name: DWARKESH WhatsApp Integration
  * Description: Send WhatsApp messages from WordPress
  * Version: 1.0.0
  */
@@ -565,8 +565,8 @@ app.use(cors({
 
 Choose your integration method above, copy-paste the code, and you're done!
 
-**Need help?** Contact: supportnoren1@gmail.com
+**Need help?** Contact: support@dwarkeshclothing.in
 
 ---
 
-**Made with ❤️ by NOREN Fashion**
+**Made with ❤️ by Dwarkesh Clothing & Shoes**

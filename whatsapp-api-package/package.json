@@ -1,5 +1,5 @@
 {
-  "name": "@shriramclothings/whatsapp-api",
+  "name": "@dwarkeshclothing/whatsapp-api",
   "version": "1.0.0",
   "description": "Plug-and-play WhatsApp API client for Dwarkesh Clothing & Shoes backend - Copy-paste ready",
   "main": "index.js",
@@ -10,7 +10,7 @@
     "whatsapp",
     "api",
     "messaging",
-    "shriramclothings",
+    "dwarkeshclothing",
     "baileys"
   ],
   "author": "Dwarkesh Clothing & Shoes",

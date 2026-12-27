@@ -1,6 +1,6 @@
 ╔══════════════════════════════════════════════════════════════╗
 ║                                                              ║
-║     🚀 NOREN WhatsApp API - QUICK START GUIDE               ║
+║     🚀 DWARKESH WhatsApp API - QUICK START GUIDE               ║
 ║                                                              ║
 ║     Copy-Paste Ready WhatsApp Integration                   ║
 ║                                                              ║
@@ -32,8 +32,8 @@ npm install
 Edit config.js with your details:
 
   BACKEND_URL: 'http://localhost:5000'
-  AUTH_EMAIL: 'admin@norenfashion.in'
-  AUTH_PASSWORD: 'Noren@Admin2024'
+  AUTH_EMAIL: 'admin@dwarkeshclothing.in'
+  AUTH_PASSWORD: 'CHANGE_ME_SET_ADMIN_PASSWORD'
   
   BRANDING: {
     businessName: 'YOUR BUSINESS NAME',      ← CHANGE THIS
@@ -133,9 +133,9 @@ Solution: Run 'npm install' in whatsapp-api-package folder
 ──────────────────────────────────────────────────────────────
 
 Backend:  http://localhost:5000
-Business: NOREN Fashion
+Business: Dwarkesh Clothing & Shoes
 Phone:    +917984626447
-Email:    supportnoren1@gmail.com
+Email:    support@dwarkeshclothing.in
 
 
 ═══════════════════════════════════════════════════════════════
@@ -152,5 +152,5 @@ Email:    supportnoren1@gmail.com
 
 ═══════════════════════════════════════════════════════════════
 
-Made with ❤️ by NOREN Fashion
+Made with ❤️ by Dwarkesh Clothing & Shoes
 Copy-paste ready for ANY project!

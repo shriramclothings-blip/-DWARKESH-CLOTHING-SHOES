@@ -4,7 +4,7 @@ const { pool, initDB } = require('../config/db');
 
 async function run() {
   await initDB();
-  const email = process.env.ADMIN_EMAIL || 'admin@norenfashion.in';
+  const email = process.env.ADMIN_EMAIL || 'admin@dwarkeshclothing.in';
   const r = await pool.query('SELECT id, role, business_id, store_id, warehouse_id FROM src_users WHERE email=$1', [email]);
   if (!r.rows.length) {
     console.error('Admin user not found. Run createAdmin.js first.');

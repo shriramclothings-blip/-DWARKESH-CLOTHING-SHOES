@@ -1,6 +1,6 @@
 /**
  * Test the Enhanced AI Chatbot Email Features
- * Tests both catalog emails and specific product emails with new NOREN branding
+ * Tests both catalog emails and specific product emails with new Dwarkesh branding
  */
 
 require('dotenv').config();
@@ -10,12 +10,12 @@ const http = require('http');
 async function testEnhancedChatbotEmail() {
   console.log('🤖 Testing Enhanced AI Chatbot Email Features\n');
   console.log('🎨 New Features:');
-  console.log('   ✅ NOREN brand color theme');
+  console.log('   ✅ Dwarkesh brand color theme');
   console.log('   ✅ Specific product email functionality');
   console.log('   ✅ Improved email design\n');
   
   // Your Gmail address for testing
-  const testEmail = 'supportnoren1@gmail.com';
+  const testEmail = 'support@dwarkeshclothing.in';
   
   console.log(`📧 Testing with email: ${testEmail}\n`);
   
@@ -69,9 +69,9 @@ async function testEnhancedChatbotEmail() {
   }
   
   console.log('\n🎉 Enhanced testing completed!');
-  console.log('📌 Check your email: supportnoren1@gmail.com');
+  console.log('📌 Check your email: support@dwarkeshclothing.in');
   console.log('📌 You should have received:');
-  console.log('   1. Complete product catalog (with new NOREN branding)');
+  console.log('   1. Complete product catalog (with new Dwarkesh branding)');
   console.log('   2. T-Shirts specific product details');
   console.log('   3. Jeans specific product details');
   console.log('   4. Shirts specific product details (via API)');

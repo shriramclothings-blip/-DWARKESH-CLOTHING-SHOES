@@ -39,24 +39,24 @@ const TEMPLATES = [
 
 const SENDER_IDENTITIES = [
   {
-    email: 'noreply@norenfashion.in',
+    email: 'noreply@dwarkeshclothing.in',
     name: 'Dwarkesh Clothing & Shoes',
-    reply_to: 'support@norenfashion.in'
+    reply_to: 'support@dwarkeshclothing.in'
   },
   {
-    email: 'support@norenfashion.in',
-    name: 'NOREN Support',
-    reply_to: 'support@norenfashion.in'
+    email: 'support@dwarkeshclothing.in',
+    name: 'Dwarkesh Support',
+    reply_to: 'support@dwarkeshclothing.in'
   },
   {
-    email: 'hello@norenfashion.in',
-    name: 'NOREN Team',
-    reply_to: 'hello@norenfashion.in'
+    email: 'hello@dwarkeshclothing.in',
+    name: 'Dwarkesh Team',
+    reply_to: 'hello@dwarkeshclothing.in'
   },
   {
-    email: 'marketing@norenfashion.in',
-    name: 'NOREN Marketing',
-    reply_to: 'marketing@norenfashion.in'
+    email: 'marketing@dwarkeshclothing.in',
+    name: 'Dwarkesh Marketing',
+    reply_to: 'marketing@dwarkeshclothing.in'
   }
 ];
 

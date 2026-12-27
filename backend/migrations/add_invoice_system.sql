@@ -74,14 +74,14 @@ CREATE INDEX IF NOT EXISTS idx_invoice_admin_logs_date ON src_invoice_admin_logs
 -- ══════════════════════════════════════════════════════════════════════════════
 CREATE TABLE IF NOT EXISTS src_company_settings (
   id SERIAL PRIMARY KEY,
-  company_name VARCHAR(255) DEFAULT 'NOREN Fashion',
+  company_name VARCHAR(255) DEFAULT 'Dwarkesh Clothing & Shoes',
   company_tagline VARCHAR(255) DEFAULT 'Premium Fashion & Lifestyle',
   logo_url TEXT,
   signature_url TEXT,
   address TEXT DEFAULT 'SURAT, GUJARAT - 395001, INDIA',
   phone VARCHAR(20) DEFAULT '+91 798 462 6447',
-  email VARCHAR(100) DEFAULT 'supportnoren1@gmail.com',
-  website VARCHAR(255) DEFAULT 'www.norenfastion.shop',
+  email VARCHAR(100) DEFAULT 'support@dwarkeshclothing.in',
+  website VARCHAR(255) DEFAULT 'www.dwarkeshclothing.in',
   gstin VARCHAR(20),
   pan VARCHAR(20),
   bank_name VARCHAR(100),
@@ -95,8 +95,8 @@ CREATE TABLE IF NOT EXISTS src_company_settings (
 
 -- Insert default company settings if not exists
 INSERT INTO src_company_settings (company_name, company_tagline, address, phone, email, website)
-SELECT 'NOREN Fashion', 'Premium Fashion & Lifestyle', 'SURAT, GUJARAT - 395001, INDIA', 
-       '+91 798 462 6447', 'supportnoren1@gmail.com', 'www.norenfastion.shop'
+SELECT 'Dwarkesh Clothing & Shoes', 'Premium Fashion & Lifestyle', 'SURAT, GUJARAT - 395001, INDIA', 
+       '+91 798 462 6447', 'support@dwarkeshclothing.in', 'www.dwarkeshclothing.in'
 WHERE NOT EXISTS (SELECT 1 FROM src_company_settings);
 
 -- ══════════════════════════════════════════════════════════════════════════════

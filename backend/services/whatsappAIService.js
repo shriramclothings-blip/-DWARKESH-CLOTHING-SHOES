@@ -22,7 +22,7 @@ class WhatsAppAIService {
         this.companyName = 'Dwarkesh Clothing & Shoes';
         this.companyTagline = 'Style | Comfort | Confidence';
         this.supportPhone = '+91 7984626447';
-        this.website = 'https://www.shriramclothings.in';
+        this.website = 'https://www.dwarkeshclothing.in';
         
         console.log('✅ WhatsApp AI Chatbot Service initialized');
     }

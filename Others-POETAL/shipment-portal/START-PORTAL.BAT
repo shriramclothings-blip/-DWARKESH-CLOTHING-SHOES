@@ -1,9 +1,9 @@
 @echo off
 REM ═══════════════════════════════════════════════════════════════════════════════
-REM NOREN Shipment Portal - Quick Start (Auto-opens browser)
+REM Dwarkesh Shipment Portal - Quick Start (Auto-opens browser)
 REM ═══════════════════════════════════════════════════════════════════════════════
 
-title Shri Ram Clothings Shipment Portal
+title Dwarkesh Clothing & Shoes Shipment Portal
 
 cls
 echo.

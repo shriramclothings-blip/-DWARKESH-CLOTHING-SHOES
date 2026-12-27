@@ -18,9 +18,9 @@ try {
   getTrackingUrlFn = null;
 }
 
-const SITE          = (process.env.SITE_URL || 'https://www.shriramclothings.in').replace(/\/$/, '');
+const SITE          = (process.env.SITE_URL || 'https://www.dwarkeshclothing.in').replace(/\/$/, '');
 const PHONE         = process.env.SUPPORT_PHONE || '+91 91049 58505';
-const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL || 'support@shriramclothings.in';
+const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL || 'support@dwarkeshclothing.in';
 const TRACK_URL     = `${SITE}/track`;
 
 // ─── Formatting & Escaping Helpers ────────────────────────────────────────────
@@ -373,7 +373,7 @@ const masterWrap = ({
               <table width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
                   <td valign="middle">
-                    <img src="https://res.cloudinary.com/dhrrfafxm/image/upload/v1797316793/shriram-clothings/branding/logo-dark-official.png" alt="Dwarkesh Clothing & Shoes" style="height:36px;width:auto;max-width:160px;display:inline-block;vertical-align:middle;" />
+                    <img src="https://res.cloudinary.com/dhrrfafxm/image/upload/v1797316793/dwarkesh-clothing/branding/logo-dark-official.png" alt="Dwarkesh Clothing & Shoes" style="height:36px;width:auto;max-width:160px;display:inline-block;vertical-align:middle;" />
                     <span style="display:inline-block;margin-left:10px;padding:2px 8px;border-radius:6px;background:#f5f0e8;color:#6d665c;font-size:10px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;vertical-align:middle;">Logistics</span>
                   </td>
                   <td align="right" valign="middle" style="font-size:11px;color:#6b7280;line-height:1.35;">
@@ -442,7 +442,7 @@ const masterWrap = ({
                     <div style="font-size:16px;font-weight:800;letter-spacing:-0.02em;color:#1e1b18;">DWARKESH CLOTHING & SHOES</div>
                     <div style="font-size:12px;color:#6b7280;margin-top:3px;font-style:italic;">Style | Comfort | Confidence</div>
                     <div style="font-size:11px;color:#9ca3af;margin-top:10px;line-height:1.5;">
-                      Operations Partner: Dinesh Global Enterprise Pvt. Ltd.<br />www.shriramclothings.in
+                      Operations Partner: Dinesh Global Enterprises Private Limited<br />www.dwarkeshclothing.in
                     </div>
                   </td>
                   <td class="stack-col mobile-mt" valign="top" style="width:32%;padding-right:16px;">
@@ -469,7 +469,7 @@ const masterWrap = ({
                     &copy; ${new Date().getFullYear()} Dwarkesh Clothing & Shoes. All rights reserved.
                   </td>
                   <td class="stack-col mobile-center mobile-mt" align="right" style="font-size:11px;color:#9ca3af;">
-                    Automated shipment notification &bull; <a href="${SITE}" style="color:#6b7280;text-decoration:none;">www.shriramclothings.in</a>
+                    Automated shipment notification &bull; <a href="${SITE}" style="color:#6b7280;text-decoration:none;">www.dwarkeshclothing.in</a>
                   </td>
                 </tr>
               </table>

@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * NOREN EMAIL PORTAL - Settings Controller
+ * Dwarkesh EMAIL PORTAL - Settings Controller
  * Email portal settings, sender identities, and audit logs
  */
 
@@ -23,7 +23,7 @@ const getSettings = async (req, res) => {
       general: {
         site_name: 'Dwarkesh Clothing & Shoes Mail',
         from_name: process.env.EMAIL_FROM || 'Dwarkesh Clothing & Shoes',
-        support_email: process.env.EMAIL_USER || 'support@shriramclothings.in',
+        support_email: process.env.EMAIL_USER || 'support@dwarkeshclothing.in',
         email_provider: 'Resend',
         max_recipients_per_campaign: 10000,
         max_attachment_size_mb: 25,

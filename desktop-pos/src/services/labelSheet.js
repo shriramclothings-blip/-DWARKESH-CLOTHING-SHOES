@@ -105,10 +105,10 @@ function labelHtml(item, svg, template, brand, w, h, logoSrc) {
   const logoH  = Math.max(3.5, b.brandH * 0.56);
 
   const logoTag = logoSrc
-    ? `<img src="${logoSrc}" alt="SRC"
+    ? `<img src="${logoSrc}" alt="DWK"
             style="height:${logoH}mm;max-width:${w * 0.26}mm;
                    object-fit:contain;flex-shrink:0;display:block;" />`
-    : `<b style="font-size:${fBrand}mm;white-space:nowrap;">SRC</b>`;
+    : `<b style="font-size:${fBrand}mm;white-space:nowrap;">DWK</b>`;
 
   if (template === 'qr') {
     /* QR layout: brand row on top, then QR-left + meta-right fills rest */

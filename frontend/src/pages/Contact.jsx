@@ -201,7 +201,7 @@ export default function Contact() {
             <div style={{ background: '#111827', borderRadius: 16, padding: 24 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: '#fff', marginBottom: 20 }}>Contact Information</h3>
               {[
-                { icon: Mail,  label: 'Email', value: 'support@shriramclothings.in', href: 'mailto:support@shriramclothings.in' },
+                { icon: Mail,  label: 'Email', value: 'support@dwarkeshclothing.in', href: 'mailto:support@dwarkeshclothing.in' },
                 { icon: Phone, label: 'Phone', value: '+91 79846 26447', href: 'tel:+917984626447' },
                 { icon: MapPin,label: 'Address', value: 'Silver Square Link, Near Sravan Choukdi, Bharuch, Gujarat - 392001, India', href: null },
                 { icon: Clock, label: 'Working Hours', value: 'Mon–Sat, 10:00 AM – 7:00 PM IST', href: null },

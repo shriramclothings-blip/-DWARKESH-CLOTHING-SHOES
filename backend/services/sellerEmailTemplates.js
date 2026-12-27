@@ -7,12 +7,12 @@
 const { getPublicSiteUrl } = require('../utils/publicUrls');
 const YEAR = new Date().getFullYear();
 const SITE        = getPublicSiteUrl();
-const SELLER_SITE = process.env.SELLER_PORTAL_URL            || 'https://seller.shriramclothings.in';
-const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL              || 'support@shriramclothings.in';
+const SELLER_SITE = process.env.SELLER_PORTAL_URL            || 'https://seller.dwarkeshclothing.in';
+const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL              || 'support@dwarkeshclothing.in';
 
 // ─── Shared primitives ───────────────────────────────────────────────────────
 
-const LOGO_LIGHT_URL = 'https://res.cloudinary.com/dhrrfafxm/image/upload/v1797316793/shriram-clothings/branding/logo-light-official.png';
+const LOGO_LIGHT_URL = 'http://localhost:5173/logo-light.png';
 
 const header = () => `
 <div style="background:#1e1b18;padding:26px 32px;text-align:center;border-bottom:2px solid #c9a96e">
@@ -24,7 +24,7 @@ const footer = () => `
 <div style="padding:20px 32px 24px;text-align:center;border-top:1px solid #e6e0d8;background:#f5f0e8;margin-top:8px">
   <p style="color:#1e1b18;font-size:11px;font-weight:600;letter-spacing:0.06em;margin:0">&copy; ${YEAR} Dwarkesh Clothing & Shoes. All Rights Reserved.</p>
   <p style="color:#6d665c;font-size:10px;margin:6px 0 0">Seller support: <a href="mailto:${SUPPORT_EMAIL}" style="color:#8f6e33;text-decoration:none;font-weight:600">${SUPPORT_EMAIL}</a></p>
-  <p style="color:#8a8275;font-size:10px;margin:4px 0 0">Technology &amp; Operations Partner: Dinesh Global Enterprise Private Limited</p>
+  <p style="color:#8a8275;font-size:10px;margin:4px 0 0">Operation Partner: Dinesh Global Enterprises Private Limited</p>
   <p style="color:#6d665c;font-size:10px;margin:6px 0 0"><a href="${SELLER_SITE}" style="color:#8f6e33;text-decoration:none">Go to Seller Portal →</a></p>
 </div>`;
 
