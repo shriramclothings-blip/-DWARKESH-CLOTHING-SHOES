@@ -74,7 +74,7 @@ class MobileUser {
 }
 
 class ApiClient {
-  static const String defaultServerUrl = 'https://shri-ram-clothing-2-0-1.onrender.com';
+  static const String defaultServerUrl = 'http://localhost:5000';
   static const FlutterSecureStorage storage = FlutterSecureStorage();
   static const Duration jsonTimeout = Duration(seconds: 15);
   static const Duration uploadTimeout = Duration(seconds: 45);

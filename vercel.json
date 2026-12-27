@@ -45,7 +45,7 @@
     }
   },
   "rewrites": [
-    { "source": "/inf/r/:refCode", "destination": "https://shri-ram-clothing-2-0-1.onrender.com/inf/r/:refCode" },
+    { "source": "/inf/r/:refCode", "destination": "http://localhost:5000/inf/r/:refCode" },
     { "source": "/product/:id", "destination": "/api/product-og?id=:id" },
     { "source": "/product/:id/", "destination": "/api/product-og?id=:id" },
     { "source": "/p/:id", "destination": "/api/product-og?id=:id" },
@@ -53,8 +53,8 @@
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "env": {
-    "VITE_API_URL": "https://shri-ram-clothing-2-0-1.onrender.com/api",
-    "VITE_BACKEND_URL": "https://shri-ram-clothing-2-0-1.onrender.com",
+    "VITE_API_URL": "http://localhost:5000/api",
+    "VITE_BACKEND_URL": "http://localhost:5000",
     "VITE_SITE_URL": "https://shriramclothings.in"
   }
 }

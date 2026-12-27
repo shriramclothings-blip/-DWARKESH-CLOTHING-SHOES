@@ -26,8 +26,8 @@ const DIST  = join(__dir, '..', 'dist');
 // SITE must match the exact property URL in Google Search Console.
 // If you registered "https://shriramclothings.in" (no www) use that.
 // If you registered "https://www.shriramclothings.in" change it here.
-const SITE    = 'https://shriramclothings.in';   // ← Google Search Console property
-const BACKEND = 'https://shri-ram-clothing-2-0-1.onrender.com';
+const SITE    = (process.env.SITE_URL || 'http://localhost:5173').replace(/\/+$/, '');
+const BACKEND = (process.env.BACKEND_URL || process.env.PUBLIC_BACKEND_URL || 'http://localhost:5000').replace(/\/+$/, '');
 
 const today = new Date().toISOString().split('T')[0];
 

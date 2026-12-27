@@ -181,7 +181,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               keyboardType: TextInputType.url,
                               decoration: const InputDecoration(
                                 labelText: 'HTTPS Backend Address',
-                                hintText: 'https://shri-ram-clothing-2-0-1.onrender.com',
+                                hintText: 'http://localhost:5000',
                                 prefixIcon: Icon(Icons.https, color: BrandTheme.goldMuted),
                               ),
                               validator: (v) {

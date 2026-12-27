@@ -140,7 +140,7 @@ sessionStorage.clear();
 **Common Causes:**
 1. **Validation script fails:** 
    - Check `frontend/.env.production` has correct `VITE_API_URL`
-   - Should be: `https://shri-ram-clothing-2-0-1.onrender.com/api`
+   - Should be: `http://localhost:5000/api`
 
 2. **Out of memory:**
    - Vercel automatically retries
@@ -197,7 +197,7 @@ INSERT INTO src_recommendation_config (business_id) VALUES (1);
 
 ### Check Backend Health
 ```bash
-curl https://shri-ram-clothing-2-0-1.onrender.com/api/health
+curl http://localhost:5000/api/health
 ```
 
 **Expected:**

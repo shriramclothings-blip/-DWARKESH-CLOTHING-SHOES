@@ -31,7 +31,7 @@ npm install
 ──────────────────────────────────────────────────────────────
 Edit config.js with your details:
 
-  BACKEND_URL: 'https://noren-iqk3.onrender.com'
+  BACKEND_URL: 'http://localhost:5000'
   AUTH_EMAIL: 'admin@norenfashion.in'
   AUTH_PASSWORD: 'Noren@Admin2024'
   
@@ -132,7 +132,7 @@ Solution: Run 'npm install' in whatsapp-api-package folder
 📞 SUPPORT
 ──────────────────────────────────────────────────────────────
 
-Backend:  https://noren-iqk3.onrender.com
+Backend:  http://localhost:5000
 Business: NOREN Fashion
 Phone:    +917984626447
 Email:    supportnoren1@gmail.com

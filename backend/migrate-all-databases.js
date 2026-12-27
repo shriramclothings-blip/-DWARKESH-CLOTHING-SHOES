@@ -126,7 +126,7 @@ async function migrateAll() {
   console.log('Next steps:');
   console.log('  1. Backend will auto-restart on Render (or manually restart it)');
   console.log('  2. Seed data: node seed-email-portal.js');
-  console.log('  3. Test: https://noren-iqk3.onrender.com/api/email/analytics/overview');
+  console.log('  3. Test: http://localhost:5000/api/email/analytics/overview');
   console.log('  4. Start email portal: cd email-portal && npm run dev\n');
 
   process.exit(failed > 0 ? 1 : 0);

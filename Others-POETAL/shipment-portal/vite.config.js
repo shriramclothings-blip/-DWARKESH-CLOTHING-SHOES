@@ -12,7 +12,7 @@ export default defineConfig({
   },
 
   server: {
-    port: 5174,
+    port: 5178,
     host: true,
     // Requests use local backend http://localhost:5000 (configurable via VITE_API_BASE_URL)
   },

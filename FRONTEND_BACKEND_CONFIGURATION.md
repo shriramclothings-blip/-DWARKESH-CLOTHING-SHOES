@@ -1,13 +1,13 @@
 # Frontend-Backend Configuration Summary
 
 ## Backend URL
-**Production Backend:** `https://shri-ram-clothing-2-0-1.onrender.com`
+**Production Backend:** `http://localhost:5000`
 
 ## Frontend Configuration
 
 ### 1. Environment Variables (`.env.production`)
 ```env
-VITE_API_URL=https://shri-ram-clothing-2-0-1.onrender.com/api
+VITE_API_URL=http://localhost:5000/api
 VITE_SITE_URL=https://www.shriramclothings.in
 VITE_VAPID_PUBLIC_KEY=BBx36zewrRFGX2UbSDNgB7hvAY49dLhFxdJGJRxGMriCk69fjlekNLEnAYH5hkDoBSIjNI9nk5wPVHwp_wd090M
 VITE_GOOGLE_CLIENT_ID=637562510102-bg275jftoknqm5b5omsnde69su88r6h3.apps.googleusercontent.com
@@ -19,7 +19,7 @@ VITE_GOOGLE_CLIENT_ID=637562510102-bg275jftoknqm5b5omsnde69su88r6h3.apps.googleu
   env.VITE_API_URL ||
     process.env.VITE_API_URL ||
     (mode === 'production'
-      ? 'https://shri-ram-clothing-2-0-1.onrender.com/api'
+      ? 'http://localhost:5000/api'
       : '/api')
 )
 ```
@@ -43,7 +43,7 @@ const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:3000',
   'https://www.shriramclothings.in',
-  'https://shri-ram-clothing-2-0-1.onrender.com'
+  'http://localhost:5000'
 ];
 ```
 
@@ -55,7 +55,7 @@ const allowedOrigins = [
 - Backend runs locally on `http://localhost:5000`
 
 ### Production Mode
-- Frontend uses: `https://shri-ram-clothing-2-0-1.onrender.com/api`
+- Frontend uses: `http://localhost:5000/api`
 - All API calls go directly to Render backend
 - CORS allows requests from production frontend domain
 
@@ -90,7 +90,7 @@ const allowedOrigins = [
 2. **Publish Directory:** `frontend/dist`
 3. **Environment Variables to Set:**
    ```
-   VITE_API_URL=https://shri-ram-clothing-2-0-1.onrender.com/api
+   VITE_API_URL=http://localhost:5000/api
    VITE_SITE_URL=https://your-frontend-domain.onrender.com
    VITE_VAPID_PUBLIC_KEY=BBx36zewrRFGX2UbSDNgB7hvAY49dLhFxdJGJRxGMriCk69fjlekNLEnAYH5hkDoBSIjNI9nk5wPVHwp_wd090M
    VITE_GOOGLE_CLIENT_ID=637562510102-bg275jftoknqm5b5omsnde69su88r6h3.apps.googleusercontent.com
@@ -100,7 +100,7 @@ const allowedOrigins = [
 
 ### 1. Test Backend Health
 ```bash
-curl https://shri-ram-clothing-2-0-1.onrender.com/api/health
+curl http://localhost:5000/api/health
 ```
 
 ### 2. Test Frontend API Connection
@@ -134,6 +134,6 @@ curl https://shri-ram-clothing-2-0-1.onrender.com/api/health
 
 ## Configuration Status: ✅ COMPLETE
 All frontend files are correctly configured to use:
-`https://shri-ram-clothing-2-0-1.onrender.com/api`
+`http://localhost:5000/api`
 
 The configuration is production-ready. Deploy on Render and test!

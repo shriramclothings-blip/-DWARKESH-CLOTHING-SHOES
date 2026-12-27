@@ -327,7 +327,7 @@ async function req(baseUrl, method, path, { token, body, headers = {}, expectJso
     const scanShipUrl = await req(
       baseUrl,
       'GET',
-      `/scan?code=${encodeURIComponent(`https://shri-ram-clothing-2-0-1.onrender.com/api/shipping/scan/pkg/${pkgTok}`)}`,
+      `/scan?code=${encodeURIComponent(`http://localhost:5000/api/shipping/scan/pkg/${pkgTok}`)}`,
       { token: ownerAccess }
     );
     assert.strictEqual(scanShipUrl.status, 200);

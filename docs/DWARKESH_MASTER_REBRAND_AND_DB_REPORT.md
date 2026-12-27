@@ -49,7 +49,7 @@ flowchart LR
 ```
 
 ### Critical Production Configuration Fix Applied
-All 5 portals inside `Others-POETAL/` had their `.env.production` pointing to an outdated/mismatched backend host (`https://shri-ram-clothings.onrender.com`). All 5 were unified onto the locked active backend (`https://shri-ram-clothing-2-0-1.onrender.com`) matching `frontend/.env.production`, `render.yaml`, and `vercel.json`.
+All 5 portals inside `Others-POETAL/` had their `.env.production` pointing to an outdated/mismatched backend host (`http://localhost:5000`). All 5 were unified onto the locked active backend (`http://localhost:5000`) matching `frontend/.env.production`, `render.yaml`, and `vercel.json`.
 
 ---
 
@@ -233,7 +233,7 @@ erDiagram
 - [x] Both DB1 & DB2 reconstructed to exact **250/250** managed table parity with real FK/SQL bugs fixed
 - [x] All 5 secondary portal `.env.production` files unified on the active Render backend URL
 - [x] All 7 web/desktop production bundles built cleanly + 185/185 backend files syntax-checked
-- [ ] **Action needed from you — New Domain & Email:** Please provide your exact new domain (e.g., `dwarkeshclothing.in`) and support email so we can replace the remaining live URL/CORS/email addresses (`shriramclothings.in`, `support@shriramclothings.in`, `shri-ram-clothing-2-0-1.onrender.com`) once DNS & Render env vars are configured.
+- [ ] **Action needed from you — New Domain & Email:** Please provide your exact new domain (e.g., `dwarkeshclothing.in`) and support email so we can replace the remaining live URL/CORS/email addresses (`shriramclothings.in`, `support@shriramclothings.in`, `localhost:5000`) once DNS & Render env vars are configured.
 - [ ] **Action needed from you — Legacy Table Cleanup (Optional):** Confirm when you want the 16 legacy Prisma test tables (DB1) and 25 legacy Vendexa test tables (DB2) archived/dropped (backups are already verified).
 - [ ] **Action needed from you — Desktop POS Release & Mobile APK:** Rebuild & publish the new Electron installer (`desktop-pos`) and trigger the Flutter APK workflow so installed binaries pick up the updated icons & code.
 - [ ] **Action needed from you — Render/Vercel Env Vars:** Update `EMAIL_FROM`, `WA_BUSINESS_NAME`, and (once domain is ready) `SITE_URL`, `FRONTEND_URL`, `PAYTM_CALLBACK_URL`, and `PAYTM_MID`/`PAYTM_MKEY` (still set to placeholders in local `backend/.env`).

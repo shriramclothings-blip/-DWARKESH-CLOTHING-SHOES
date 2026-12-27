@@ -5,8 +5,8 @@
 This project is configured to **ONLY** use the following backend URL in production:
 
 ```
-Backend: https://shri-ram-clothing-2-0-1.onrender.com
-API:     https://shri-ram-clothing-2-0-1.onrender.com/api
+Backend: http://localhost:5000
+API:     http://localhost:5000/api
 ```
 
 **This configuration is UNBREAKABLE and HARDCODED across multiple layers.**
@@ -19,16 +19,16 @@ API:     https://shri-ram-clothing-2-0-1.onrender.com/api
 **File:** `frontend/.env.production`
 ```env
 # PRODUCTION CONFIGURATION - DO NOT MODIFY
-VITE_API_URL=https://shri-ram-clothing-2-0-1.onrender.com/api
-VITE_BACKEND_URL=https://shri-ram-clothing-2-0-1.onrender.com
+VITE_API_URL=http://localhost:5000/api
+VITE_BACKEND_URL=http://localhost:5000
 ```
 
 ### Layer 2: Vite Configuration
 **File:** `frontend/vite.config.js`
 ```javascript
 // LOCKED PRODUCTION BACKEND URL - DO NOT MODIFY
-const PRODUCTION_API_URL = 'https://shri-ram-clothing-2-0-1.onrender.com/api';
-const PRODUCTION_BACKEND_URL = 'https://shri-ram-clothing-2-0-1.onrender.com';
+const PRODUCTION_API_URL = 'http://localhost:5000/api';
+const PRODUCTION_BACKEND_URL = 'http://localhost:5000';
 
 // In production mode, NO fallbacks allowed
 'import.meta.env.VITE_API_URL': JSON.stringify(
@@ -40,7 +40,7 @@ const PRODUCTION_BACKEND_URL = 'https://shri-ram-clothing-2-0-1.onrender.com';
 **File:** `frontend/src/utils/api.js`
 ```javascript
 // LOCKED PRODUCTION BACKEND URL - DO NOT MODIFY
-const PRODUCTION_API_URL = 'https://shri-ram-clothing-2-0-1.onrender.com/api';
+const PRODUCTION_API_URL = 'http://localhost:5000/api';
 
 // Force production URL in production mode, no fallbacks
 const baseURL = import.meta.env.MODE === 'production' 
@@ -53,8 +53,8 @@ const baseURL = import.meta.env.MODE === 'production'
 ```javascript
 // PRODUCTION BACKEND URL - LOCKED
 export const PRODUCTION_BACKEND = {
-  url: 'https://shri-ram-clothing-2-0-1.onrender.com',
-  apiUrl: 'https://shri-ram-clothing-2-0-1.onrender.com/api',
+  url: 'http://localhost:5000',
+  apiUrl: 'http://localhost:5000/api',
 };
 
 // Auto-validates on import in production
@@ -107,8 +107,8 @@ npm run validate
 
 ✅ ALL CONFIGURATION CHECKS PASSED!
 
-🔒 Backend URL locked to: https://shri-ram-clothing-2-0-1.onrender.com
-🔒 API URL locked to: https://shri-ram-clothing-2-0-1.onrender.com/api
+🔒 Backend URL locked to: http://localhost:5000
+🔒 API URL locked to: http://localhost:5000/api
 ```
 
 ### Automatic Validation
@@ -123,7 +123,7 @@ Configuration is automatically validated:
 
 ### Backend Service
 1. **Repository:** https://github.com/shriramclothings-blip/shri-ram-clothing-2.0.1
-2. **Service URL:** https://shri-ram-clothing-2-0-1.onrender.com
+2. **Service URL:** http://localhost:5000
 3. **Build Command:** `cd backend && npm install`
 4. **Start Command:** `cd backend && npm start`
 5. **Environment Variables:**
@@ -142,7 +142,7 @@ Configuration is automatically validated:
 2. **Publish Directory:** `frontend/dist`
 3. **Environment Variables (Optional - Already Hardcoded):**
    ```
-   VITE_API_URL=https://shri-ram-clothing-2-0-1.onrender.com/api
+   VITE_API_URL=http://localhost:5000/api
    ```
 
 ---
@@ -159,25 +159,25 @@ Look for validation output:
 ### 2. Check Browser Console
 Open your deployed site, press F12, and check console:
 ```
-API Base URL: https://shri-ram-clothing-2-0-1.onrender.com/api
+API Base URL: http://localhost:5000/api
 Environment Mode: production
 ✅ Production backend configuration validated
-Backend URL: https://shri-ram-clothing-2-0-1.onrender.com/api
+Backend URL: http://localhost:5000/api
 ```
 
 ### 3. Check Network Tab
 - Open browser DevTools (F12)
 - Go to Network tab
-- All API requests should go to: `https://shri-ram-clothing-2-0-1.onrender.com/api/*`
+- All API requests should go to: `http://localhost:5000/api/*`
 
 ### 4. Test API Connection
 ```bash
 # Test backend health
-curl https://shri-ram-clothing-2-0-1.onrender.com/api/health
+curl http://localhost:5000/api/health
 
 # Test from frontend
 # Open browser console on your site and run:
-fetch('https://shri-ram-clothing-2-0-1.onrender.com/api/health')
+fetch('http://localhost:5000/api/health')
   .then(r => r.json())
   .then(d => console.log('Backend health:', d))
 ```
@@ -192,7 +192,7 @@ const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:3000',
   'https://www.shriramclothings.in',
-  'https://shri-ram-clothing-2-0-1.onrender.com',
+  'http://localhost:5000',
   // Add your frontend Render URL here when deployed
 ];
 ```
@@ -209,8 +209,8 @@ const allowedOrigins = [
 - Configuration: Automatic, no changes needed
 
 ### Production (Render)
-- Backend: `https://shri-ram-clothing-2-0-1.onrender.com`
-- API calls: Direct to `https://shri-ram-clothing-2-0-1.onrender.com/api`
+- Backend: `http://localhost:5000`
+- API calls: Direct to `http://localhost:5000/api`
 - Configuration: **LOCKED and VALIDATED**
 
 ---
@@ -266,7 +266,7 @@ You must update ALL of these files:
 
 **Production frontend WILL ONLY connect to:**
 ```
-https://shri-ram-clothing-2-0-1.onrender.com/api
+http://localhost:5000/api
 ```
 
 **Any attempt to use a different URL will:**
@@ -281,7 +281,7 @@ https://shri-ram-clothing-2-0-1.onrender.com/api
 Before deploying, verify:
 
 - [ ] Git repository updated with locked configuration
-- [ ] Backend deployed on Render: `https://shri-ram-clothing-2-0-1.onrender.com`
+- [ ] Backend deployed on Render: `http://localhost:5000`
 - [ ] Backend environment variables set
 - [ ] Database connected and migrated
 - [ ] Frontend build command uses `npm run build:production`
@@ -295,5 +295,5 @@ Before deploying, verify:
 
 **Configuration locked by:** Kiro AI Assistant  
 **Date:** 2025  
-**Backend:** https://shri-ram-clothing-2-0-1.onrender.com  
+**Backend:** http://localhost:5000  
 **Status:** 🔒 PRODUCTION READY

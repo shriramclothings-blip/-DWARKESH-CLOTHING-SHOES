@@ -38,9 +38,9 @@ Follow these steps to get your site fully indexed by Google.
 ```
 https://www.shriramclothings.in/sitemap.xml
 https://www.shriramclothings.in/sitemap-images.xml
-https://shri-ram-clothing-2-0-1.onrender.com/sitemap_index.xml
-https://shri-ram-clothing-2-0-1.onrender.com/sitemap.xml
-https://shri-ram-clothing-2-0-1.onrender.com/sitemap-images.xml
+http://localhost:5000/sitemap_index.xml
+http://localhost:5000/sitemap.xml
+http://localhost:5000/sitemap-images.xml
 ```
 
 3. Click **Submit** for each
@@ -331,13 +331,13 @@ After completing all steps:
 ### Status Check Tools
 ```bash
 # Check if sitemap is accessible
-curl -I https://shri-ram-clothing-2-0-1.onrender.com/sitemap.xml
+curl -I http://localhost:5000/sitemap.xml
 
 # Check if robots.txt is accessible
-curl https://shri-ram-clothing-2-0-1.onrender.com/robots.txt
+curl http://localhost:5000/robots.txt
 
 # Validate sitemap XML
-curl -s https://shri-ram-clothing-2-0-1.onrender.com/sitemap.xml | xmllint --format -
+curl -s http://localhost:5000/sitemap.xml | xmllint --format -
 ```
 
 ### Online Validators
@@ -378,11 +378,11 @@ curl -s https://shri-ram-clothing-2-0-1.onrender.com/sitemap.xml | xmllint --for
 All URLs configured and accessible:
 
 ```
-✅ https://shri-ram-clothing-2-0-1.onrender.com/sitemap_index.xml
-✅ https://shri-ram-clothing-2-0-1.onrender.com/sitemap.xml
-✅ https://shri-ram-clothing-2-0-1.onrender.com/sitemap-images.xml
-✅ https://shri-ram-clothing-2-0-1.onrender.com/sitemap-seller.xml
-✅ https://shri-ram-clothing-2-0-1.onrender.com/robots.txt
+✅ http://localhost:5000/sitemap_index.xml
+✅ http://localhost:5000/sitemap.xml
+✅ http://localhost:5000/sitemap-images.xml
+✅ http://localhost:5000/sitemap-seller.xml
+✅ http://localhost:5000/robots.txt
 
 ✅ https://www.shriramclothings.in/sitemap.xml (after build)
 ✅ https://www.shriramclothings.in/sitemap-images.xml (after build)

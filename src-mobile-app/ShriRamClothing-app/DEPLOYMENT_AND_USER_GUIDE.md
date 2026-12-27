@@ -62,7 +62,7 @@ If a backend or database issue occurs after deploying:
 1. **Sign In**:
    - Open **Shri Ram Clothing's** on your Android phone.
    - Enter your business **Email** and **Password**.
-   - *(Default server is already pointed to `https://shri-ram-clothing-2-0-1.onrender.com`; tap **Server Settings** only if changing backend URL.)*
+   - *(Default server is already pointed to `http://localhost:5000`; tap **Server Settings** only if changing backend URL.)*
 2. **Dashboard**:
    - View **Total Orders**, **Total Sales**, **Total Customers**, **Products**, and **Today's Online + POS totals**.
    - Switch between **Last 7 Days** and **Last 30 Days** on the **Sales Overview** chart and drag/tap any point to inspect that day's revenue.

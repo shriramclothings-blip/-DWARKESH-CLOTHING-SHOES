@@ -28,7 +28,7 @@ npm install
 ### Step 2: Configure
 Edit `whatsapp-api-package/config.js`:
 ```javascript
-BACKEND_URL: 'https://noren-iqk3.onrender.com',
+BACKEND_URL: 'http://localhost:5000',
 AUTH_EMAIL: 'admin@norenfashion.in',
 AUTH_PASSWORD: 'Noren@Admin2024',
 BRANDING: {

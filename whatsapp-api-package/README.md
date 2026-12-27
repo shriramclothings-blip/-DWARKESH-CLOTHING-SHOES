@@ -42,7 +42,7 @@ Edit `config.js` with your details:
 ```javascript
 module.exports = {
   // Your backend URL
-  BACKEND_URL: 'https://noren-iqk3.onrender.com',
+  BACKEND_URL: 'http://localhost:5000',
   
   // Your credentials
   AUTH_EMAIL: 'admin@norenfashion.in',
@@ -432,7 +432,7 @@ BACKEND_URL: 'https://correct-backend-url.com'
 
 ## 📞 Support
 
-- **Backend API:** https://noren-iqk3.onrender.com
+- **Backend API:** http://localhost:5000
 - **Business:** NOREN Fashion
 - **Phone:** +917984626447
 - **Email:** supportnoren1@gmail.com

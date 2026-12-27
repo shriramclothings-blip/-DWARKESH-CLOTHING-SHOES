@@ -63,7 +63,7 @@ Applied to:
 **Problem:** Free tier Render services spin down after 15 minutes of inactivity. The backend has a 14-minute self-ping, but it only works when `RENDER_EXTERNAL_URL` is set. This was a `sync: false` variable in `render.yaml`, meaning it had to be **manually configured** in the dashboard — it wasn't auto-set.
 
 **Fix Applied:**
-- Updated `render.yaml` to explicitly set `RENDER_EXTERNAL_URL: https://shri-ram-clothing-2-0-1.onrender.com`
+- Updated `render.yaml` to explicitly set `RENDER_EXTERNAL_URL: http://localhost:5000`
 - Now the keep-alive ping will work automatically on deploy.
 
 ### Secondary Issue #5: Payment Status Constraint Mismatch
@@ -188,7 +188,7 @@ Test these critical endpoints:
 #### ✅ Recommendation Engine
 ```bash
 # Test product recommendations (should return 7 sections)
-curl https://shri-ram-clothing-2-0-1.onrender.com/api/recommendations/product/1
+curl http://localhost:5000/api/recommendations/product/1
 
 # Should return:
 # {
@@ -205,7 +205,7 @@ curl https://shri-ram-clothing-2-0-1.onrender.com/api/recommendations/product/1
 #### ✅ Homepage Visual Builder
 ```bash
 # Test homepage draft state
-curl https://shri-ram-clothing-2-0-1.onrender.com/api/homepage/admin/builder \
+curl http://localhost:5000/api/homepage/admin/builder \
   -H "Authorization: Bearer YOUR_ADMIN_TOKEN"
 
 # Should return:
@@ -218,7 +218,7 @@ curl https://shri-ram-clothing-2-0-1.onrender.com/api/homepage/admin/builder \
 
 #### ✅ Recommendation Analytics
 ```bash
-curl https://shri-ram-clothing-2-0-1.onrender.com/api/recommendations/admin/analytics?days=30 \
+curl http://localhost:5000/api/recommendations/admin/analytics?days=30 \
   -H "Authorization: Bearer YOUR_ADMIN_TOKEN"
 
 # Should return analytics data or empty stats (not 500 error)

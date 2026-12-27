@@ -6,10 +6,9 @@ import cesium from 'vite-plugin-cesium';
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
 
-  // LOCKED PRODUCTION BACKEND URL - DO NOT MODIFY
-  const PRODUCTION_API_URL = 'https://shri-ram-clothing-2-0-1.onrender.com/api';
-  const PRODUCTION_BACKEND_URL = 'https://shri-ram-clothing-2-0-1.onrender.com';
-  const PRODUCTION_SITE_URL = 'https://www.shriramclothings.in';
+  const resolvedBackendUrl = (env.VITE_BACKEND_URL || process.env.VITE_BACKEND_URL || 'http://localhost:5000').replace(/\/+$/, '');
+  const resolvedApiUrl = (env.VITE_API_URL || process.env.VITE_API_URL || (mode === 'production' ? `${resolvedBackendUrl}/api` : '/api')).replace(/\/+$/, '');
+  const resolvedSiteUrl = (env.VITE_SITE_URL || process.env.VITE_SITE_URL || 'http://localhost:5173').replace(/\/+$/, '');
 
   return {
     plugins: [react(), tailwindcss(), cesium()],
@@ -19,23 +18,18 @@ export default defineConfig(({ mode }) => {
           process.env.VITE_GOOGLE_CLIENT_ID ||
           '637562510102-bg275jftoknqm5b5omsnde69su88r6h3.apps.googleusercontent.com'
       ),
-      'import.meta.env.VITE_API_URL': JSON.stringify(
-        mode === 'production' ? PRODUCTION_API_URL : '/api'
-      ),
-      'import.meta.env.VITE_BACKEND_URL': JSON.stringify(
-        mode === 'production' ? PRODUCTION_BACKEND_URL : 'http://localhost:5000'
-      ),
-      'import.meta.env.VITE_SITE_URL': JSON.stringify(
-        mode === 'production' ? PRODUCTION_SITE_URL : 'http://localhost:5173'
-      ),
+      'import.meta.env.VITE_API_URL': JSON.stringify(resolvedApiUrl),
+      'import.meta.env.VITE_BACKEND_URL': JSON.stringify(resolvedBackendUrl),
+      'import.meta.env.VITE_SITE_URL': JSON.stringify(resolvedSiteUrl),
     },
     optimizeDeps: {
       exclude: ['cesium', '@react-three/drei', '@react-three/fiber', 'three'],
     },
     server: {
+      port: 5173,
       proxy: {
         '/api': {
-          target: 'http://localhost:5000',
+          target: resolvedBackendUrl,
           changeOrigin: true,
           secure: false,
         },

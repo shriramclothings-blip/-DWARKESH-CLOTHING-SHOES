@@ -9,7 +9,7 @@ Official standalone Windows Desktop Point of Sale (`.EXE`) for **SHRI RAM CLOTHI
 
 ## Architecture Overview
 
-Both **Online Store (`WEBSITE`)** and **Desktop POS (`POS`)** operate against the **single central backend** (`https://shri-ram-clothing-2-0-1.onrender.com/api` or local `http://localhost:5000/api`):
+Both **Online Store (`WEBSITE`)** and **Desktop POS (`POS`)** operate against the **single central backend** (`http://localhost:5000/api` or local `http://localhost:5000/api`):
 
 - Shared Product Catalog, Category-Aware Clothing Sizes (Letter XS–XXXXL, Numerical Waist 26–46, Custom), SKUs & Barcodes
 - Real-Time Two-Way Inventory Sync via Socket.IO (`stock:updated`, `pos:sale_completed`, `order:created`) + transactional `FOR UPDATE OF v` variant locking
@@ -25,7 +25,7 @@ Both **Online Store (`WEBSITE`)** and **Desktop POS (`POS`)** operate against th
    - **Portable:** `ShriRamClothings-POS-Portable-1.0.0-x64.exe` (run directly without installing)
 2. Launch **Shri Ram Clothings POS**.
 3. Sign in with an authorized staff/cashier/manager/admin account.
-4. Click **Settings -> Server Connection** only if switching between Production (`https://shri-ram-clothing-2-0-1.onrender.com`) and Local Dev (`http://localhost:5000`).
+4. Click **Settings -> Server Connection** only if switching between Production (`http://localhost:5000`) and Local Dev (`http://localhost:5000`).
 
 ### Option B: Developer Mode
 ```powershell

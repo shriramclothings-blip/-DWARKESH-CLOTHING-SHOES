@@ -117,7 +117,7 @@ STEP 2: Monitor Render Deploy (10-15 min)
 1. Open Render Dashboard → Logs
 2. Watch for: "Broadcasting migrations to 3 database(s)..."
 3. Verify: "✅ Broadcast migrations complete"
-4. Test: curl https://shri-ram-clothing-2-0-1.onrender.com/api/health
+4. Test: curl http://localhost:5000/api/health
 
 STEP 3: Monitor Vercel Deploy (5-8 min)
 ----------------------------------------

@@ -262,7 +262,7 @@ ipcMain.handle('app:info', () => {
 });
 
 function resolveUpdateFeedOrigin(overrideUrl = '') {
-  const defaultCloud = 'https://shri-ram-clothing-2-0-1.onrender.com';
+  const defaultCloud = 'http://localhost:5000';
   const raw = String(
     overrideUrl ||
     vaultGet('pos_settings')?.backendUrl ||

@@ -1,7 +1,7 @@
 'use strict';
 
-const LIVE_SITE_URL = (process.env.PUBLIC_SITE_URL || 'https://shriramclothings.in').trim().replace(/\/$/, '');
-const LIVE_BACKEND_URL = (process.env.PUBLIC_BACKEND_URL || 'https://shri-ram-clothing-2-0-1.onrender.com').trim().replace(/\/$/, '');
+const LIVE_SITE_URL = (process.env.PUBLIC_SITE_URL || process.env.SITE_URL || 'http://localhost:5173').trim().replace(/\/$/, '');
+const LIVE_BACKEND_URL = (process.env.PUBLIC_BACKEND_URL || process.env.BACKEND_URL || `http://localhost:${process.env.PORT || 5000}`).trim().replace(/\/$/, '');
 
 const isLocalUrl = (url = '') =>
   /^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0)(:\d+)?(\/|$)/i.test(String(url || '').trim());

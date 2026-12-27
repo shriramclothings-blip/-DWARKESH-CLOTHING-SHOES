@@ -50,7 +50,7 @@ async function ensureAdmin() {
       console.log(`   Password: ${password}`);
       console.log(`\n✅ You can now login to:`);
       console.log(`   - Admin Dashboard: https://www.norenfastion.shop/admin`);
-      console.log(`   - POS Backend API: https://noren-iqk3.onrender.com/api`);
+      console.log(`   - POS Backend API: http://localhost:5000/api`);
     }
     
     process.exit(0);

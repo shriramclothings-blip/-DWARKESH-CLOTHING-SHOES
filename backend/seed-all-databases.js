@@ -158,7 +158,7 @@ async function seedAll() {
   console.log(`   • ${SENDER_IDENTITIES.length} Sender Identities\n`);
   
   console.log('🎉 Production backend is now fully ready!');
-  console.log('   Test: https://noren-iqk3.onrender.com/api/email/analytics/overview\n');
+  console.log('   Test: http://localhost:5000/api/email/analytics/overview\n');
 
   process.exit(failed > 0 ? 1 : 0);
 }

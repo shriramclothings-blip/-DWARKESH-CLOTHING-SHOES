@@ -1,6 +1,6 @@
 import { apiService } from './api.service';
 
-// All paths are relative — axios baseURL is https://noren-iqk3.onrender.com
+// All paths are relative — axios baseURL is http://localhost:5000
 const P = '/api/shipment-portal';
 
 class ShipmentService {

@@ -12,10 +12,10 @@ All URLs, products, and images are **accessible from anywhere** and **fully inde
 
 | Sitemap | URL | Description |
 |---------|-----|-------------|
-| **Main Sitemap** | https://shri-ram-clothing-2-0-1.onrender.com/sitemap.xml | All pages + products with images |
-| **Image Sitemap** | https://shri-ram-clothing-2-0-1.onrender.com/sitemap-images.xml | Dedicated Google Images sitemap |
-| **Sitemap Index** | https://shri-ram-clothing-2-0-1.onrender.com/sitemap_index.xml | Master index of all sitemaps |
-| **Seller Sitemap** | https://shri-ram-clothing-2-0-1.onrender.com/sitemap-seller.xml | Seller portal pages |
+| **Main Sitemap** | http://localhost:5000/sitemap.xml | All pages + products with images |
+| **Image Sitemap** | http://localhost:5000/sitemap-images.xml | Dedicated Google Images sitemap |
+| **Sitemap Index** | http://localhost:5000/sitemap_index.xml | Master index of all sitemaps |
+| **Seller Sitemap** | http://localhost:5000/sitemap-seller.xml | Seller portal pages |
 
 ### Frontend Sitemaps (After Build)
 
@@ -41,7 +41,7 @@ All URLs, products, and images are **accessible from anywhere** and **fully inde
 - ❌ Block admin, cart, checkout, profile pages
 
 ### Backend Robots.txt
-**URL:** https://shri-ram-clothing-2-0-1.onrender.com/robots.txt
+**URL:** http://localhost:5000/robots.txt
 
 **Configured for:**
 - ✅ Allow all sitemaps
@@ -193,9 +193,9 @@ Go to: https://search.google.com/search-console
 ```
 https://www.shriramclothings.in/sitemap.xml
 https://www.shriramclothings.in/sitemap-images.xml
-https://shri-ram-clothing-2-0-1.onrender.com/sitemap_index.xml
-https://shri-ram-clothing-2-0-1.onrender.com/sitemap.xml
-https://shri-ram-clothing-2-0-1.onrender.com/sitemap-images.xml
+http://localhost:5000/sitemap_index.xml
+http://localhost:5000/sitemap.xml
+http://localhost:5000/sitemap-images.xml
 ```
 
 ### 2. Request Indexing
@@ -228,7 +228,7 @@ https://shri-ram-clothing-2-0-1.onrender.com/sitemap-images.xml
 
 ```bash
 # Main sitemap
-curl -I https://shri-ram-clothing-2-0-1.onrender.com/sitemap.xml
+curl -I http://localhost:5000/sitemap.xml
 
 # Should return:
 # HTTP/2 200
@@ -252,10 +252,10 @@ curl -I https://shri-ram-clothing-2-0-1.onrender.com/sitemap.xml
 
 ```bash
 # Count URLs in sitemap
-curl -s https://shri-ram-clothing-2-0-1.onrender.com/sitemap.xml | grep -c "<url>"
+curl -s http://localhost:5000/sitemap.xml | grep -c "<url>"
 
 # Count image tags
-curl -s https://shri-ram-clothing-2-0-1.onrender.com/sitemap-images.xml | grep -c "<image:image>"
+curl -s http://localhost:5000/sitemap-images.xml | grep -c "<image:image>"
 ```
 
 ### 4. Test Robots.txt
@@ -265,7 +265,7 @@ curl -s https://shri-ram-clothing-2-0-1.onrender.com/sitemap-images.xml | grep -
 curl https://www.shriramclothings.in/robots.txt
 
 # Backend
-curl https://shri-ram-clothing-2-0-1.onrender.com/robots.txt
+curl http://localhost:5000/robots.txt
 ```
 
 ### 5. Google Rich Results Test
@@ -365,14 +365,14 @@ Enter: `https://www.shriramclothings.in/product/1`
 ## 🚀 Deployment Checklist
 
 ### Before Deployment
-- [x] Backend URL locked: `https://shri-ram-clothing-2-0-1.onrender.com`
+- [x] Backend URL locked: `http://localhost:5000`
 - [x] Sitemap URLs updated in robots.txt
 - [x] Sitemap generation script updated
 - [x] Backend sitemap endpoints tested
 - [x] Frontend sitemap build script tested
 
 ### After Deployment
-- [ ] Test backend sitemap: `curl https://shri-ram-clothing-2-0-1.onrender.com/sitemap.xml`
+- [ ] Test backend sitemap: `curl http://localhost:5000/sitemap.xml`
 - [ ] Test frontend sitemap: `curl https://www.shriramclothings.in/sitemap.xml`
 - [ ] Submit sitemaps to Google Search Console
 - [ ] Submit sitemaps to Bing Webmaster Tools
@@ -387,11 +387,11 @@ Enter: `https://www.shriramclothings.in/product/1`
 
 ### Backend (Dynamic - Real-time)
 ```
-✅ https://shri-ram-clothing-2-0-1.onrender.com/sitemap_index.xml
-✅ https://shri-ram-clothing-2-0-1.onrender.com/sitemap.xml
-✅ https://shri-ram-clothing-2-0-1.onrender.com/sitemap-images.xml
-✅ https://shri-ram-clothing-2-0-1.onrender.com/sitemap-seller.xml
-✅ https://shri-ram-clothing-2-0-1.onrender.com/robots.txt
+✅ http://localhost:5000/sitemap_index.xml
+✅ http://localhost:5000/sitemap.xml
+✅ http://localhost:5000/sitemap-images.xml
+✅ http://localhost:5000/sitemap-seller.xml
+✅ http://localhost:5000/robots.txt
 ```
 
 ### Frontend (Static - Build-time)
@@ -419,6 +419,6 @@ Your sitemaps are:
 
 **Configuration by:** Kiro AI Assistant  
 **Date:** 2025  
-**Backend:** https://shri-ram-clothing-2-0-1.onrender.com  
+**Backend:** http://localhost:5000  
 **Frontend:** https://www.shriramclothings.in  
 **Status:** 🟢 SEO READY

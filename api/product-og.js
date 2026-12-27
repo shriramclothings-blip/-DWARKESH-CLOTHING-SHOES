@@ -3,8 +3,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const BACKEND_URL = 'https://shri-ram-clothing-2-0-1.onrender.com';
-const CANONICAL_ORIGIN = 'https://shriramclothings.in';
+const BACKEND_URL = (process.env.BACKEND_URL || process.env.PUBLIC_BACKEND_URL || 'http://localhost:5000').replace(/\/+$/, '');
+const CANONICAL_ORIGIN = (process.env.SITE_URL || process.env.PUBLIC_SITE_URL || 'http://localhost:5173').replace(/\/+$/, '');
 const DEFAULT_OG_IMAGE = `${CANONICAL_ORIGIN}/og-image.jpg`;
 
 function escapeHtml(value = '') {

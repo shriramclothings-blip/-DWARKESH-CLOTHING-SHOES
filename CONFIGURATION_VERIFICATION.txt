@@ -2,24 +2,24 @@
   🔒 SHRI RAM CLOTHINGS - LOCKED BACKEND CONFIGURATION
 ═══════════════════════════════════════════════════════════════
 
-BACKEND URL (PRODUCTION): https://shri-ram-clothing-2-0-1.onrender.com
-API ENDPOINT (PRODUCTION): https://shri-ram-clothing-2-0-1.onrender.com/api
+BACKEND URL (PRODUCTION): http://localhost:5000
+API ENDPOINT (PRODUCTION): http://localhost:5000/api
 
 ═══════════════════════════════════════════════════════════════
   ✅ CONFIGURATION FILES LOCKED
 ═══════════════════════════════════════════════════════════════
 
 [1] frontend/.env.production
-    ✓ VITE_API_URL=https://shri-ram-clothing-2-0-1.onrender.com/api
-    ✓ VITE_BACKEND_URL=https://shri-ram-clothing-2-0-1.onrender.com
+    ✓ VITE_API_URL=http://localhost:5000/api
+    ✓ VITE_BACKEND_URL=http://localhost:5000
 
 [2] frontend/vite.config.js
-    ✓ PRODUCTION_API_URL = 'https://shri-ram-clothing-2-0-1.onrender.com/api'
-    ✓ PRODUCTION_BACKEND_URL = 'https://shri-ram-clothing-2-0-1.onrender.com'
+    ✓ PRODUCTION_API_URL = 'http://localhost:5000/api'
+    ✓ PRODUCTION_BACKEND_URL = 'http://localhost:5000'
     ✓ No fallbacks in production mode
 
 [3] frontend/src/utils/api.js
-    ✓ PRODUCTION_API_URL = 'https://shri-ram-clothing-2-0-1.onrender.com/api'
+    ✓ PRODUCTION_API_URL = 'http://localhost:5000/api'
     ✓ Forces production URL in production mode
     ✓ Console logs for debugging
 
@@ -43,7 +43,7 @@ API ENDPOINT (PRODUCTION): https://shri-ram-clothing-2-0-1.onrender.com/api
     ✓ validate script for manual checks
 
 [8] backend/server.js
-    ✓ CORS allows: shri-ram-clothing-2-0-1.onrender.com
+    ✓ CORS allows: localhost:5000
     ✓ CORS allows: *.onrender.com (wildcard)
     ✓ CORS allows: www.shriramclothings.in
 
@@ -96,15 +96,15 @@ npm run build:production
 ✅ src/utils/api.js contains correct API URL
 ✅ src/config/apiConfig.js contains correct backend URL
 ✅ ALL CONFIGURATION CHECKS PASSED!
-🔒 Backend URL locked to: https://shri-ram-clothing-2-0-1.onrender.com
-🔒 API URL locked to: https://shri-ram-clothing-2-0-1.onrender.com/api
+🔒 Backend URL locked to: http://localhost:5000
+🔒 API URL locked to: http://localhost:5000/api
 
 ═══════════════════════════════════════════════════════════════
   🚀 DEPLOYMENT ON RENDER.COM
 ═══════════════════════════════════════════════════════════════
 
 BACKEND SERVICE:
-├─ URL: https://shri-ram-clothing-2-0-1.onrender.com
+├─ URL: http://localhost:5000
 ├─ Build: cd backend && npm install
 ├─ Start: cd backend && npm start
 └─ Required Environment Variables:
@@ -120,7 +120,7 @@ FRONTEND STATIC SITE:
 ├─ Build: cd frontend && npm install && npm run build:production
 ├─ Publish: frontend/dist
 └─ Optional Environment Variables (already hardcoded):
-   └─ VITE_API_URL=https://shri-ram-clothing-2-0-1.onrender.com/api
+   └─ VITE_API_URL=http://localhost:5000/api
 
 ═══════════════════════════════════════════════════════════════
   🔍 VERIFY AFTER DEPLOYMENT
@@ -129,16 +129,16 @@ FRONTEND STATIC SITE:
 1. Check build logs for validation output
 2. Open browser console on deployed site (F12)
 3. Look for these messages:
-   - API Base URL: https://shri-ram-clothing-2-0-1.onrender.com/api
+   - API Base URL: http://localhost:5000/api
    - Environment Mode: production
    - ✅ Production backend configuration validated
 
 4. Check Network tab (F12):
    - All API calls should go to: 
-     https://shri-ram-clothing-2-0-1.onrender.com/api/*
+     http://localhost:5000/api/*
 
 5. Test backend health:
-   curl https://shri-ram-clothing-2-0-1.onrender.com/api/health
+   curl http://localhost:5000/api/health
 
 ═══════════════════════════════════════════════════════════════
   ⚠️ WHAT HAPPENS IF CONFIGURATION IS WRONG
@@ -170,7 +170,7 @@ Result: IMPOSSIBLE to use wrong backend URL
 ═══════════════════════════════════════════════════════════════
 
 The frontend WILL ONLY connect to:
-https://shri-ram-clothing-2-0-1.onrender.com/api
+http://localhost:5000/api
 
 No environment variables can override this.
 No fallbacks exist.
@@ -182,6 +182,6 @@ PRODUCTION READY ✅
 ═══════════════════════════════════════════════════════════════
 Configuration locked on: 2025
 Configured by: Kiro AI Assistant
-Backend: https://shri-ram-clothing-2-0-1.onrender.com
+Backend: http://localhost:5000
 Status: 🔒 LOCKED & VALIDATED
 ═══════════════════════════════════════════════════════════════

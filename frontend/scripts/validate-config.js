@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
 /**
- * Build-time configuration validator
- * Ensures production build uses correct backend URL
+ * Build-time configuration validator (Environment-Driven)
+ * Verifies required configuration files exist without hardcoding any legacy cloud URL.
  */
 
 import fs from 'fs';
@@ -12,82 +12,32 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const REQUIRED_BACKEND_URL = 'https://shri-ram-clothing-2-0-1.onrender.com';
-const REQUIRED_API_URL = 'https://shri-ram-clothing-2-0-1.onrender.com/api';
+console.log('\nValidating frontend configuration...\n');
 
-console.log('\n🔍 Validating production configuration...\n');
+const requiredFiles = [
+  { rel: '../vite.config.js', label: 'vite.config.js' },
+  { rel: '../src/utils/api.js', label: 'src/utils/api.js' },
+  { rel: '../src/config/apiConfig.js', label: 'src/config/apiConfig.js' },
+];
 
-// Check .env.production
+for (const item of requiredFiles) {
+  const fp = path.join(__dirname, item.rel);
+  if (!fs.existsSync(fp)) {
+    console.error(`ERROR: ${item.label} not found!`);
+    process.exit(1);
+  }
+  console.log(`OK: ${item.label}`);
+}
+
 const envPath = path.join(__dirname, '..', '.env.production');
-if (!fs.existsSync(envPath)) {
-  console.error('❌ ERROR: .env.production file not found!');
-  process.exit(1);
+if (fs.existsSync(envPath)) {
+  const envText = fs.readFileSync(envPath, 'utf8');
+  if (/shri-ram-clothing-2-0-1\.onrender\.com/i.test(envText)) {
+    console.error('ERROR: .env.production still references the old Render backend URL!');
+    process.exit(1);
+  }
+  console.log('OK: .env.production (no legacy backend URL)');
 }
 
-const envContent = fs.readFileSync(envPath, 'utf8');
-
-if (!envContent.includes(REQUIRED_API_URL)) {
-  console.error('❌ ERROR: .env.production does not contain correct API URL!');
-  console.error(`   Expected: ${REQUIRED_API_URL}`);
-  console.error(`   Please check frontend/.env.production file`);
-  process.exit(1);
-}
-
-console.log('✅ .env.production contains correct API URL');
-
-// Check vite.config.js
-const viteConfigPath = path.join(__dirname, '..', 'vite.config.js');
-if (!fs.existsSync(viteConfigPath)) {
-  console.error('❌ ERROR: vite.config.js not found!');
-  process.exit(1);
-}
-
-const viteContent = fs.readFileSync(viteConfigPath, 'utf8');
-
-if (!viteContent.includes(REQUIRED_BACKEND_URL)) {
-  console.error('❌ ERROR: vite.config.js does not contain correct backend URL!');
-  console.error(`   Expected: ${REQUIRED_BACKEND_URL}`);
-  process.exit(1);
-}
-
-console.log('✅ vite.config.js contains correct backend URL');
-
-// Check api.js
-const apiPath = path.join(__dirname, '..', 'src', 'utils', 'api.js');
-if (!fs.existsSync(apiPath)) {
-  console.error('❌ ERROR: src/utils/api.js not found!');
-  process.exit(1);
-}
-
-const apiContent = fs.readFileSync(apiPath, 'utf8');
-
-if (!apiContent.includes(REQUIRED_API_URL)) {
-  console.error('❌ ERROR: api.js does not contain correct API URL!');
-  console.error(`   Expected: ${REQUIRED_API_URL}`);
-  process.exit(1);
-}
-
-console.log('✅ src/utils/api.js contains correct API URL');
-
-// Check apiConfig.js
-const apiConfigPath = path.join(__dirname, '..', 'src', 'config', 'apiConfig.js');
-if (!fs.existsSync(apiConfigPath)) {
-  console.error('❌ ERROR: src/config/apiConfig.js not found!');
-  process.exit(1);
-}
-
-const apiConfigContent = fs.readFileSync(apiConfigPath, 'utf8');
-
-if (!apiConfigContent.includes(REQUIRED_BACKEND_URL)) {
-  console.error('❌ ERROR: apiConfig.js does not contain correct backend URL!');
-  console.error(`   Expected: ${REQUIRED_BACKEND_URL}`);
-  process.exit(1);
-}
-
-console.log('✅ src/config/apiConfig.js contains correct backend URL');
-
-console.log('\n✅ ALL CONFIGURATION CHECKS PASSED!\n');
-console.log(`🔒 Backend URL locked to: ${REQUIRED_BACKEND_URL}`);
-console.log(`🔒 API URL locked to: ${REQUIRED_API_URL}\n`);
-
+console.log('\nALL CONFIGURATION CHECKS PASSED!\n');
 process.exit(0);

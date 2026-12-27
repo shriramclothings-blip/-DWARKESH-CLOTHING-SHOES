@@ -101,8 +101,8 @@ The frontend is fully configured to integrate with the backend:
 - Email API: `http://localhost:3001/api/email`
 
 **Production:**
-- API URL: `https://noren-iqk3.onrender.com/api`
-- Email API: `https://noren-iqk3.onrender.com/api/email`
+- API URL: `http://localhost:5000/api`
+- Email API: `http://localhost:5000/api/email`
 
 All 70+ backend endpoints are mapped in `emailService.js`.
 

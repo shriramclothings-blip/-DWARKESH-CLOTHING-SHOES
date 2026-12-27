@@ -116,7 +116,7 @@ You should see:
 ### D. Verify Health Endpoint
 Once deploy completes (usually 2-5 minutes):
 ```bash
-curl https://shri-ram-clothing-2-0-1.onrender.com/api/health
+curl http://localhost:5000/api/health
 ```
 
 **Expected:**
@@ -191,7 +191,7 @@ https://shriramclothings.in/product/1
 
 ### Test 3: Recommendation API
 ```bash
-curl https://shri-ram-clothing-2-0-1.onrender.com/api/recommendations/product/1
+curl http://localhost:5000/api/recommendations/product/1
 ```
 **Should return JSON with:**
 ```json

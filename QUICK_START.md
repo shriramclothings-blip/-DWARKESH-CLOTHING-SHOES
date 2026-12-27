@@ -5,7 +5,7 @@
 Your backend URL is **hardcoded and unbreakable**:
 
 ```
-🔒 https://shri-ram-clothing-2-0-1.onrender.com/api
+🔒 http://localhost:5000/api
 ```
 
 ---
@@ -31,7 +31,7 @@ npm run validate
 **Expected output:**
 ```
 ✅ ALL CONFIGURATION CHECKS PASSED!
-🔒 Backend URL locked to: https://shri-ram-clothing-2-0-1.onrender.com
+🔒 Backend URL locked to: http://localhost:5000
 ```
 
 ---
@@ -54,7 +54,7 @@ This will:
 ## 🚀 Deploy on Render.com
 
 ### Backend Service
-- **URL:** https://shri-ram-clothing-2-0-1.onrender.com
+- **URL:** http://localhost:5000
 - **Build:** `cd backend && npm install`
 - **Start:** `cd backend && npm start`
 
@@ -70,13 +70,13 @@ This will:
 2. **Press F12** (open browser console)
 3. **Look for these messages:**
    ```
-   API Base URL: https://shri-ram-clothing-2-0-1.onrender.com/api
+   API Base URL: http://localhost:5000/api
    Environment Mode: production
    ✅ Production backend configuration validated
    ```
 
 4. **Check Network tab:**
-   - All API calls go to: `shri-ram-clothing-2-0-1.onrender.com/api/*`
+   - All API calls go to: `localhost:5000/api/*`
 
 ---
 
@@ -107,7 +107,7 @@ This will:
 Your configuration is **unbreakable**. The frontend **WILL ONLY** connect to:
 
 ```
-https://shri-ram-clothing-2-0-1.onrender.com/api
+http://localhost:5000/api
 ```
 
 No environment variables, fallbacks, or misconfigurations can change this.

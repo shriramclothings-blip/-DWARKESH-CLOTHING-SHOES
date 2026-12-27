@@ -1,7 +1,7 @@
 services:
   # ── BACKEND API (Node.js Web Service) ────────────────────────────────────────
   - type: web
-    name: shri-ram-clothing-2-0-1
+    name: dwarkesh-clothing-shoes-api
     runtime: node
     rootDir: backend
     buildCommand: npm install
@@ -18,7 +18,7 @@ services:
       - key: AUTO_SYNC_ENABLED
         value: "true"
       - key: RENDER_EXTERNAL_URL
-        value: https://shri-ram-clothing-2-0-1.onrender.com
+        value: http://localhost:5000
 
       # Multi-Database PostgreSQL (Neon)
       - key: DATABASE_URL_1
@@ -88,7 +88,7 @@ services:
       - key: PAYTM_CHANNEL_ID
         value: WEB
       - key: PAYTM_CALLBACK_URL
-        value: https://shri-ram-clothing-2-0-1.onrender.com/api/orders/paytm/callback
+        value: http://localhost:5000/api/orders/paytm/callback
       - key: PAYTM_FRONTEND_URL
         value: https://shriramclothings.in
       - key: PAYTM_ENV

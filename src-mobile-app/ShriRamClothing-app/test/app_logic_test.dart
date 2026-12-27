@@ -6,8 +6,8 @@ import 'package:shri_ram_clothing/theme/brand_theme.dart';
 void main() {
   test('URL normalization removes trailing slashes and api suffix', () {
     expect(
-      ApiClient.normalizeBaseUrl('https://shri-ram-clothing-2-0-1.onrender.com///'),
-      'https://shri-ram-clothing-2-0-1.onrender.com',
+      ApiClient.normalizeBaseUrl('http://localhost:5000///'),
+      'http://localhost:5000',
     );
     expect(
       ApiClient.normalizeBaseUrl('https://example.com/api/mobile/'),
@@ -18,7 +18,7 @@ void main() {
   test('Portal URI builder resolves backend portal paths cleanly', () {
     expect(
       ApiClient.buildPortalUri('/shipping/dashboard').toString(),
-      'https://shri-ram-clothing-2-0-1.onrender.com/api/shipping/dashboard',
+      'http://localhost:5000/api/shipping/dashboard',
     );
   });
 

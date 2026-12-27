@@ -1,72 +1,46 @@
 /**
- * API Configuration - LOCKED TO PRODUCTION BACKEND
- * 
- * This configuration is hardcoded to prevent any accidental changes
- * DO NOT MODIFY THESE VALUES
+ * API Configuration — Local-First & Environment-Driven
+ *
+ * Defaults to local backend (http://localhost:5000) for testing.
+ * When deploying to production, set VITE_BACKEND_URL, VITE_API_URL,
+ * and VITE_SITE_URL in your hosting environment.
  */
 
-// PRODUCTION BACKEND URL - LOCKED
-export const PRODUCTION_BACKEND = {
-  url: 'https://shri-ram-clothing-2-0-1.onrender.com',
-  apiUrl: 'https://shri-ram-clothing-2-0-1.onrender.com/api',
-  websiteUrl: 'https://www.shriramclothings.in'
-};
+const normalize = (u = '') => String(u || '').trim().replace(/\/+$/, '');
 
-// Development local backend
 export const DEVELOPMENT_BACKEND = {
-  url: 'http://localhost:5000',
-  apiUrl: '/api', // Proxied through Vite
-  websiteUrl: 'http://localhost:5173'
+  url: normalize(import.meta.env.VITE_BACKEND_URL) || 'http://localhost:5000',
+  apiUrl: normalize(import.meta.env.VITE_API_URL) || '/api',
+  websiteUrl: normalize(import.meta.env.VITE_SITE_URL) || 'http://localhost:5173',
 };
 
-/**
- * Get the correct backend configuration based on environment
- * Production ALWAYS uses the locked Render URL
- */
+export const PRODUCTION_BACKEND = {
+  url: normalize(import.meta.env.VITE_BACKEND_URL) || 'http://localhost:5000',
+  apiUrl: normalize(import.meta.env.VITE_API_URL) || 'http://localhost:5000/api',
+  websiteUrl:
+    normalize(import.meta.env.VITE_SITE_URL) ||
+    (typeof window !== 'undefined' ? window.location.origin : 'http://localhost:5173'),
+};
+
 export const getBackendConfig = () => {
-  const isProduction = import.meta.env.MODE === 'production' || 
-                       import.meta.env.PROD === true ||
-                       window.location.hostname !== 'localhost';
-  
-  return isProduction ? PRODUCTION_BACKEND : DEVELOPMENT_BACKEND;
+  const isLocal =
+    typeof window === 'undefined' ||
+    ['localhost', '127.0.0.1'].includes(window.location.hostname);
+  return isLocal ? DEVELOPMENT_BACKEND : PRODUCTION_BACKEND;
 };
 
-/**
- * Get API base URL - LOCKED for production
- */
-export const getApiUrl = () => {
-  const config = getBackendConfig();
-  return config.apiUrl;
-};
+export const getApiUrl = () => getBackendConfig().apiUrl;
 
-/**
- * Validate that production is using correct backend
- */
 export const validateProductionConfig = () => {
   if (import.meta.env.MODE === 'production') {
-    const apiUrl = getApiUrl();
-    
-    if (!apiUrl.includes('shri-ram-clothing-2-0-1.onrender.com')) {
-      console.error('❌ CRITICAL: Production is not using the correct backend URL!');
-      console.error('Expected: https://shri-ram-clothing-2-0-1.onrender.com/api');
-      console.error('Got:', apiUrl);
-      throw new Error('Invalid production backend configuration');
-    }
-    
-    console.log('✅ Production backend configuration validated');
-    console.log('Backend URL:', apiUrl);
+    console.log('API base URL:', getApiUrl());
   }
 };
-
-// Auto-validate on import in production
-if (import.meta.env.MODE === 'production') {
-  validateProductionConfig();
-}
 
 export default {
   PRODUCTION_BACKEND,
   DEVELOPMENT_BACKEND,
   getBackendConfig,
   getApiUrl,
-  validateProductionConfig
+  validateProductionConfig,
 };

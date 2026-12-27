@@ -39,7 +39,7 @@ Edit `config.js` with your details:
 
 ```javascript
 module.exports = {
-  BACKEND_URL: 'https://noren-iqk3.onrender.com',
+  BACKEND_URL: 'http://localhost:5000',
   AUTH_EMAIL: 'admin@norenfashion.in',
   AUTH_PASSWORD: 'Noren@Admin2024',
   
@@ -395,7 +395,7 @@ console.log(qr); // Scan this
 ### Problem: "Backend not reachable"
 **Solution:** Check backend URL in `config.js`
 ```javascript
-BACKEND_URL: 'https://noren-iqk3.onrender.com'
+BACKEND_URL: 'http://localhost:5000'
 ```
 
 ---

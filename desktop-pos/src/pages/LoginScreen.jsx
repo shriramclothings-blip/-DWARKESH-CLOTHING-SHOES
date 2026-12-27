@@ -179,7 +179,7 @@ export default function LoginScreen({ initialBackendUrl, appInfo, onLoginSuccess
                   className="input"
                   value={backendUrl}
                   onChange={(e) => setBackendUrl(e.target.value)}
-                  placeholder="https://shri-ram-clothing-2-0-1.onrender.com"
+                  placeholder="http://localhost:5000"
                 />
                 <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
                   <button
