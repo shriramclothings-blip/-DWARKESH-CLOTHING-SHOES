@@ -6,8 +6,8 @@ import 'package:dwarkesh_clothing_admin/theme/brand_theme.dart';
 void main() {
   test('URL normalization removes trailing slashes and api suffix', () {
     expect(
-      ApiClient.normalizeBaseUrl('http://localhost:5000///'),
-      'http://localhost:5000',
+      ApiClient.normalizeBaseUrl('https://dwarkesh-clothing-shoes.onrender.com///'),
+      'https://dwarkesh-clothing-shoes.onrender.com',
     );
     expect(
       ApiClient.normalizeBaseUrl('https://example.com/api/mobile/'),
@@ -18,7 +18,7 @@ void main() {
   test('Portal URI builder resolves backend portal paths cleanly', () {
     expect(
       ApiClient.buildPortalUri('/shipping/dashboard').toString(),
-      'http://localhost:5000/api/shipping/dashboard',
+      'https://dwarkesh-clothing-shoes.onrender.com/api/shipping/dashboard',
     );
   });
 

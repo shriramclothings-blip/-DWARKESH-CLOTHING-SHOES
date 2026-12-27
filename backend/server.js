@@ -46,6 +46,7 @@ const allowedOrigins = [
   'https://support.dwarkeshclothing.in',
   'https://shipment.dwarkeshclothing.in',
   'https://email.dwarkeshclothing.in',
+  'https://dwarkesh-clothing-shoes.onrender.com',
   'http://localhost:5173',
   'http://localhost:5174',
   'http://localhost:5175',
@@ -297,7 +298,7 @@ const { getPublicSiteUrl, getPublicBackendUrl } = require('./utils/publicUrls');
 // ── LOCKED production URLs — localhost NEVER appears in sitemaps or OG tags ───
 const PRODUCTION_SITE_URL    = 'https://dwarkeshclothing.in';
 const PRODUCTION_SELLER_URL  = 'https://seller.dwarkeshclothing.in';
-const PRODUCTION_BACKEND_URL = (process.env.BACKEND_URL || process.env.PUBLIC_BACKEND_URL || `http://localhost:${process.env.PORT || 5000}`).trim().replace(/\/$/, '');
+const PRODUCTION_BACKEND_URL = (process.env.BACKEND_URL || process.env.PUBLIC_BACKEND_URL || 'https://dwarkesh-clothing-shoes.onrender.com').trim().replace(/\/$/, '');
 
 const isProd      = process.env.NODE_ENV === 'production';
 const SITE_URL    = getPublicSiteUrl() || PRODUCTION_SITE_URL;

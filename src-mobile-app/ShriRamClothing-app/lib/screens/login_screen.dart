@@ -181,7 +181,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               keyboardType: TextInputType.url,
                               decoration: const InputDecoration(
                                 labelText: 'HTTPS Backend Address',
-                                hintText: 'http://localhost:5000',
+                                hintText: 'https://dwarkesh-clothing-shoes.onrender.com',
                                 prefixIcon: Icon(Icons.https, color: BrandTheme.goldMuted),
                               ),
                               validator: (v) {

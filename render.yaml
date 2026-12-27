@@ -1,7 +1,7 @@
 services:
   # ── BACKEND API (Node.js Web Service on Render) ─────────────────────────────
   - type: web
-    name: dwarkesh-clothing-shoes-api
+    name: dwarkesh-clothing-shoes
     runtime: node
     plan: starter
     rootDir: backend
@@ -19,11 +19,13 @@ services:
       - key: AUTO_SYNC_ENABLED
         value: "true"
 
-      # Public Service URLs (set after first deploy in Render Dashboard)
+      # Public Service URLs
+      - key: RENDER_EXTERNAL_URL
+        value: https://dwarkesh-clothing-shoes.onrender.com
       - key: PUBLIC_BACKEND_URL
-        sync: false
+        value: https://dwarkesh-clothing-shoes.onrender.com
       - key: BACKEND_URL
-        sync: false
+        value: https://dwarkesh-clothing-shoes.onrender.com
       - key: SITE_URL
         value: https://dwarkeshclothing.in
       - key: PUBLIC_SITE_URL
@@ -101,7 +103,7 @@ services:
       - key: PAYTM_CHANNEL_ID
         value: WEB
       - key: PAYTM_CALLBACK_URL
-        sync: false
+        value: https://dwarkesh-clothing-shoes.onrender.com/api/orders/paytm/callback
       - key: PAYTM_FRONTEND_URL
         value: https://dwarkeshclothing.in
       - key: PAYTM_ENV

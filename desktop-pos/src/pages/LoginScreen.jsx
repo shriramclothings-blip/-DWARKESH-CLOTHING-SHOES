@@ -6,7 +6,7 @@ import { vault } from '../services/vault';
 export default function LoginScreen({ initialBackendUrl, appInfo, onLoginSuccess }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [backendUrl, setBackendUrl] = useState(initialBackendUrl || DEFAULT_LOCAL_BACKEND);
+  const [backendUrl, setBackendUrl] = useState(initialBackendUrl || DEFAULT_CLOUD_BACKEND);
   const [showServerConfig, setShowServerConfig] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -179,7 +179,7 @@ export default function LoginScreen({ initialBackendUrl, appInfo, onLoginSuccess
                   className="input"
                   value={backendUrl}
                   onChange={(e) => setBackendUrl(e.target.value)}
-                  placeholder="http://localhost:5000"
+                  placeholder="https://dwarkesh-clothing-shoes.onrender.com"
                 />
                 <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
                   <button

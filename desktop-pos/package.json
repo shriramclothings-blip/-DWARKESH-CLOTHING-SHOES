@@ -46,7 +46,7 @@
     "publish": [
       {
         "provider": "generic",
-        "url": "http://localhost:5000/api/pos-releases/feed"
+        "url": "https://dwarkesh-clothing-shoes.onrender.com/api/pos-releases/feed"
       }
     ],
     "directories": {

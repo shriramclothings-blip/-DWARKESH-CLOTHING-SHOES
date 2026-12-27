@@ -3,12 +3,29 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import cesium from 'vite-plugin-cesium';
 
+const PRODUCTION_BACKEND_URL = 'https://dwarkesh-clothing-shoes.onrender.com';
+const PRODUCTION_API_URL = 'https://dwarkesh-clothing-shoes.onrender.com/api';
+const PRODUCTION_SITE_URL = 'https://dwarkeshclothing.in';
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
 
-  const resolvedBackendUrl = (env.VITE_BACKEND_URL || process.env.VITE_BACKEND_URL || 'http://localhost:5000').replace(/\/+$/, '');
-  const resolvedApiUrl = (env.VITE_API_URL || process.env.VITE_API_URL || (mode === 'production' ? `${resolvedBackendUrl}/api` : '/api')).replace(/\/+$/, '');
-  const resolvedSiteUrl = (env.VITE_SITE_URL || process.env.VITE_SITE_URL || 'http://localhost:5173').replace(/\/+$/, '');
+  const isProd = mode === 'production';
+  const resolvedBackendUrl = (
+    env.VITE_BACKEND_URL ||
+    process.env.VITE_BACKEND_URL ||
+    (isProd ? PRODUCTION_BACKEND_URL : 'http://localhost:5000')
+  ).replace(/\/+$/, '');
+  const resolvedApiUrl = (
+    env.VITE_API_URL ||
+    process.env.VITE_API_URL ||
+    (isProd ? PRODUCTION_API_URL : '/api')
+  ).replace(/\/+$/, '');
+  const resolvedSiteUrl = (
+    env.VITE_SITE_URL ||
+    process.env.VITE_SITE_URL ||
+    (isProd ? PRODUCTION_SITE_URL : 'http://localhost:5173')
+  ).replace(/\/+$/, '');
 
   return {
     plugins: [react(), tailwindcss(), cesium()],
@@ -29,7 +46,7 @@ export default defineConfig(({ mode }) => {
       port: 5173,
       proxy: {
         '/api': {
-          target: resolvedBackendUrl,
+          target: 'http://localhost:5000',
           changeOrigin: true,
           secure: false,
         },

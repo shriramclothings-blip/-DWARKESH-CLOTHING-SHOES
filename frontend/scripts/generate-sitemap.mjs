@@ -26,8 +26,8 @@ const DIST  = join(__dir, '..', 'dist');
 // SITE must match the exact property URL in Google Search Console.
 // If you registered "https://dwarkeshclothing.in" (no www) use that.
 // If you registered "https://www.dwarkeshclothing.in" change it here.
-const SITE    = (process.env.SITE_URL || 'http://localhost:5173').replace(/\/+$/, '');
-const BACKEND = (process.env.BACKEND_URL || process.env.PUBLIC_BACKEND_URL || 'http://localhost:5000').replace(/\/+$/, '');
+const SITE    = (process.env.SITE_URL || 'https://dwarkeshclothing.in').replace(/\/+$/, '');
+const BACKEND = (process.env.BACKEND_URL || process.env.PUBLIC_BACKEND_URL || 'https://dwarkesh-clothing-shoes.onrender.com').replace(/\/+$/, '');
 
 const today = new Date().toISOString().split('T')[0];
 

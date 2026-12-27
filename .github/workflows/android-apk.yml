@@ -124,7 +124,7 @@ jobs:
           BACKEND_URL: ${{ vars.BACKEND_URL }}
           REL_SECRET: ${{ secrets.MOBILE_RELEASE_WEBHOOK_SECRET || secrets.POS_RELEASE_WEBHOOK_SECRET }}
         run: |
-          TARGET_URL="${BACKEND_URL:-http://localhost:5000}"
+          TARGET_URL="${BACKEND_URL:-https://dwarkesh-clothing-shoes.onrender.com}"
           TAG="mobile-v1.0.${{ github.run_number }}"
           APK_URL="https://github.com/${{ github.repository }}/releases/download/$TAG/${{ env.APK_NAME }}"
           PAYLOAD=$(python3 -c "import json, os; print(json.dumps({

@@ -3,8 +3,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const BACKEND_URL = (process.env.BACKEND_URL || process.env.PUBLIC_BACKEND_URL || 'http://localhost:5000').replace(/\/+$/, '');
-const CANONICAL_ORIGIN = (process.env.SITE_URL || process.env.PUBLIC_SITE_URL || 'http://localhost:5173').replace(/\/+$/, '');
+const BACKEND_URL = (process.env.BACKEND_URL || process.env.PUBLIC_BACKEND_URL || 'https://dwarkesh-clothing-shoes.onrender.com').replace(/\/+$/, '');
+const CANONICAL_ORIGIN = (process.env.SITE_URL || process.env.PUBLIC_SITE_URL || 'https://dwarkeshclothing.in').replace(/\/+$/, '');
 const DEFAULT_OG_IMAGE = `${CANONICAL_ORIGIN}/og-image.jpg`;
 
 function escapeHtml(value = '') {

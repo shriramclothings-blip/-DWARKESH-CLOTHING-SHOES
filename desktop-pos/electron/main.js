@@ -262,7 +262,7 @@ ipcMain.handle('app:info', () => {
 });
 
 function resolveUpdateFeedOrigin(overrideUrl = '') {
-  const defaultCloud = 'http://localhost:5000';
+  const defaultCloud = 'https://dwarkesh-clothing-shoes.onrender.com';
   const raw = String(
     overrideUrl ||
     vaultGet('pos_settings')?.backendUrl ||

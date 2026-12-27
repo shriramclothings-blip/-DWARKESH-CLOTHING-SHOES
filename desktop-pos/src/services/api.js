@@ -1,10 +1,10 @@
 import axios from 'axios';
 import { vault } from './vault';
 
+export const DEFAULT_CLOUD_BACKEND = 'https://dwarkesh-clothing-shoes.onrender.com';
 export const DEFAULT_LOCAL_BACKEND = 'http://localhost:5000';
-export const DEFAULT_CLOUD_BACKEND = DEFAULT_LOCAL_BACKEND;
 
-let runtimeBaseUrl = DEFAULT_LOCAL_BACKEND;
+let runtimeBaseUrl = DEFAULT_CLOUD_BACKEND;
 let runtimeToken = null;
 let runtimeDeviceCreds = null;
 let onUnauthorizedCb = null;

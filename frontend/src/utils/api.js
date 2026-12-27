@@ -2,8 +2,12 @@ import axios from 'axios';
 
 const TOKEN_KEY = 'noren_token';
 
-// Local-first & env-driven API base URL (set VITE_API_URL when deploying)
-const baseURL = (import.meta.env.VITE_API_URL || '/api').trim().replace(/\/+$/, '');
+// Production backend URL (overridable via VITE_API_URL)
+const PRODUCTION_API_URL = 'https://dwarkesh-clothing-shoes.onrender.com/api';
+const baseURL = (
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.MODE === 'production' ? PRODUCTION_API_URL : '/api')
+).trim().replace(/\/+$/, '');
 
 const api = axios.create({
   baseURL,

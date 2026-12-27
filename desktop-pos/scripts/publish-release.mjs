@@ -18,7 +18,7 @@ const RELEASE_DIR = path.join(ROOT, 'release');
 const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 
 const GITHUB_REPO = process.env.GITHUB_POS_REPO || 'dwarkeshclothing/dwarkesh-clothing-shoes-2.0.1';
-const BACKEND_URL = (process.env.BACKEND_URL || 'http://localhost:5000').replace(/\/+$/, '');
+const BACKEND_URL = (process.env.BACKEND_URL || 'https://dwarkesh-clothing-shoes.onrender.com').replace(/\/+$/, '');
 
 const version = String(PKG.version).trim();
 const tag = `pos-v${version}`;

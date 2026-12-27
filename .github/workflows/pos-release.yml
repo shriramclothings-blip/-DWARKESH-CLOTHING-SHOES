@@ -116,7 +116,7 @@ jobs:
             release_notes = "${{ github.event.inputs.release_notes || github.event.head_commit.message || 'Automated POS release' }}"
             rollout_stage = "all"
           } | ConvertTo-Json
-          $backendUrl = if ("${{ vars.BACKEND_URL }}" -ne "") { "${{ vars.BACKEND_URL }}" } else { "http://localhost:5000" }
+          $backendUrl = if ("${{ vars.BACKEND_URL }}" -ne "") { "${{ vars.BACKEND_URL }}" } else { "https://dwarkesh-clothing-shoes.onrender.com" }
           $headers = @{ "Content-Type" = "application/json" }
           if ("${{ secrets.POS_RELEASE_WEBHOOK_SECRET }}" -ne "") {
             $headers["X-POS-Release-Secret"] = "${{ secrets.POS_RELEASE_WEBHOOK_SECRET }}"

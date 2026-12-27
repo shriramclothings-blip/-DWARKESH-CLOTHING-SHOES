@@ -49,6 +49,25 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/product/:id",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*(whatsapp|facebookexternalhit|facebot|meta-external|instagram|threads|twitterbot|telegrambot|linkedinbot|slackbot|discordbot|pinterest|snapchat|googlebot|adsbot-google|mediapartners-google|bingbot|bingpreview|applebot|vkshare|w3c_validator|redditbot|embedly|iframely|skypeuripreview|signal|viber|kakaotalk|curl|wget|okhttp).*"
+        }
+      ],
+      "destination": "https://dwarkesh-clothing-shoes.onrender.com/og/product/:id"
+    },
+    {
+      "source": "/inf/r/:refCode",
+      "destination": "https://dwarkesh-clothing-shoes.onrender.com/inf/r/:refCode"
+    },
+    {
+      "source": "/p/:id",
+      "destination": "https://dwarkesh-clothing-shoes.onrender.com/og/product/:id"
+    },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
