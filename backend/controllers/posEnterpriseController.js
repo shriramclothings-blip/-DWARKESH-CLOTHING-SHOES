@@ -1498,6 +1498,47 @@ function fetchHttpsText(urlStr, extraHeaders = {}, redirectsLeft = 4) {
   });
 }
 
+function resolveGithubSignedAssetUrl(repo, tag, filename, fallbackUrl) {
+  const ghToken = process.env.GITHUB_TOKEN || process.env.GH_RELEASE_TOKEN || '';
+  if (!ghToken || !repo || !tag || !filename) {
+    return Promise.resolve(fallbackUrl || null);
+  }
+  return new Promise((resolve) => {
+    const metaUrl = `https://api.github.com/repos/${repo}/releases/tags/${encodeURIComponent(tag)}`;
+    fetchHttpsText(metaUrl)
+      .then((raw) => {
+        const rel = JSON.parse(raw);
+        const asset = (rel.assets || []).find((a) => String(a.name || '').toLowerCase() === String(filename).toLowerCase())
+          || (rel.assets || []).find((a) => String(a.name || '').toLowerCase().endsWith(String(filename).toLowerCase().slice(-4)));
+        if (!asset?.url) return resolve(fallbackUrl || null);
+
+        const u = new URL(asset.url);
+        const req = https.get(
+          {
+            hostname: u.hostname,
+            path: u.pathname + u.search,
+            headers: {
+              'User-Agent': 'DwarkeshPOS-Updater/1.0',
+              Accept: 'application/octet-stream',
+              Authorization: `Bearer ${ghToken}`,
+            },
+            timeout: 10000,
+          },
+          (r) => {
+            r.resume();
+            if (r.statusCode >= 300 && r.statusCode < 400 && r.headers.location) {
+              return resolve(r.headers.location);
+            }
+            resolve(fallbackUrl || null);
+          }
+        );
+        req.on('error', () => resolve(fallbackUrl || null));
+        req.on('timeout', () => { req.destroy(); resolve(fallbackUrl || null); });
+      })
+      .catch(() => resolve(fallbackUrl || null));
+  });
+}
+
 function parseLatestYmlSha512(ymlText) {
   const shaMatch = String(ymlText || '').match(/sha512:\s*([A-Za-z0-9+/=]+)/);
   const sizeMatch = String(ymlText || '').match(/size:\s*(\d+)/);
@@ -1526,7 +1567,7 @@ function findLocalExeForVersion(version, installerType = 'nsis') {
 
 async function getNextReleaseNumber() {
   const r = await pool.query('SELECT COALESCE(MAX(id), 0) + 1 AS next_id FROM src_app_releases');
-  return `SRC-REL-${String(r.rows[0]?.next_id || 1).padStart(4, '0')}`;
+  return `DWK-REL-${String(r.rows[0]?.next_id || 1).padStart(4, '0')}`;
 }
 
 async function syncReleasesWithGitHub({ force = false } = {}) {
@@ -1552,17 +1593,20 @@ async function syncReleasesWithGitHub({ force = false } = {}) {
 
       let sha512 = null;
       let fileSize = setupAsset?.size || 0;
-      if (ymlAsset?.browser_download_url) {
+      if (ymlAsset?.url || ymlAsset?.browser_download_url) {
         try {
-          const ymlText = await fetchHttpsText(ymlAsset.browser_download_url);
+          const ghToken = process.env.GITHUB_TOKEN || process.env.GH_RELEASE_TOKEN || '';
+          const ymlText = ghToken && ymlAsset.url
+            ? await fetchHttpsText(ymlAsset.url, { Accept: 'application/octet-stream' })
+            : await fetchHttpsText(ymlAsset.browser_download_url);
           const parsed = parseLatestYmlSha512(ymlText);
           if (parsed.sha512) sha512 = parsed.sha512;
           if (parsed.size > 0) fileSize = parsed.size;
         } catch {}
       }
 
-      const relNumMatch = String(gh.name || '').match(/(SRC-REL-\d+)/i);
-      const releaseNumber = relNumMatch ? relNumMatch[1].toUpperCase() : `SRC-REL-${cleanVer.replace(/\./g, '')}`;
+      const relNumMatch = String(gh.name || '').match(/(DWK-REL-\d+)/i);
+      const releaseNumber = relNumMatch ? relNumMatch[1].toUpperCase() : `DWK-REL-${cleanVer.replace(/\./g, '')}`;
 
       await pool.query(
         `INSERT INTO src_app_releases
@@ -1570,13 +1614,15 @@ async function syncReleasesWithGitHub({ force = false } = {}) {
             sha512_checksum, file_size_bytes, release_notes, rollout_percentage, rollout_stage, is_active, created_at, updated_at)
          VALUES (1,$1,$2,$3,'win32','stable',$4,$5,$6,$7,$8,$9,100,'all',TRUE,COALESCE($10::timestamptz, NOW()),NOW())
          ON CONFLICT (version) DO UPDATE SET
-           release_number = COALESCE(src_app_releases.release_number, EXCLUDED.release_number),
+           release_number = CASE WHEN src_app_releases.release_number LIKE 'SRC-REL-%' THEN EXCLUDED.release_number ELSE COALESCE(src_app_releases.release_number, EXCLUDED.release_number) END,
            github_tag = COALESCE(EXCLUDED.github_tag, src_app_releases.github_tag),
            installer_url = COALESCE(EXCLUDED.installer_url, src_app_releases.installer_url),
            portable_url = COALESCE(EXCLUDED.portable_url, src_app_releases.portable_url),
            yml_url = COALESCE(EXCLUDED.yml_url, src_app_releases.yml_url),
            sha512_checksum = COALESCE(EXCLUDED.sha512_checksum, src_app_releases.sha512_checksum),
            file_size_bytes = CASE WHEN EXCLUDED.file_size_bytes > 0 THEN EXCLUDED.file_size_bytes ELSE src_app_releases.file_size_bytes END,
+           is_active = TRUE,
+           rollout_stage = CASE WHEN src_app_releases.release_number LIKE 'SRC-REL-%' THEN 'all' ELSE src_app_releases.rollout_stage END,
            updated_at = NOW()`,
         [
           cleanVer,
@@ -1911,16 +1957,20 @@ const serveUpdateFeedFile = async (req, res) => {
     if (!rel) return res.status(404).send('Update file not found');
 
     if (filename.endsWith('.yml') && rel.yml_url) {
-      return res.redirect(302, rel.yml_url);
+      const signed = await resolveGithubSignedAssetUrl(GITHUB_REPO, rel.github_tag || `pos-v${rel.version}`, filename, rel.yml_url);
+      return res.redirect(302, signed);
     }
     if (filename.endsWith('.blockmap') && rel.installer_url) {
-      return res.redirect(302, `${rel.installer_url}.blockmap`);
+      const signed = await resolveGithubSignedAssetUrl(GITHUB_REPO, rel.github_tag || `pos-v${rel.version}`, filename, `${rel.installer_url}.blockmap`);
+      return res.redirect(302, signed);
     }
     if (/portable/i.test(filename) && rel.portable_url) {
-      return res.redirect(302, rel.portable_url);
+      const signed = await resolveGithubSignedAssetUrl(GITHUB_REPO, rel.github_tag || `pos-v${rel.version}`, filename, rel.portable_url);
+      return res.redirect(302, signed);
     }
     if (rel.installer_url) {
-      return res.redirect(302, rel.installer_url);
+      const signed = await resolveGithubSignedAssetUrl(GITHUB_REPO, rel.github_tag || `pos-v${rel.version}`, filename, rel.installer_url);
+      return res.redirect(302, signed);
     }
 
     return res.status(404).send('Update asset unavailable');
@@ -1967,11 +2017,17 @@ const downloadReleaseTracked = async (req, res) => {
       return res.download(localFile, exactFilename);
     }
 
-    // 2. GitHub / Remote release asset URL (.exe)
+    // 2. GitHub / Remote release asset URL (.exe) — supports private repos via pre-signed API redirect
     const targetUrl = installerType === 'portable' ? rel.portable_url : rel.installer_url;
     if (targetUrl) {
+      const resolvedUrl = await resolveGithubSignedAssetUrl(
+        GITHUB_REPO,
+        rel.github_tag || `pos-v${rel.version}`,
+        exactFilename,
+        targetUrl
+      );
       res.setHeader('X-POS-Download-Id', downloadId);
-      return res.redirect(302, targetUrl);
+      return res.redirect(302, resolvedUrl);
     }
 
     // 3. Fallback to any newer/matching built local .exe ONLY if DB release lacked remote URL

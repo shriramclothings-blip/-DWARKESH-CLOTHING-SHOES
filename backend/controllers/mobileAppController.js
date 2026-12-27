@@ -2130,7 +2130,7 @@ const ciPublishMobileRelease = async (req, res) => {
   }
 
   try {
-    const relNo = String(release_number || `SRC-MOB-${String(version_code).padStart(4, '0')}`);
+    const relNo = String(release_number || `DWK-MOB-${String(version_code).padStart(4, '0')}`);
     const inserted = await pool.query(
       `INSERT INTO src_mobile_app_releases
          (version_name, version_code, release_number, github_tag, commit_sha, apk_url, sha256_checksum, file_size_bytes, release_notes, is_mandatory)
@@ -2221,6 +2221,37 @@ const syncMobileReleasesWithGitHub = async () => {
   return synced;
 };
 
+const resolvePrivateMobileAssetUrl = async (repo, tag, fallbackUrl) => {
+  const ghToken = process.env.GITHUB_TOKEN || process.env.GH_RELEASE_TOKEN || '';
+  if (!ghToken || !repo || !tag) return fallbackUrl;
+  try {
+    const axios = require('axios');
+    const relRes = await axios.get(`https://api.github.com/repos/${repo}/releases/tags/${encodeURIComponent(tag)}`, {
+      timeout: 8000,
+      headers: {
+        'User-Agent': 'DwarkeshClothing-Backend',
+        Accept: 'application/vnd.github+json',
+        Authorization: `Bearer ${ghToken}`,
+      },
+    });
+    const apkAsset = (relRes.data?.assets || []).find((a) => String(a.name || '').toLowerCase().endsWith('.apk'));
+    if (!apkAsset?.url) return fallbackUrl;
+    const redir = await axios.get(apkAsset.url, {
+      maxRedirects: 0,
+      validateStatus: (s) => s >= 200 && s < 400,
+      timeout: 8000,
+      headers: {
+        'User-Agent': 'DwarkeshClothing-Backend',
+        Accept: 'application/octet-stream',
+        Authorization: `Bearer ${ghToken}`,
+      },
+    });
+    return redir.headers?.location || fallbackUrl;
+  } catch {
+    return fallbackUrl;
+  }
+};
+
 const downloadLatestMobileApk = async (req, res) => {
   try {
     const targetId = req.params.id;
@@ -2242,7 +2273,12 @@ const downloadLatestMobileApk = async (req, res) => {
         githubActionsUrl: `https://github.com/${getMobileGithubRepo()}/actions/workflows/android-apk.yml`,
       });
     }
-    return res.redirect(302, rel.apk_url);
+    const targetUrl = await resolvePrivateMobileAssetUrl(
+      getMobileGithubRepo(),
+      rel.github_tag || `mobile-v${rel.version_name}`,
+      rel.apk_url
+    );
+    return res.redirect(302, targetUrl);
   } catch (err) {
     res.status(500).json({ message: 'Failed to resolve latest APK download URL' });
   }

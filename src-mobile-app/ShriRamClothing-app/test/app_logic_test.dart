@@ -26,14 +26,14 @@ void main() {
     final rel = AppReleaseInfo.fromJson({
       'versionName': '1.0.10',
       'versionCode': 10,
-      'releaseNumber': 'SRC-MOB-10',
+      'releaseNumber': 'DWK-MOB-10',
       'tag': 'mobile-v1.0.10',
       'apkUrl': 'https://github.com/test/app.apk',
       'sha256': 'abc123',
       'fileSizeBytes': 123456,
     });
     expect(rel.versionCode, 10);
-    expect(rel.releaseNumber, 'SRC-MOB-10');
+    expect(rel.releaseNumber, 'DWK-MOB-10');
   });
 
   test('INR currency formatting handles Indian grouping and compact L/K format', () {

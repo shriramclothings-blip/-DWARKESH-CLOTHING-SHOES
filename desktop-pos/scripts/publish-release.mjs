@@ -17,7 +17,7 @@ const REPO_ROOT = path.join(ROOT, '..');
 const RELEASE_DIR = path.join(ROOT, 'release');
 const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 
-const GITHUB_REPO = process.env.GITHUB_POS_REPO || 'dwarkeshclothing/dwarkesh-clothing-shoes-2.0.1';
+const GITHUB_REPO = process.env.GITHUB_POS_REPO || process.env.GITHUB_REPO || 'shriramclothings-blip/-DWARKESH-CLOTHING-SHOES';
 const BACKEND_URL = (process.env.BACKEND_URL || 'https://dwarkesh-clothing-shoes.onrender.com').replace(/\/+$/, '');
 
 const version = String(PKG.version).trim();
@@ -52,9 +52,9 @@ const commitSha = (() => {
   }
 })();
 
-const relNumArg = process.argv.find((a) => /^SRC-REL-/i.test(a));
+const relNumArg = process.argv.find((a) => /^DWK-REL-/i.test(a));
 const notesArg = process.argv.find((a) => a.startsWith('--notes='))?.slice(8);
-const relNumber = relNumArg ? relNumArg.toUpperCase() : `SRC-REL-${version.replace(/\./g, '').padStart(4, '0')}`;
+const relNumber = relNumArg ? relNumArg.toUpperCase() : `DWK-REL-${version.replace(/\./g, '').padStart(4, '0')}`;
 const releaseNotes = notesArg || `Dwarkesh Clothing & Shoes POS v${version} (${relNumber}) — Online OTA Update & Windows Installers`;
 
 const uploadFiles = [setupPath, ymlPath];
