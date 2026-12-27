@@ -1,6 +1,6 @@
 name: dwarkesh_clothing_admin
 publish_to: none
-version: 1.0.0+2
+version: 1.0.6+6
 environment:
   sdk: ^3.5.0
 

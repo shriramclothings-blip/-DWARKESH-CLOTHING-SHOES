@@ -217,7 +217,7 @@ export default function AdminAppUpdates() {
           </div>
 
           <div style={{ background: '#FAF8F3', border: '1px solid #ECE6D9', borderRadius: 8, padding: 12, fontSize: 12, color: '#3E4C5E', marginBottom: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
-            <div><strong>Source Version:</strong> v1.0.13</div>
+            <div><strong>Source Version:</strong> v1.0.17</div>
             <div><strong>Latest Published:</strong> {latestPos ? `v${latestPos.version}` : 'Pending build'}</div>
             <div><strong>Release:</strong> {latestPos?.release_number || '—'}</div>
             <div><strong>Size:</strong> {fmtBytes(latestPos?.file_size_bytes)}</div>
@@ -284,7 +284,7 @@ export default function AdminAppUpdates() {
           </div>
 
           <div style={{ background: '#FAF8F3', border: '1px solid #ECE6D9', borderRadius: 8, padding: 12, fontSize: 12, color: '#3E4C5E', marginBottom: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
-            <div><strong>Source Version:</strong> v1.0.0+2</div>
+            <div><strong>Source Version:</strong> v1.0.6+6</div>
             <div><strong>Latest Published:</strong> {latestMob ? `v${latestMob.version_name}` : 'Pending build'}</div>
             <div><strong>Release:</strong> {latestMob?.release_number || '—'}</div>
             <div><strong>Size:</strong> {fmtBytes(latestMob?.file_size_bytes)}</div>
