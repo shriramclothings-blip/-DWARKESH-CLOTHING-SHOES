@@ -35,7 +35,8 @@ const POS_COLOUR_SWATCHES = [
 const SIZE_PRESETS = {
   letter: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'],
   numerical_waist: ['28', '30', '32', '34', '36', '38', '40', '42'],
-  footwear: ['6', '7', '8', '9', '10', '11'],
+  footwear: ['3', '4', '5', '6', '7', '8', '9', '10', '11', '12'],
+  footwear_half: ['3.5', '4.5', '5.5', '6.5', '7.5', '8.5', '9.5', '10.5', '11.5'],
   custom: ['Free Size'],
 };
 
@@ -123,7 +124,7 @@ export default function ProductManagementView({ user, notify, onCatalogChanged, 
     const cat = (meta.categories || []).find((c) => String(c.id) === String(catId));
     const nm = `${cat?.name || ''} ${cat?.slug || ''}`.toLowerCase();
     let sys = form.size_system;
-    if (/(shoe|footwear|sneaker|boot)/.test(nm)) sys = 'footwear';
+    if (/(shoe|footwear|sneaker|boot|loafer|sandal|slipper|chappal|mojari|jutti|heel|flat|wedge|ballerina|oxford|derby|brogue|clog|slide|flip|running|trainer)/.test(nm)) sys = 'footwear';
     else if (/(jean|trouser|chino|cargo|pant|short|bottom)/.test(nm)) sys = 'numerical_waist';
     else if (/(cap|belt|watch|accessor)/.test(nm)) sys = 'custom';
     else sys = 'letter';
@@ -1020,7 +1021,7 @@ export default function ProductManagementView({ user, notify, onCatalogChanged, 
                   {[
                     ['letter', 'Upper Wear (XS–XXXL)'],
                     ['numerical_waist', 'Bottom Wear (28–42)'],
-                    ['footwear', 'Footwear (6–11)'],
+                    ['footwear', 'Footwear (UK 3–12)'],
                     ['custom', 'Custom / Free'],
                   ].map(([k, lbl]) => (
                     <button
@@ -1033,6 +1034,24 @@ export default function ProductManagementView({ user, notify, onCatalogChanged, 
                       {lbl}
                     </button>
                   ))}
+                  {form.size_system === 'footwear' && (
+                    <button
+                      type="button"
+                      className="btn btn-outline"
+                      style={{ padding: '4px 9px', fontSize: 11, borderColor: '#B89347', color: '#8E6E2F' }}
+                      onClick={() => {
+                        const activeColor = variantColourFilter !== 'All' ? variantColourFilter : (colours[0]?.color_name || '');
+                        const matchedHex = colours.find((c) => c.color_name === activeColor)?.color_hex || '';
+                        const existingKeys = new Set(variants.map((v) => `${String(v.color || '').toLowerCase()}::${String(v.size).trim()}`));
+                        const extras = ['6.5', '7.5', '8.5', '9.5', '10.5']
+                          .filter((sz) => !existingKeys.has(`${activeColor.toLowerCase()}::${sz}`))
+                          .map((sz) => ({ size: sz, sku: '', barcode: '', stock: 5, extra_price: 0, cost_price: form.purchase_price || '', color: activeColor, color_hex: matchedHex, material: '', low_stock_threshold: 5, is_available: true }));
+                        if (extras.length) setVariants((prev) => [...prev, ...extras]);
+                      }}
+                    >
+                      + Half Sizes
+                    </button>
+                  )}
                   <button
                     type="button"
                     className="btn btn-outline"

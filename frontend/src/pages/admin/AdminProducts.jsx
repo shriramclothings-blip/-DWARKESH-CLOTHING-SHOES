@@ -6,6 +6,38 @@ import { useSiteSettings } from '../../context/SiteSettingsContext';
 
 const LETTER_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL', 'XXXXL'];
 const NUMERICAL_WAIST_SIZES = ['26', '28', '30', '32', '34', '36', '38', '40', '42', '44', '46'];
+const FOOTWEAR_WHOLE_SIZES = ['3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
+const FOOTWEAR_HALF_SIZES = ['3.5', '4.5', '5.5', '6.5', '7.5', '8.5', '9.5', '10.5', '11.5'];
+const FOOTWEAR_ALL_SIZES = ['3', '3.5', '4', '4.5', '5', '5.5', '6', '6.5', '7', '7.5', '8', '8.5', '9', '9.5', '10', '10.5', '11', '11.5', '12'];
+const FOOTWEAR_INTL_MAP = {
+  '3':    { us_m: '4',    us_w: '5',    eu: '36',   cm: 22.0 },
+  '3.5':  { us_m: '4.5',  us_w: '5.5',  eu: '36.5', cm: 22.5 },
+  '4':    { us_m: '5',    us_w: '6',    eu: '37',   cm: 23.0 },
+  '4.5':  { us_m: '5.5',  us_w: '6.5',  eu: '37.5', cm: 23.3 },
+  '5':    { us_m: '6',    us_w: '7',    eu: '38',   cm: 23.5 },
+  '5.5':  { us_m: '6.5',  us_w: '7.5',  eu: '38.5', cm: 24.0 },
+  '6':    { us_m: '7',    us_w: '8',    eu: '39',   cm: 24.5 },
+  '6.5':  { us_m: '7.5',  us_w: '8.5',  eu: '40',   cm: 24.8 },
+  '7':    { us_m: '8',    us_w: '9',    eu: '40',   cm: 25.0 },
+  '7.5':  { us_m: '8.5',  us_w: '9.5',  eu: '41',   cm: 25.5 },
+  '8':    { us_m: '9',    us_w: '10',   eu: '42',   cm: 26.0 },
+  '8.5':  { us_m: '9.5',  us_w: '10.5', eu: '42.5', cm: 26.5 },
+  '9':    { us_m: '10',   us_w: '11',   eu: '43',   cm: 27.0 },
+  '9.5':  { us_m: '10.5', us_w: '11.5', eu: '43.5', cm: 27.5 },
+  '10':   { us_m: '11',   us_w: '12',   eu: '44',   cm: 28.0 },
+  '10.5': { us_m: '11.5', us_w: '12.5', eu: '44.5', cm: 28.5 },
+  '11':   { us_m: '12',   us_w: '13',   eu: '45',   cm: 29.0 },
+  '11.5': { us_m: '12.5', us_w: '13.5', eu: '45.5', cm: 29.5 },
+  '12':   { us_m: '13',   us_w: '14',   eu: '46',   cm: 30.0 },
+};
+const FOOTWEAR_DISPLAY_SYSTEMS = [
+  { code: 'IND', label: 'India (IND)' },
+  { code: 'UK', label: 'UK' },
+  { code: 'US_MEN', label: "US Men's" },
+  { code: 'US_WOMEN', label: "US Women's" },
+  { code: 'EU', label: 'EU' },
+  { code: 'JP_CM', label: 'Japan (CM)' },
+];
 const CUSTOM_SIZES = ['Free Size', 'One Size', 'Custom Waist', 'Custom Length'];
 const FIT_TYPES = ['Regular Fit', 'Slim Fit', 'Relaxed Fit', 'Oversized Fit', 'Tailored Fit'];
 const DEFAULT_COLOUR_SWATCHES = [
@@ -56,6 +88,7 @@ function extractSectionKeys(p) {
 const blank = {
   title: '', description: '', price: '', discount_percent: '', category_id: '', gender: 'men',
   size_system: 'letter', size_template_id: '', size_guide_id: '', fit_type: 'Regular Fit',
+  footwear_size_system: 'IND', footwear_size_chart_id: '',
   display_sections: [],
 };
 const defaultVariant = (size = 'M', stock = 10, colorName = '', colorHex = '') => ({
@@ -116,6 +149,8 @@ export default function AdminProducts() {
   const [sizes, setSizes] = useState([defaultVariant('M', 10)]);
   const [sizeTemplates, setSizeTemplates] = useState([]);
   const [sizeGuides, setSizeGuides] = useState([]);
+  const [footwearCharts, setFootwearCharts] = useState([]);
+  const [showFootwearHalfSizes, setShowFootwearHalfSizes] = useState(false);
   const [sizeSystemOverridden, setSizeSystemOverridden] = useState(false);
   const [detectedHint, setDetectedHint] = useState(null);
   const [customNewSize, setCustomNewSize] = useState('');
@@ -161,6 +196,7 @@ export default function AdminProducts() {
     api.get('/sizes/admin/guides').then(r => setSizeGuides(r.data || [])).catch(() => {});
     api.get('/sizes/colours').then(r => { if (Array.isArray(r.data) && r.data.length) setColourPalette(r.data); }).catch(() => {});
     api.get('/products/section-options').then(r => { if (Array.isArray(r.data) && r.data.length) setSectionOptions(r.data); }).catch(() => {});
+    api.get('/footwear/size-charts').then(r => { setFootwearCharts(r.data?.charts || r.data || []); }).catch(() => {});
   }, []);
 
   const toggleSelect = (id) => {
@@ -247,9 +283,131 @@ export default function AdminProducts() {
     finally { setBulkLoading(false); }
   };
   const presetSizesForSystem = (sys) => {
+    if (sys === 'footwear') return showFootwearHalfSizes ? FOOTWEAR_ALL_SIZES : FOOTWEAR_WHOLE_SIZES;
     if (sys === 'numerical_waist') return NUMERICAL_WAIST_SIZES;
     if (sys === 'custom') return CUSTOM_SIZES;
     return LETTER_SIZES;
+  };
+
+  const makeFootwearDims = (sz, gender = form.gender) => {
+    const clean = String(sz || '').trim().replace(/^(IND|UK)\s*/i, '');
+    const ref = FOOTWEAR_INTL_MAP[clean];
+    if (!ref) return {};
+    const isWomen = String(gender || '').toLowerCase() === 'women';
+    return {
+      size_ind: clean,
+      size_uk: clean,
+      size_us: isWomen ? ref.us_w : ref.us_m,
+      size_eu: ref.eu,
+      size_cm: ref.cm,
+      is_half_size: /\.5$/.test(clean),
+    };
+  };
+
+  const switchSizeSystem = (sys) => {
+    setSizeSystemOverridden(true);
+    setForm(p => ({
+      ...p,
+      size_system: sys,
+      footwear_size_system: sys === 'footwear' ? (p.footwear_size_system || 'IND') : p.footwear_size_system,
+    }));
+    if (!editProduct) {
+      const defaults =
+        sys === 'footwear'
+          ? (form.gender === 'women' ? ['3', '4', '5', '6', '7', '8'] : ['6', '7', '8', '9', '10', '11'])
+          : sys === 'numerical_waist'
+            ? ['28', '30', '32', '34', '36', '38', '40']
+            : sys === 'custom'
+              ? ['Free Size']
+              : ['S', 'M', 'L', 'XL', 'XXL'];
+      if (colours.length > 0) {
+        const nextRows = [];
+        colours.forEach(c => {
+          defaults.forEach(sz => {
+            nextRows.push({
+              ...defaultVariant(sz, 10, c.color_name, c.color_hex),
+              ...(sys === 'footwear' ? makeFootwearDims(sz) : {}),
+            });
+          });
+        });
+        setColours(prev => prev.map(c => ({ ...c, selected_sizes: [...defaults] })));
+        setSizes(nextRows);
+      } else {
+        setSizes(defaults.map(sz => ({
+          ...defaultVariant(sz, 10),
+          ...(sys === 'footwear' ? makeFootwearDims(sz) : {}),
+        })));
+      }
+    }
+  };
+
+  const toggleFootwearSize = (sz) => {
+    const clean = String(sz).trim();
+    const targetColours = variantColourFilter !== 'All'
+      ? colours.filter(c => c.color_name === variantColourFilter)
+      : colours;
+    if (targetColours.length > 0) {
+      const allHave = targetColours.every(c => (c.selected_sizes || []).map(String).includes(clean));
+      if (allHave) {
+        const colNamesLower = new Set(targetColours.map(c => c.color_name.toLowerCase()));
+        setColours(prev => prev.map(c =>
+          colNamesLower.has(c.color_name.toLowerCase())
+            ? { ...c, selected_sizes: (c.selected_sizes || []).filter(s => String(s) !== clean) }
+            : c
+        ));
+        setSizes(prev => prev.filter(v => !(colNamesLower.has(String(v.color || '').toLowerCase()) && String(v.size).trim() === clean)));
+      } else {
+        const colNamesLower = new Set(targetColours.map(c => c.color_name.toLowerCase()));
+        setColours(prev => prev.map(c => {
+          if (!colNamesLower.has(c.color_name.toLowerCase())) return c;
+          const nextSet = new Set((c.selected_sizes || []).map(String));
+          nextSet.add(clean);
+          return { ...c, selected_sizes: [...nextSet].sort((a, b) => Number(a) - Number(b)) };
+        }));
+        setSizes(prev => {
+          const existing = new Set(prev.map(v => `${String(v.color || '').toLowerCase()}::${String(v.size).trim()}`));
+          const additions = [];
+          targetColours.forEach(c => {
+            if (!existing.has(`${c.color_name.toLowerCase()}::${clean}`)) {
+              additions.push({ ...defaultVariant(clean, 10, c.color_name, c.color_hex), ...makeFootwearDims(clean) });
+            }
+          });
+          return [...prev, ...additions].sort((a, b) => {
+            const cDiff = String(a.color || '').localeCompare(String(b.color || ''));
+            if (cDiff !== 0) return cDiff;
+            return (Number(a.size) || 999) - (Number(b.size) || 999);
+          });
+        });
+      }
+    } else {
+      const exists = sizes.some(v => String(v.size).trim() === clean);
+      if (exists) {
+        setSizes(prev => prev.filter(v => String(v.size).trim() !== clean));
+      } else {
+        setSizes(prev => [...prev, { ...defaultVariant(clean, 10), ...makeFootwearDims(clean) }].sort((a, b) => (Number(a.size) || 999) - (Number(b.size) || 999)));
+      }
+    }
+  };
+
+  const applyFootwearPresetRange = (rangeSizes) => {
+    const existingMap = new Map(sizes.map(v => [`${String(v.color || '').toLowerCase()}::${String(v.size).trim()}`, v]));
+    if (colours.length > 0) {
+      const nextRows = [];
+      colours.forEach(c => {
+        rangeSizes.forEach(sz => {
+          const prev = existingMap.get(`${c.color_name.toLowerCase()}::${sz}`);
+          nextRows.push(prev ? { ...prev, ...makeFootwearDims(sz) } : { ...defaultVariant(sz, 10, c.color_name, c.color_hex), ...makeFootwearDims(sz) });
+        });
+      });
+      setColours(prev => prev.map(c => ({ ...c, selected_sizes: [...rangeSizes] })));
+      setSizes(nextRows);
+    } else {
+      setSizes(rangeSizes.map(sz => {
+        const prev = existingMap.get(`::${sz}`);
+        return prev ? { ...prev, ...makeFootwearDims(sz) } : { ...defaultVariant(sz, 10), ...makeFootwearDims(sz) };
+      }));
+    }
+    toast.success(`Loaded footwear sizes: UK ${rangeSizes[0]} – ${rangeSizes[rangeSizes.length - 1]}`);
   };
 
   const runAutoDetect = async (catId, titleText, force = false) => {
@@ -270,7 +428,10 @@ export default function AdminProducts() {
       if (suggestedList.length) {
         setSizes(prev => {
           const existingMap = new Map(prev.map(s => [String(s.size).toUpperCase(), s]));
-          return suggestedList.map(sz => existingMap.get(String(sz).toUpperCase()) || defaultVariant(sz, 10));
+          return suggestedList.map(sz => existingMap.get(String(sz).toUpperCase()) || {
+            ...defaultVariant(sz, 10),
+            ...(detected.size_system === 'footwear' ? makeFootwearDims(sz) : {}),
+          });
         });
       }
     } catch { /* silent */ }
@@ -310,6 +471,8 @@ export default function AdminProducts() {
       size_template_id: product.size_template_id ? String(product.size_template_id) : '',
       size_guide_id: product.size_guide_id ? String(product.size_guide_id) : '',
       fit_type: product.fit_type || 'Regular Fit',
+      footwear_size_system: product.footwear_size_system || 'IND',
+      footwear_size_chart_id: product.footwear_size_chart_id ? String(product.footwear_size_chart_id) : '',
       display_sections: extractSectionKeys(product),
     });
     setImages([]); setPreviews([]); setNewImageColours([]);
@@ -342,8 +505,13 @@ export default function AdminProducts() {
         size_template_id: res.data.size_template_id ? String(res.data.size_template_id) : '',
         size_guide_id: res.data.size_guide_id ? String(res.data.size_guide_id) : '',
         fit_type: res.data.fit_type || 'Regular Fit',
+        footwear_size_system: res.data.footwear_size_system || 'IND',
+        footwear_size_chart_id: res.data.footwear_size_chart_id ? String(res.data.footwear_size_chart_id) : '',
         display_sections: extractSectionKeys(res.data),
       }));
+      if (variants.some(v => v.is_half_size || /\.5$/.test(String(v.size || '')))) {
+        setShowFootwearHalfSizes(true);
+      }
       setSizes(variants.length
         ? variants.map(v => ({
             id: v.id,
@@ -359,6 +527,12 @@ export default function AdminProducts() {
             extra_price: v.extra_price ?? 0,
             weight_grams: v.weight_grams ?? '',
             is_available: v.is_available !== false,
+            size_ind: v.size_ind || undefined,
+            size_uk: v.size_uk || undefined,
+            size_us: v.size_us || undefined,
+            size_eu: v.size_eu || undefined,
+            size_cm: v.size_cm ?? undefined,
+            is_half_size: Boolean(v.is_half_size),
             measurements: v.measurements || {},
           }))
         : [defaultVariant('M', 10)]
@@ -735,6 +909,7 @@ export default function AdminProducts() {
         if (k === 'display_sections') return;
         if (v !== '' && v !== null && v !== undefined) fd.append(k, v);
       });
+      fd.append('product_type', form.size_system === 'footwear' ? 'footwear' : 'clothing');
       fd.append('display_sections', JSON.stringify(Array.isArray(form.display_sections) ? form.display_sections : []));
       const colourLookup = new Map(colours.map(c => [c.color_name.toLowerCase(), c]));
       images.forEach(img => fd.append('images', img));
@@ -784,6 +959,12 @@ export default function AdminProducts() {
         weight_grams: s.weight_grams !== '' && s.weight_grams !== null ? Number(s.weight_grams) : undefined,
         is_available: s.is_available !== false,
         sort_order: idx,
+        ...(form.size_system === 'footwear' ? makeFootwearDims(s.size) : {}),
+        ...(s.size_ind ? { size_ind: s.size_ind } : {}),
+        ...(s.size_uk ? { size_uk: s.size_uk } : {}),
+        ...(s.size_us ? { size_us: s.size_us } : {}),
+        ...(s.size_eu ? { size_eu: s.size_eu } : {}),
+        ...(s.size_cm !== undefined && s.size_cm !== '' ? { size_cm: Number(s.size_cm) } : {}),
         measurements: s.measurements || {},
       }));
       fd.append('variants', JSON.stringify(cleanSizes));
@@ -1338,8 +1519,8 @@ export default function AdminProducts() {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                 {detectedHint && (
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, fontWeight: 600, background: '#fef3c7', color: '#92400e', padding: '4px 10px', borderRadius: 999 }}>
-                    <Sparkles size={11} /> Auto: {detectedHint.size_system === 'numerical_waist' ? 'Numerical Waist' : detectedHint.size_system === 'custom' ? 'Custom Size' : 'Letter Sizes'} ({detectedHint.garment_group})
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, fontWeight: 600, background: detectedHint.size_system === 'footwear' ? '#0F2A47' : '#fef3c7', color: detectedHint.size_system === 'footwear' ? '#D4B46A' : '#92400e', padding: '4px 10px', borderRadius: 999 }}>
+                    <Sparkles size={11} /> Auto: {detectedHint.size_system === 'footwear' ? 'Footwear Sizes (IND/UK)' : detectedHint.size_system === 'numerical_waist' ? 'Numerical Waist' : detectedHint.size_system === 'custom' ? 'Custom Size' : 'Letter Sizes'} ({detectedHint.garment_group})
                   </span>
                 )}
                 {editProduct && (
@@ -1351,21 +1532,50 @@ export default function AdminProducts() {
               </div>
             </div>
 
+            {/* Quick Size System Switcher Pills */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
+              {[
+                { key: 'letter', label: 'Clothing Letter (XS–4XL)' },
+                { key: 'numerical_waist', label: 'Bottom Waist (26–46)' },
+                { key: 'footwear', label: 'Footwear / Shoes (IND/UK 3–12)' },
+                { key: 'custom', label: 'Custom / Free Size' },
+              ].map(opt => {
+                const active = form.size_system === opt.key;
+                return (
+                  <button
+                    key={opt.key}
+                    type="button"
+                    onClick={() => switchSizeSystem(opt.key)}
+                    style={{
+                      padding: '6px 12px',
+                      borderRadius: 999,
+                      fontSize: 11.5,
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      border: active ? '1.5px solid #0F2A47' : '1px solid #d1d5db',
+                      background: active ? '#0F2A47' : '#fff',
+                      color: active ? '#D4B46A' : '#374151',
+                      transition: 'all 0.15s',
+                    }}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+
             {/* Config Selectors */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: 10, marginBottom: 14 }}>
               <div>
                 <label style={{ display: 'block', fontSize: 11, fontWeight: 600, color: '#4b5563', marginBottom: 4 }}>Size System (Overridable)</label>
                 <select
                   value={form.size_system}
-                  onChange={e => {
-                    const sys = e.target.value;
-                    setSizeSystemOverridden(true);
-                    setForm(p => ({ ...p, size_system: sys }));
-                  }}
+                  onChange={e => switchSizeSystem(e.target.value)}
                   style={inp}
                 >
                   <option value="letter">Letter Sizes (XS – XXXXL)</option>
                   <option value="numerical_waist">Numerical Waist (26 – 46)</option>
+                  <option value="footwear">Footwear Sizes (IND / UK 3 – 12 + Half Sizes)</option>
                   <option value="custom">Custom / Free Size</option>
                 </select>
               </div>
@@ -1380,7 +1590,7 @@ export default function AdminProducts() {
                   <option value="">-- Choose Reusable Template --</option>
                   {sizeTemplates.map(t => (
                     <option key={t.id} value={t.id}>
-                      {t.name} ({t.size_system === 'numerical_waist' ? 'Waist' : t.size_system === 'custom' ? 'Custom' : 'Letter'})
+                      {t.name} ({t.size_system === 'footwear' ? 'Footwear' : t.size_system === 'numerical_waist' ? 'Waist' : t.size_system === 'custom' ? 'Custom' : 'Letter'})
                     </option>
                   ))}
                 </select>
@@ -1412,13 +1622,131 @@ export default function AdminProducts() {
               </div>
             </div>
 
+            {/* Dedicated Footwear Size Matrix Quick Picker */}
+            {form.size_system === 'footwear' && (
+              <div style={{ marginBottom: 14, padding: 14, borderRadius: 12, background: '#FAF7F0', border: '1.5px solid #B89347' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
+                  <div>
+                    <div style={{ fontSize: 12.5, fontWeight: 800, color: '#0F2A47' }}>
+                      Footwear Size Matrix Selector (IND / UK / US / EU)
+                    </div>
+                    <div style={{ fontSize: 11, color: '#6b7280', marginTop: 2 }}>
+                      Click any shoe size below to add or remove it. International EU, US & foot-length (cm) mappings attach automatically.
+                    </div>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      onClick={() => applyFootwearPresetRange(['6', '7', '8', '9', '10', '11'])}
+                      style={{ fontSize: 11, fontWeight: 700, padding: '4px 9px', borderRadius: 7, border: '1px solid #0F2A47', background: '#fff', color: '#0F2A47', cursor: 'pointer' }}
+                    >
+                      Men's (6–11)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => applyFootwearPresetRange(['3', '4', '5', '6', '7', '8'])}
+                      style={{ fontSize: 11, fontWeight: 700, padding: '4px 9px', borderRadius: 7, border: '1px solid #0F2A47', background: '#fff', color: '#0F2A47', cursor: 'pointer' }}
+                    >
+                      Women's (3–8)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => applyFootwearPresetRange(FOOTWEAR_WHOLE_SIZES)}
+                      style={{ fontSize: 11, fontWeight: 700, padding: '4px 9px', borderRadius: 7, border: '1px solid #0F2A47', background: '#fff', color: '#0F2A47', cursor: 'pointer' }}
+                    >
+                      Full (3–12)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowFootwearHalfSizes(v => !v)}
+                      style={{
+                        fontSize: 11, fontWeight: 700, padding: '4px 10px', borderRadius: 7, cursor: 'pointer',
+                        border: '1px solid #B89347',
+                        background: showFootwearHalfSizes ? '#B89347' : '#fff',
+                        color: showFootwearHalfSizes ? '#0F2A47' : '#8E6E2F',
+                      }}
+                    >
+                      {showFootwearHalfSizes ? 'Hide Half Sizes' : '+ Half Sizes (3.5–11.5)'}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Whole & Optional Half Size Chips */}
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(78px, 1fr))', gap: 6, marginBottom: 12 }}>
+                  {(showFootwearHalfSizes ? FOOTWEAR_ALL_SIZES : FOOTWEAR_WHOLE_SIZES).map(sz => {
+                    const active = sizes.some(v => String(v.size).trim() === sz);
+                    const ref = FOOTWEAR_INTL_MAP[sz];
+                    const isWomen = String(form.gender || '').toLowerCase() === 'women';
+                    return (
+                      <button
+                        key={sz}
+                        type="button"
+                        onClick={() => toggleFootwearSize(sz)}
+                        style={{
+                          padding: '7px 6px',
+                          borderRadius: 9,
+                          cursor: 'pointer',
+                          border: active ? '1.5px solid #0F2A47' : '1px solid #d6c7a8',
+                          background: active ? '#0F2A47' : '#fff',
+                          color: active ? '#F5F1E8' : '#1f2937',
+                          display: 'flex', flexDirection: 'column', alignItems: 'center', lineHeight: 1.15,
+                          transition: 'all 0.12s',
+                        }}
+                      >
+                        <span style={{ fontSize: 12.5, fontWeight: 800 }}>UK {sz}</span>
+                        {ref && (
+                          <span style={{ fontSize: 9.5, color: active ? '#D4B46A' : '#6b7280', marginTop: 2 }}>
+                            EU {ref.eu} · US {isWomen ? ref.us_w : ref.us_m}
+                          </span>
+                        )}
+                        {ref && (
+                          <span style={{ fontSize: 9, color: active ? 'rgba(245,241,232,0.75)' : '#9ca3af' }}>
+                            {ref.cm} cm
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Footwear Sizing System & Chart Selectors */}
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 10 }}>
+                  <div>
+                    <label style={{ display: 'block', fontSize: 10.5, fontWeight: 700, color: '#0F2A47', marginBottom: 4 }}>Preferred Regional Sizing System</label>
+                    <select
+                      value={form.footwear_size_system || 'IND'}
+                      onChange={e => setForm(p => ({ ...p, footwear_size_system: e.target.value }))}
+                      style={{ ...inp, padding: '7px 10px', fontSize: 12 }}
+                    >
+                      {FOOTWEAR_DISPLAY_SYSTEMS.map(ds => (
+                        <option key={ds.code} value={ds.code}>{ds.label}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label style={{ display: 'block', fontSize: 10.5, fontWeight: 700, color: '#0F2A47', marginBottom: 4 }}>Authoritative Footwear Size Chart</label>
+                    <select
+                      value={form.footwear_size_chart_id || ''}
+                      onChange={e => setForm(p => ({ ...p, footwear_size_chart_id: e.target.value }))}
+                      style={{ ...inp, padding: '7px 10px', fontSize: 12 }}
+                    >
+                      <option value="">Auto-match by Gender & Category</option>
+                      {footwearCharts.map(ch => (
+                        <option key={ch.id} value={ch.id}>{ch.name}{ch.gender ? ` (${ch.gender})` : ''}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* Quick Actions Bar */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                 <input
                   value={customNewSize}
                   onChange={e => setCustomNewSize(e.target.value)}
-                  placeholder={form.size_system === 'numerical_waist' ? 'Custom waist e.g. 31' : 'Custom size e.g. 3XL'}
+                  placeholder={form.size_system === 'footwear' ? 'Shoe size e.g. 8.5' : form.size_system === 'numerical_waist' ? 'Custom waist e.g. 31' : 'Custom size e.g. 3XL'}
                   style={{ ...inp, width: 170, padding: '6px 10px', fontSize: 12 }}
                 />
                 <button type="button" onClick={() => addSize(customNewSize)}
@@ -1583,9 +1911,11 @@ export default function AdminProducts() {
                     if (variantColourFilter !== 'All' && (s.color || '') !== variantColourFilter) return null;
                     const presetList = presetSizesForSystem(form.size_system);
                     const inPreset = presetList.includes(s.size);
-                    const measKeys = form.size_system === 'numerical_waist'
-                      ? ['waist', 'hip', 'inseam', 'outseam', 'thigh', 'leg_opening']
-                      : ['chest', 'shoulder', 'length', 'sleeve'];
+                    const measKeys = form.size_system === 'footwear'
+                      ? ['size_uk', 'size_us', 'size_eu', 'size_cm']
+                      : form.size_system === 'numerical_waist'
+                        ? ['waist', 'hip', 'inseam', 'outseam', 'thigh', 'leg_opening']
+                        : ['chest', 'shoulder', 'length', 'sleeve'];
                     const isMeasOpen = expandedMeasureIdx === i;
                     const outOfStock = Number(s.stock) <= 0 || s.is_available === false;
                     return (
@@ -1617,7 +1947,14 @@ export default function AdminProducts() {
                                 onChange={e => setSizes(prev => prev.map((x, idx) => idx === i ? { ...x, size: e.target.value } : x))}
                                 style={{ ...inp, padding: '5px 8px', fontSize: 12, fontWeight: 700 }}
                               >
-                                {presetList.map(sz => <option key={sz} value={sz}>{sz}</option>)}
+                                {presetList.map(sz => {
+                                  const ref = form.size_system === 'footwear' ? FOOTWEAR_INTL_MAP[sz] : null;
+                                  return (
+                                    <option key={sz} value={sz}>
+                                      {ref ? `UK ${sz} / EU ${ref.eu} (${ref.cm}cm)` : sz}
+                                    </option>
+                                  );
+                                })}
                               </select>
                             ) : (
                               <input
@@ -1743,7 +2080,9 @@ export default function AdminProducts() {
                           <tr key={`meas-${i}`} style={{ background: '#fafafa', borderBottom: '1px solid #e5e7eb' }}>
                             <td colSpan={colours.length > 0 ? 10 : 9} style={{ padding: '10px 12px' }}>
                               <div style={{ fontSize: 11, fontWeight: 600, color: '#4b5563', marginBottom: 6 }}>
-                                Actual Garment Measurements for Size {s.size} (inches) — optional override over Size Guide:
+                                {form.size_system === 'footwear'
+                                  ? `International Footwear Specs for Size ${s.size} (UK/IND, US, EU, Foot Length cm):`
+                                  : `Actual Garment Measurements for Size ${s.size} (inches) — optional override over Size Guide:`}
                               </div>
                               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                                 {measKeys.map(k => (

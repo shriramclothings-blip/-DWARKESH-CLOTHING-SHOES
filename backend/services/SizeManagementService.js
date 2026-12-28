@@ -10,6 +10,45 @@ const { COLOUR_PALETTE, normalizeColourEntry } = require('./ColourCompatibilityS
 
 const LETTER_ORDER = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '2XL', 'XXXL', '3XL', 'XXXXL', '4XL'];
 
+const FOOTWEAR_INTL_REF = {
+  '3':    { ind: '3',    uk: '3',    us_m: '4',    us_w: '5',    eu: '36', cm: 22.0 },
+  '3.5':  { ind: '3.5',  uk: '3.5',  us_m: '4.5',  us_w: '5.5',  eu: '36.5', cm: 22.5 },
+  '4':    { ind: '4',    uk: '4',    us_m: '5',    us_w: '6',    eu: '37', cm: 23.0 },
+  '4.5':  { ind: '4.5',  uk: '4.5',  us_m: '5.5',  us_w: '6.5',  eu: '37.5', cm: 23.3 },
+  '5':    { ind: '5',    uk: '5',    us_m: '6',    us_w: '7',    eu: '38', cm: 23.5 },
+  '5.5':  { ind: '5.5',  uk: '5.5',  us_m: '6.5',  us_w: '7.5',  eu: '38.5', cm: 24.0 },
+  '6':    { ind: '6',    uk: '6',    us_m: '7',    us_w: '8',    eu: '39', cm: 24.5 },
+  '6.5':  { ind: '6.5',  uk: '6.5',  us_m: '7.5',  us_w: '8.5',  eu: '40', cm: 24.8 },
+  '7':    { ind: '7',    uk: '7',    us_m: '8',    us_w: '9',    eu: '40', cm: 25.0 },
+  '7.5':  { ind: '7.5',  uk: '7.5',  us_m: '8.5',  us_w: '9.5',  eu: '41', cm: 25.5 },
+  '8':    { ind: '8',    uk: '8',    us_m: '9',    us_w: '10',   eu: '42', cm: 26.0 },
+  '8.5':  { ind: '8.5',  uk: '8.5',  us_m: '9.5',  us_w: '10.5', eu: '42.5', cm: 26.5 },
+  '9':    { ind: '9',    uk: '9',    us_m: '10',   us_w: '11',   eu: '43', cm: 27.0 },
+  '9.5':  { ind: '9.5',  uk: '9.5',  us_m: '10.5', us_w: '11.5', eu: '43.5', cm: 27.5 },
+  '10':   { ind: '10',   uk: '10',   us_m: '11',   us_w: '12',   eu: '44', cm: 28.0 },
+  '10.5': { ind: '10.5', uk: '10.5', us_m: '11.5', us_w: '12.5', eu: '44.5', cm: 28.5 },
+  '11':   { ind: '11',   uk: '11',   us_m: '12',   us_w: '13',   eu: '45', cm: 29.0 },
+  '11.5': { ind: '11.5', uk: '11.5', us_m: '12.5', us_w: '13.5', eu: '45.5', cm: 29.5 },
+  '12':   { ind: '12',   uk: '12',   us_m: '13',   us_w: '14',   eu: '46', cm: 30.0 },
+};
+
+function resolveFootwearDims(sizeStr, gender = 'men', raw = {}) {
+  const clean = String(sizeStr || '').trim().replace(/^(IND|UK)\s*/i, '');
+  const ref = FOOTWEAR_INTL_REF[clean] || null;
+  const isWomen = String(gender || '').toLowerCase() === 'women';
+  const size_ind = raw.size_ind ? String(raw.size_ind) : (ref ? ref.ind : null);
+  const size_uk = raw.size_uk ? String(raw.size_uk) : (ref ? ref.uk : null);
+  const size_us = raw.size_us ? String(raw.size_us) : (ref ? (isWomen ? ref.us_w : ref.us_m) : null);
+  const size_eu = raw.size_eu ? String(raw.size_eu) : (ref ? ref.eu : null);
+  const size_cm = raw.size_cm !== undefined && raw.size_cm !== '' && raw.size_cm !== null
+    ? Number(raw.size_cm)
+    : (ref ? ref.cm : null);
+  const is_half_size = raw.is_half_size !== undefined
+    ? Boolean(raw.is_half_size)
+    : /\.5$/.test(clean);
+  return { size_ind, size_uk, size_us, size_eu, size_cm, is_half_size };
+}
+
 function computeEan13(digits12) {
   const d = String(digits12).replace(/\D/g, '').padStart(12, '0').slice(0, 12).split('').map(Number);
   const sum = d.reduce((s, v, i) => s + v * (i % 2 === 0 ? 1 : 3), 0);
@@ -139,7 +178,7 @@ function sortVariants(variants = []) {
 
 function inferGarmentGroup(categorySlug = '', categoryName = '', title = '') {
   const s = `${categorySlug} ${categoryName} ${title}`.toLowerCase();
-  if (/(shoe|footwear|sneaker|boot|loafer|sandal|slipper|chappal)/.test(s)) {
+  if (/(shoe|footwear|sneaker|boot|loafer|sandal|slipper|chappal|mojari|jutti|heel|flat|wedge|ballerina|oxford|derby|brogue|clog|flip-?flop|slide|trainer|cleat|running)/.test(s)) {
     return 'footwear';
   }
   if (/(jean|trouser|chino|cargo|short|jogger|track|pant|pajama|bottom|palazzo|legging|skirt|dhoti)/.test(s)) {
@@ -156,12 +195,13 @@ function detectSizeConfiguration({ categorySlug = '', categoryName = '', title =
   const group = inferGarmentGroup(categorySlug, categoryName, title);
 
   if (group === 'footwear') {
+    const isWomen = /\b(women|woman|ladies|girl|heel|flat|wedge|ballerina)\b/.test(s);
     return {
       size_system: 'footwear',
       garment_group: 'footwear',
-      label_prompt: 'Select Shoe Size (UK)',
-      suggested_sizes: ['6', '7', '8', '9', '10', '11'],
-      all_available_sizes: ['5', '6', '7', '8', '9', '10', '11', '12'],
+      label_prompt: 'Select Shoe Size (IND / UK)',
+      suggested_sizes: isWomen ? ['3', '4', '5', '6', '7', '8'] : ['6', '7', '8', '9', '10', '11'],
+      all_available_sizes: ['3', '3.5', '4', '4.5', '5', '5.5', '6', '6.5', '7', '7.5', '8', '8.5', '9', '9.5', '10', '10.5', '11', '11.5', '12'],
       suggested_guide_category: 'footwear',
     };
   }
@@ -208,8 +248,8 @@ function detectSizeConfiguration({ categorySlug = '', categoryName = '', title =
 
 function resolveProductSizeSystem(product = {}, variants = []) {
   const explicit = product.size_system;
-  if (explicit === 'footwear') return 'footwear';
-  const allSingleNumeric = variants.length > 0 && variants.every(v => /^([5-9]|1[0-3])$/.test(String(v.size || '').trim()));
+  if (explicit === 'footwear' || product.product_type === 'footwear') return 'footwear';
+  const allSingleNumeric = variants.length > 0 && variants.every(v => /^([3-9]|1[0-4])(\.5)?$/.test(String(v.size || '').trim()));
   if (allSingleNumeric) return 'footwear';
   const allNumeric = variants.length > 0 && variants.every(v => /^\d{2}$/.test(String(v.size || '').trim()));
   if (allNumeric) return 'numerical_waist';
@@ -567,6 +607,8 @@ async function syncProductVariants(client, product, variantsInput = [], { actorI
     const finalColor = explicitColorCleared ? null : (colorStr || match?.color || null);
     const finalColorId = explicitColorCleared ? null : (colorId || match?.color_id || null);
     const finalColorHex = explicitColorCleared ? null : (colorHex || match?.color_hex || null);
+    const isFootwearProduct = product.size_system === 'footwear' || product.product_type === 'footwear' || /^([3-9]|1[0-4])(\.5)?$/.test(String(sizeStr || '').trim().replace(/^(IND|UK)\s*/i, ''));
+    const fwDims = isFootwearProduct ? resolveFootwearDims(sizeStr, product.gender, raw) : null;
 
     let saved;
     if (match) {
@@ -576,14 +618,21 @@ async function syncProductVariants(client, product, variantsInput = [], { actorI
          SET size=$1, stock=$2, extra_price=$3, sku=$4, barcode=$5, weight_grams=$6,
              is_available=$7, sort_order=$8, measurements=$9::jsonb,
              color=$10, color_id=$11, color_hex=$12, mrp=$13, selling_price=$14, discount_percent=$15,
-             cost_price=$16, low_stock_threshold=$17, material=$18, updated_at=NOW()
-         WHERE id=$19 RETURNING *`,
+             cost_price=$16, low_stock_threshold=$17, material=$18,
+             size_ind=COALESCE($19, size_ind), size_uk=COALESCE($20, size_uk),
+             size_us=COALESCE($21, size_us), size_eu=COALESCE($22, size_eu),
+             size_cm=COALESCE($23, size_cm), is_half_size=COALESCE($24, is_half_size),
+             updated_at=NOW()
+         WHERE id=$25 RETURNING *`,
         [
           sizeStr, stockNum, extraPrice, sku, barcode, weightGrams,
           isAvailable, i + 1, JSON.stringify(measurements),
           finalColor, finalColorId, finalColorHex,
           mrpNum, sellingPriceNum, discountPctNum,
           costPriceNum, lowStockThresh, raw.material || match.material || null,
+          fwDims?.size_ind || null, fwDims?.size_uk || null,
+          fwDims?.size_us || null, fwDims?.size_eu || null,
+          fwDims?.size_cm ?? null, fwDims ? fwDims.is_half_size : null,
           match.id,
         ]
       );
@@ -602,12 +651,16 @@ async function syncProductVariants(client, product, variantsInput = [], { actorI
       const ins = await client.query(
         `INSERT INTO src_product_variants
            (product_id, size, stock, extra_price, sku, barcode, weight_grams, is_available, sort_order, measurements,
-            color, color_id, color_hex, mrp, selling_price, discount_percent, cost_price, low_stock_threshold, material, updated_at)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11,$12,$13,$14,$15,$16,$17,$18,$19,NOW()) RETURNING *`,
+            color, color_id, color_hex, mrp, selling_price, discount_percent, cost_price, low_stock_threshold, material,
+            size_ind, size_uk, size_us, size_eu, size_cm, is_half_size, updated_at)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,NOW()) RETURNING *`,
         [
           product.id, sizeStr, stockNum, extraPrice, sku, barcode, weightGrams, isAvailable, i + 1, JSON.stringify(measurements),
           finalColor, finalColorId, finalColorHex, mrpNum, sellingPriceNum, discountPctNum,
           costPriceNum, lowStockThresh, raw.material || null,
+          fwDims?.size_ind || null, fwDims?.size_uk || null,
+          fwDims?.size_us || null, fwDims?.size_eu || null,
+          fwDims?.size_cm ?? null, fwDims ? fwDims.is_half_size : false,
         ]
       );
       saved = ins.rows[0];

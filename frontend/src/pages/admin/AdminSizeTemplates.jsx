@@ -18,8 +18,16 @@ const inp = {
 const SYSTEM_LABELS = {
   letter: 'Letter Sizes (XS–XXXXL)',
   numerical_waist: 'Numerical Waist (26–46)',
+  footwear: 'Footwear Sizes (IND / UK 3–12)',
   custom: 'Custom / Free Size',
 };
+
+const FOOTWEAR_COLS = [
+  { key: 'size_uk', label: 'UK / IND' },
+  { key: 'size_us', label: 'US' },
+  { key: 'size_eu', label: 'EU' },
+  { key: 'foot_length_cm', label: 'Foot Length (cm)' },
+];
 
 const UPPERWEAR_COLS = [
   { key: 'chest', label: 'Chest' },
@@ -373,9 +381,18 @@ export default function AdminSizeTemplates() {
                 </div>
                 <div>
                   <label style={{ fontSize: 11, fontWeight: 600, color: '#4b5563', display: 'block', marginBottom: 4 }}>Size System</label>
-                  <select value={tplForm.size_system} onChange={e => setTplForm(p => ({ ...p, size_system: e.target.value }))} style={inp}>
+                  <select value={tplForm.size_system} onChange={e => {
+                    const sys = e.target.value;
+                    setTplForm(p => ({
+                      ...p,
+                      size_system: sys,
+                      garment_group: sys === 'footwear' ? 'footwear' : sys === 'numerical_waist' ? 'bottomwear' : p.garment_group,
+                      sizesText: sys === 'footwear' && !editingTpl ? '6, 7, 8, 9, 10, 11' : sys === 'numerical_waist' && !editingTpl ? '28, 30, 32, 34, 36, 38, 40' : p.sizesText,
+                    }));
+                  }} style={inp}>
                     <option value="letter">Letter Sizes (XS–XXXXL)</option>
                     <option value="numerical_waist">Numerical Waist (26–46)</option>
+                    <option value="footwear">Footwear Sizes (IND / UK 3–12)</option>
                     <option value="custom">Custom / Free Size</option>
                   </select>
                 </div>
@@ -384,6 +401,7 @@ export default function AdminSizeTemplates() {
                   <select value={tplForm.garment_group} onChange={e => setTplForm(p => ({ ...p, garment_group: e.target.value }))} style={inp}>
                     <option value="upperwear">Upperwear</option>
                     <option value="bottomwear">Bottomwear</option>
+                    <option value="footwear">Footwear / Shoes</option>
                     <option value="traditional">Traditional Wear</option>
                     <option value="general">General / Free Size</option>
                   </select>
@@ -421,7 +439,7 @@ export default function AdminSizeTemplates() {
                     <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 }}>
                       <div>
                         <h3 style={{ fontSize: 14, fontWeight: 700, color: '#111827', margin: 0 }}>{t.name}</h3>
-                        <span style={{ display: 'inline-block', marginTop: 4, fontSize: 11, fontWeight: 600, padding: '2px 8px', borderRadius: 999, background: t.size_system === 'numerical_waist' ? '#eff6ff' : t.size_system === 'custom' ? '#f3f4f6' : '#fef3c7', color: t.size_system === 'numerical_waist' ? '#1d4ed8' : t.size_system === 'custom' ? '#374151' : '#92400e' }}>
+                        <span style={{ display: 'inline-block', marginTop: 4, fontSize: 11, fontWeight: 600, padding: '2px 8px', borderRadius: 999, background: t.size_system === 'footwear' ? '#0F2A47' : t.size_system === 'numerical_waist' ? '#eff6ff' : t.size_system === 'custom' ? '#f3f4f6' : '#fef3c7', color: t.size_system === 'footwear' ? '#D4B46A' : t.size_system === 'numerical_waist' ? '#1d4ed8' : t.size_system === 'custom' ? '#374151' : '#92400e' }}>
                           {SYSTEM_LABELS[t.size_system] || t.size_system}
                         </span>
                       </div>
@@ -492,14 +510,15 @@ export default function AdminSizeTemplates() {
                       setGuideForm(p => ({
                         ...p,
                         garment_group: grp,
-                        size_system: grp === 'bottomwear' ? 'numerical_waist' : 'letter',
-                        columns: grp === 'bottomwear' ? BOTTOMWEAR_COLS : UPPERWEAR_COLS,
+                        size_system: grp === 'footwear' ? 'footwear' : grp === 'bottomwear' ? 'numerical_waist' : 'letter',
+                        columns: grp === 'footwear' ? FOOTWEAR_COLS : grp === 'bottomwear' ? BOTTOMWEAR_COLS : UPPERWEAR_COLS,
                       }));
                     }}
                     style={inp}
                   >
                     <option value="upperwear">Upperwear (Chest, Shoulder, Length, Sleeve)</option>
                     <option value="bottomwear">Bottomwear (Waist, Hip, Inseam, Outseam, Thigh, Leg Opening)</option>
+                    <option value="footwear">Footwear / Shoes (UK/IND, US, EU, Foot Length cm)</option>
                     <option value="traditional">Traditional Wear</option>
                   </select>
                 </div>

@@ -39,7 +39,7 @@ const detectForCategory = async (req, res) => {
     const [templatesRes, guidesRes] = await Promise.all([
       pool.query(
         `SELECT t.*, t.size_guide_id AS default_guide_id, g.name AS guide_name,
-                COALESCE(g.garment_group, CASE WHEN t.size_system = 'numerical_waist' THEN 'bottomwear' ELSE 'upperwear' END) AS garment_group
+                COALESCE(g.garment_group, CASE WHEN t.size_system = 'numerical_waist' THEN 'bottomwear' WHEN t.size_system = 'footwear' THEN 'footwear' ELSE 'upperwear' END) AS garment_group
          FROM src_size_templates t
          LEFT JOIN src_size_guides g ON g.id = t.size_guide_id
          WHERE t.is_active = TRUE
@@ -91,7 +91,7 @@ const getProductSizing = async (req, res) => {
       size_system,
       garment_group,
       fit_type: product.fit_type || 'Regular Fit',
-      size_label: size_system === 'numerical_waist' ? 'Select Waist Size' : 'Select Size',
+      size_label: size_system === 'footwear' ? 'Select Shoe Size (IND / UK)' : size_system === 'numerical_waist' ? 'Select Waist Size' : 'Select Size',
       variants,
       size_guide,
     });
@@ -148,7 +148,7 @@ const listTemplates = async (_req, res) => {
   try {
     const r = await pool.query(
       `SELECT t.*, t.size_guide_id AS default_guide_id, g.name AS guide_name,
-              COALESCE(g.garment_group, CASE WHEN t.size_system = 'numerical_waist' THEN 'bottomwear' ELSE 'upperwear' END) AS garment_group
+              COALESCE(g.garment_group, CASE WHEN t.size_system = 'numerical_waist' THEN 'bottomwear' WHEN t.size_system = 'footwear' THEN 'footwear' ELSE 'upperwear' END) AS garment_group
        FROM src_size_templates t
        LEFT JOIN src_size_guides g ON g.id = t.size_guide_id
        ORDER BY t.sort_order ASC, t.size_system ASC, t.id ASC`

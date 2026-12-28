@@ -277,7 +277,7 @@ const createProduct = async (req, res) => {
   const {
     title, description, price, discount_percent = 0, category_id, sizes, variants, colours, colors,
     gender = 'men', size_system, size_template_id, size_guide_id, fit_type, custom_size_guide,
-    image_meta, image_urls, display_sections,
+    image_meta, image_urls, display_sections, product_type, footwear_size_system, footwear_size_chart_id,
   } = req.body;
   const parsedUrls = parseJsonField(image_urls, []) || [];
   if (!title || !price) return res.status(400).json({ message: 'Title and price are required' });
@@ -315,18 +315,22 @@ const createProduct = async (req, res) => {
     const resolvedDisplaySections = isAdminRole ? normalizeSections(display_sections) : [];
     const resolvedIsFeatured = resolvedDisplaySections.includes('featured');
     const resolvedIsTrending = resolvedDisplaySections.includes('trending');
+    const resolvedProductType = product_type || (resolvedSizeSystem === 'footwear' ? 'footwear' : 'clothing');
+    const resolvedFwSystem = footwear_size_system || (resolvedProductType === 'footwear' ? 'IND' : null);
+    const resolvedFwChartId = footwear_size_chart_id ? Number(footwear_size_chart_id) : null;
     const productCode = await generateUniqueProductCode(client);
     const result = await client.query(
       `INSERT INTO src_products
          (title, description, price, discount_percent, category_id, seller_id, status, gender,
           product_code, size_system, size_template_id, size_guide_id, fit_type, custom_size_guide,
-          display_sections, is_featured, is_trending)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15::jsonb,$16,$17) RETURNING *`,
+          display_sections, is_featured, is_trending, product_type, footwear_size_system, footwear_size_chart_id)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15::jsonb,$16,$17,$18,$19,$20) RETURNING *`,
       [
         title, description, price, discount_percent, category_id || null, req.user.id, status, gender,
         productCode, resolvedSizeSystem, size_template_id || null, size_guide_id || null, fit_type || 'Regular Fit',
         parsedCustomGuide ? JSON.stringify(parsedCustomGuide) : null,
         JSON.stringify(resolvedDisplaySections), resolvedIsFeatured, resolvedIsTrending,
+        resolvedProductType, resolvedFwSystem, resolvedFwChartId,
       ]
     );
     const product = result.rows[0];
@@ -448,7 +452,18 @@ const updateProduct = async (req, res) => {
     if (effectiveDisc !== undefined && !Number.isNaN(effectiveDisc))   { fields.push(`discount_percent=$${idx++}`); values.push(effectiveDisc); }
     if (category_id !== undefined)       { fields.push(`category_id=$${idx++}`);       values.push(category_id || null); }
     if (gender !== undefined)            { fields.push(`gender=$${idx++}`);            values.push(gender); }
-    if (size_system !== undefined)       { fields.push(`size_system=$${idx++}`);       values.push(size_system || null); }
+    if (size_system !== undefined)       {
+      fields.push(`size_system=$${idx++}`); values.push(size_system || null);
+      if (size_system === 'footwear' && req.body.product_type === undefined) {
+        fields.push(`product_type=$${idx++}`); values.push('footwear');
+        if (req.body.footwear_size_system === undefined) {
+          fields.push(`footwear_size_system=$${idx++}`); values.push('IND');
+        }
+      }
+    }
+    if (req.body.product_type !== undefined)           { fields.push(`product_type=$${idx++}`);           values.push(req.body.product_type || 'clothing'); }
+    if (req.body.footwear_size_system !== undefined)   { fields.push(`footwear_size_system=$${idx++}`);   values.push(req.body.footwear_size_system || null); }
+    if (req.body.footwear_size_chart_id !== undefined) { fields.push(`footwear_size_chart_id=$${idx++}`); values.push(req.body.footwear_size_chart_id ? Number(req.body.footwear_size_chart_id) : null); }
     if (size_template_id !== undefined)  { fields.push(`size_template_id=$${idx++}`);  values.push(size_template_id || null); }
     if (size_guide_id !== undefined)     { fields.push(`size_guide_id=$${idx++}`);     values.push(size_guide_id || null); }
     if (fit_type !== undefined)          { fields.push(`fit_type=$${idx++}`);          values.push(fit_type || 'Regular Fit'); }

@@ -104,7 +104,7 @@ const getFormMetadata = async (req, res) => {
       size_systems: {
         letter: { label: 'Upper Wear (Letter)', sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL', 'XXXXL'] },
         numerical_waist: { label: 'Bottom Wear (Numerical Waist)', sizes: ['26', '28', '30', '32', '34', '36', '38', '40', '42', '44', '46'] },
-        footwear: { label: 'Footwear (UK Sizes)', sizes: ['5', '6', '7', '8', '9', '10', '11', '12'] },
+        footwear: { label: 'Footwear (IND / UK 3–12 + Half Sizes)', sizes: ['3', '4', '5', '6', '7', '8', '9', '10', '11', '12'] },
         custom: { label: 'Custom / Free Size', sizes: ['Free Size', 'One Size'] },
       },
     });
