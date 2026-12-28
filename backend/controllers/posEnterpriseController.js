@@ -1653,15 +1653,16 @@ async function syncReleasesWithGitHub({ force = false } = {}) {
 }
 
 async function queryLatestActiveRelease() {
-  const r = await pool.query(
-    `SELECT * FROM src_app_releases
-     WHERE is_active = TRUE
-       AND rollout_stage != 'disabled'
-       AND COALESCE(release_number, '') NOT LIKE 'SRC-REL-%'
-       AND COALESCE(installer_url, '') NOT ILIKE '%ShriRamClothings%'
-     ORDER BY STRING_TO_ARRAY(REGEXP_REPLACE(COALESCE(version, '0.0.0'), '[^0-9.]', '', 'g'), '.')::int[] DESC NULLS LAST, id DESC
-     LIMIT 1`
-  );
+    const r = await pool.query(
+      `SELECT * FROM src_app_releases
+       WHERE is_active = TRUE
+         AND rollout_stage != 'disabled'
+         AND COALESCE(release_number, '') NOT LIKE 'SRC-REL-%'
+         AND COALESCE(installer_url, '') NOT ILIKE '%ShriRamClothings-POS%'
+         AND (COALESCE(installer_url, '') != '' OR COALESCE(portable_url, '') != '')
+       ORDER BY STRING_TO_ARRAY(REGEXP_REPLACE(COALESCE(version, '0.0.0'), '[^0-9.]', '', 'g'), '.')::int[] DESC NULLS LAST, id DESC
+       LIMIT 1`
+    );
   return r.rows[0] || null;
 }
 
@@ -1727,7 +1728,10 @@ const publishRelease = async (req, res) => {
       rollout_percentage = 100, rollout_stage = 'all', min_supported_version = '1.0.0',
     } = req.body;
 
-    if (!version) return res.status(400).json({ message: 'version is required (e.g. 1.1.0)' });
+    if (!version) return res.status(400).json({ message: 'version is required (e.g. 1.0.19)' });
+    if (!String(installer_url || '').trim() && !String(portable_url || '').trim()) {
+      return res.status(400).json({ message: 'Provide at least one valid installer_url or portable_url (.EXE) before publishing a release.' });
+    }
     const relNum = release_number || await getNextReleaseNumber();
     const r = await pool.query(
       `INSERT INTO src_app_releases

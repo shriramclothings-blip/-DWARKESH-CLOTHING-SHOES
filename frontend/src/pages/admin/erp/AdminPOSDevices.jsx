@@ -183,7 +183,7 @@ export default function AdminPOSDevices({ initialTab = 'devices', initialFilter 
       setDetailData(res.data);
       setDetailTab('specs');
       setRenameVal(d?.device_name || '');
-      setReqUpdateVer(d?.required_update_version || distribution?.releases?.[0]?.version || '1.0.18');
+      setReqUpdateVer(d?.required_update_version || distribution?.releases?.[0]?.version || '1.0.19');
       setAssignForm({
         store_id: d?.store_id ? String(d.store_id) : '',
         counter_id: d?.counter_id ? String(d.counter_id) : '',
@@ -306,7 +306,7 @@ export default function AdminPOSDevices({ initialTab = 'devices', initialFilter 
   const cleanReleases = useMemo(() => (
     (distribution?.releases || []).filter((r) =>
       !/^SRC-REL-/i.test(r.release_number || '') &&
-      !/shri-ram-clothing-2\.0\.1|ShriRamClothings/i.test(r.installer_url || '')
+      !/shri-ram-clothing-2\.0\.1|ShriRamClothings-POS/i.test(r.installer_url || '')
     )
   ), [distribution?.releases]);
 

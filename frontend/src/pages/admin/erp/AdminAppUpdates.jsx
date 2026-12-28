@@ -57,7 +57,7 @@ export default function AdminAppUpdates() {
         const cleanPos = (posRes.value.data?.releases || []).filter((r) =>
           r.is_active !== false &&
           r.rollout_stage !== 'disabled' &&
-          !/shri-ram-clothing-2\.0\.1|ShriRamClothings/i.test(r.installer_url || '') &&
+          !/shri-ram-clothing-2\.0\.1|ShriRamClothings-POS/i.test(r.installer_url || '') &&
           !/^SRC-REL-/i.test(r.release_number || '')
         );
         setPosReleases(cleanPos);
@@ -65,7 +65,7 @@ export default function AdminAppUpdates() {
       if (mobRes.status === 'fulfilled') {
         const cleanMob = (mobRes.value.data?.releases || []).filter((r) =>
           r.is_active !== false &&
-          !/shri-ram-clothing-2\.0\.1|ShriRamClothings/i.test(r.apk_url || '') &&
+          !/shri-ram-clothing-2\.0\.1|ShriRamClothings-POS/i.test(r.apk_url || '') &&
           !/^SRC-MOB-/i.test(r.release_number || '')
         );
         setMobileReleases(cleanMob);
@@ -217,7 +217,7 @@ export default function AdminAppUpdates() {
           </div>
 
           <div style={{ background: '#FAF8F3', border: '1px solid #ECE6D9', borderRadius: 8, padding: 12, fontSize: 12, color: '#3E4C5E', marginBottom: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
-            <div><strong>Source Version:</strong> {latestPos ? `v${latestPos.version}` : 'v1.0.18'}</div>
+            <div><strong>Source Version:</strong> v1.0.19</div>
             <div><strong>Latest Published:</strong> {latestPos ? `v${latestPos.version}` : 'Pending build'}</div>
             <div><strong>Release:</strong> {latestPos?.release_number || '—'}</div>
             <div><strong>Size:</strong> {fmtBytes(latestPos?.file_size_bytes)}</div>
@@ -284,7 +284,7 @@ export default function AdminAppUpdates() {
           </div>
 
           <div style={{ background: '#FAF8F3', border: '1px solid #ECE6D9', borderRadius: 8, padding: 12, fontSize: 12, color: '#3E4C5E', marginBottom: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
-            <div><strong>Source Version:</strong> {latestMob ? `v${latestMob.version_name}+${latestMob.version_code}` : 'v1.0.8+8'}</div>
+            <div><strong>Source Version:</strong> v1.0.9+9</div>
             <div><strong>Latest Published:</strong> {latestMob ? `v${latestMob.version_name}` : 'Pending build'}</div>
             <div><strong>Release:</strong> {latestMob?.release_number || '—'}</div>
             <div><strong>Size:</strong> {fmtBytes(latestMob?.file_size_bytes)}</div>
@@ -352,7 +352,7 @@ export default function AdminAppUpdates() {
             <tbody>
               {[
                 ...posReleases.map((r) => ({ key: `p-${r.id}`, app: 'Desktop POS', ver: `v${r.version}`, rel: r.release_number, size: r.file_size_bytes, date: r.published_at || r.created_at, url: `${BACKEND_BASE}/api/pos-releases/download/${r.id}?type=nsis` })),
-                ...mobileReleases.map((r) => ({ key: `m-${r.id}`, app: 'Android Admin', ver: `v${r.version_name} (#${r.version_code})`, rel: r.release_number, size: r.file_size_bytes, date: r.created_at, url: r.apk_url })),
+                ...mobileReleases.map((r) => ({ key: `m-${r.id}`, app: 'Android Admin', ver: `v${r.version_name} (#${r.version_code})`, rel: r.release_number, size: r.file_size_bytes, date: r.created_at, url: `${BACKEND_BASE}/api/mobile/releases/download/${r.id}` })),
               ].map((row) => (
                 <tr key={row.key} style={{ borderBottom: '1px solid #ECE6D9' }}>
                   <td style={{ padding: '8px 10px', fontWeight: 600, color: '#0F2A47' }}>{row.app}</td>

@@ -1,7 +1,7 @@
 {
   "name": "dwarkesh-clothing-shoes-pos",
   "productName": "Dwarkesh Clothing & Shoes POS",
-  "version": "1.0.17",
+  "version": "1.0.19",
   "description": "Enterprise Retail POS & Store Management Desktop Application for Dwarkesh Clothing & Shoes",
   "author": "Dinesh Global Enterprises Private Limited",
   "main": "electron/main.js",
