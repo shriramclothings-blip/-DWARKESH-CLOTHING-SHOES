@@ -252,12 +252,13 @@ async function buildOutfitsForProduct(sourceProduct, catalog = [], { weights = {
     }
   }
 
-  // 2. Determine ideal outfit templates based on source garment role & real DB inventory
+  // 2. Determine ideal 3-piece outfit templates (Upper Wear + Bottom Wear + Footwear)
   const bottoms = rankedPool.filter(x => x.pick.targetRole === 'bottomwear');
   const shirts = rankedPool.filter(x => x.pick.targetRole === 'shirt_top' || x.pick.targetRole === 'formal_top');
   const tees = rankedPool.filter(x => x.pick.targetRole === 'tee_top');
   const outerwear = rankedPool.filter(x => x.pick.targetRole === 'outerwear');
   const ethnic = rankedPool.filter(x => x.pick.targetRole === 'ethnic_top');
+  const footwear = rankedPool.filter(x => x.pick.targetRole === 'footwear');
 
   const createAutoOutfit = (key, name, occasion, style, extraPicks) => {
     const uniqueExtra = [];
@@ -269,9 +270,21 @@ async function buildOutfitsForProduct(sourceProduct, catalog = [], { weights = {
     }
     if (!uniqueExtra.length) return;
 
+    const slotLabel = (role) => {
+      if (role === 'footwear') return 'Footwear';
+      if (role === 'bottomwear') return 'Bottom Wear';
+      if (role === 'outerwear') return 'Outerwear';
+      if (role === 'ethnic_top') return 'Ethnic Wear';
+      if (role === 'accessory') return 'Accessory';
+      return 'Upper Wear';
+    };
+
     const pieces = [
-      enrichOutfitPiece(sourceProduct, null, 'Selected Piece'),
-      ...uniqueExtra.map(c => enrichOutfitPiece(c.product, c.pick, c.product.category_name || 'Matched Piece')),
+      { ...enrichOutfitPiece(sourceProduct, null, slotLabel(srcRole)), role_slot: srcRole === 'footwear' ? 'footwear' : srcRole === 'bottomwear' ? 'bottom_wear' : 'upper_wear' },
+      ...uniqueExtra.map(c => ({
+        ...enrichOutfitPiece(c.product, c.pick, slotLabel(c.pick.targetRole)),
+        role_slot: c.pick.targetRole === 'footwear' ? 'footwear' : c.pick.targetRole === 'bottomwear' ? 'bottom_wear' : 'upper_wear',
+      })),
     ];
     const sig = pieces.map(p => p.id).sort((a, b) => a - b).join('-');
     if (usedSignatures.has(sig)) return;
@@ -284,81 +297,98 @@ async function buildOutfitsForProduct(sourceProduct, catalog = [], { weights = {
       occasion,
       style,
       is_curated: false,
+      has_footwear: pieces.some(p => p.role_slot === 'footwear'),
       items: pieces,
       pricing: calculateComboPricing(pieces, comboDiscounts),
     });
   };
 
-  if (srcRole === 'shirt_top' || srcRole === 'formal_top') {
-    if (bottoms[0]) {
+  if (srcRole === 'footwear') {
+    // Footwear anchor → recommend Upper Wear + Bottom Wear complete looks
+    const topPick1 = shirts[0] || tees[0] || ethnic[0] || outerwear[0];
+    const topPick2 = tees[0] || shirts[1] || shirts[0] || ethnic[0];
+    if (bottoms[0] || topPick1) {
+      createAutoOutfit('auto-fw-look-1', 'LOOK 01 · Complete Outfit Edit', srcAttrs.occasion, srcAttrs.style, [topPick1, bottoms[0]].filter(Boolean));
+    }
+    if (bottoms[1] || topPick2) {
+      createAutoOutfit('auto-fw-look-2', 'LOOK 02 · Alternate Coordinated Look', 'Smart Casual', 'Smart Casual', [topPick2, bottoms[1] || bottoms[0]].filter(Boolean));
+    }
+    if (outerwear[0] && bottoms[0]) {
+      createAutoOutfit('auto-fw-look-3', 'LOOK 03 · Layered Signature Look', 'Evening & Festive', srcAttrs.style, [outerwear[0], bottoms[0]]);
+    }
+  } else if (srcRole === 'shirt_top' || srcRole === 'formal_top') {
+    if (bottoms[0] || footwear[0]) {
       createAutoOutfit(
         'auto-shirt-classic',
-        srcRole === 'formal_top' ? 'Tailored Formal Ensemble' : 'Smart Casual Edit',
+        srcRole === 'formal_top' ? 'LOOK 01 · Tailored Formal Ensemble' : 'LOOK 01 · Smart Casual Edit',
         srcAttrs.occasion,
         srcAttrs.style,
-        [bottoms[0], outerwear[0] || tees[0] || bottoms[1]]
+        [bottoms[0], footwear[0] || outerwear[0] || tees[0]].filter(Boolean)
       );
     }
-    if (bottoms[1] || bottoms[0]) {
+    if (bottoms[1] || footwear[1] || bottoms[0]) {
       createAutoOutfit(
         'auto-shirt-layered',
-        'Versatile Shirt & Bottom Pairing',
+        'LOOK 02 · Complete Shirt, Bottom & Shoes',
         'Everyday & Evening',
         'Smart Casual',
-        [bottoms[1] || bottoms[0], tees[0] || shirts[0]]
+        [bottoms[1] || bottoms[0], footwear[1] || footwear[0] || tees[0]].filter(Boolean)
       );
+    }
+    if (bottoms[0] && footwear[0] && (outerwear[0] || bottoms[2])) {
+      createAutoOutfit('auto-shirt-3', 'LOOK 03 · Weekend Coordinated Set', 'Weekend & Travel', 'Casual', [bottoms[2] || bottoms[0], footwear[0]]);
     }
   } else if (srcRole === 'tee_top' || srcRole === 'topwear') {
-    if (bottoms[0]) {
+    if (bottoms[0] || footwear[0]) {
       createAutoOutfit(
         'auto-tee-casual',
-        'Everyday Street & Denim Look',
+        'LOOK 01 · Street & Sneakers Look',
         'Weekend & Casual',
         'Casual',
-        [bottoms[0], shirts[0] || outerwear[0] || bottoms[1]]
+        [bottoms[0], footwear[0] || outerwear[0] || shirts[0]].filter(Boolean)
       );
     }
-    if (bottoms[1] || bottoms[0]) {
+    if (bottoms[1] || footwear[1] || bottoms[0]) {
       createAutoOutfit(
         'auto-tee-layered',
-        'Layered Overshirt Combo',
+        'LOOK 02 · Everyday Comfort Combo',
         'Everyday Style',
         'Smart Casual',
-        [bottoms[1] || bottoms[0], shirts[1] || shirts[0] || tees[0]]
+        [bottoms[1] || bottoms[0], footwear[1] || footwear[0] || shirts[0]].filter(Boolean)
       );
     }
   } else if (srcRole === 'bottomwear') {
-    if (shirts[0] || tees[0]) {
+    if (shirts[0] || tees[0] || footwear[0]) {
       createAutoOutfit(
         'auto-bottom-smart',
-        'Sharp Top & Bottom Ensemble',
+        'LOOK 01 · Sharp Top, Bottom & Footwear',
         srcAttrs.occasion,
         'Smart Casual',
-        [shirts[0] || tees[0], tees[0] && shirts[0] ? tees[0] : (outerwear[0] || shirts[1])]
+        [shirts[0] || tees[0], footwear[0] || outerwear[0] || tees[0]].filter(Boolean)
       );
     }
-    if (tees[0]) {
+    if (tees[0] || footwear[1]) {
       createAutoOutfit(
         'auto-bottom-relaxed',
-        'Relaxed Weekend Pairing',
+        'LOOK 02 · Relaxed Weekend Pairing',
         'Weekend & Casual',
         'Casual',
-        [tees[0], shirts[0] || tees[1]]
+        [tees[0] || shirts[1] || shirts[0], footwear[1] || footwear[0]].filter(Boolean)
       );
     }
   } else if (srcRole === 'ethnic_top') {
-    if (bottoms[0] || outerwear[0]) {
+    if (bottoms[0] || footwear[0] || outerwear[0]) {
       createAutoOutfit(
         'auto-ethnic',
-        'Festive & Traditional Look',
+        'LOOK 01 · Festive & Traditional Look',
         'Festive & Traditional',
         'Traditional',
-        [bottoms[0] || rankedPool[0], outerwear[0] || ethnic[0]]
+        [bottoms[0] || outerwear[0], footwear[0] || ethnic[0]].filter(Boolean)
       );
     }
   } else {
     if (rankedPool.length >= 2) {
-      createAutoOutfit('auto-complete', 'Complete Styled Look', srcAttrs.occasion, srcAttrs.style, [rankedPool[0], rankedPool[1]]);
+      createAutoOutfit('auto-complete', 'LOOK 01 · Complete Styled Look', srcAttrs.occasion, srcAttrs.style, [rankedPool[0], footwear[0] || rankedPool[1]]);
     }
   }
 

@@ -9,6 +9,7 @@ import ProductCard from '../components/ProductCard';
 import ShareProductButton from '../components/ShareProductButton';
 import CompleteYourLook from '../components/CompleteYourLook';
 import RecommendationSections from '../components/RecommendationSections';
+import FootwearSizeGuideModal from '../components/FootwearSizeGuideModal';
 import { getGuestSessionId, trackFashionEvent } from '../utils/sessionTracking';
 
 const FIT_OPTIONS = ['Slim Fit', 'Regular Fit', 'Relaxed Fit', 'Oversized Fit'];
@@ -826,7 +827,11 @@ export default function ProductDetail() {
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                     <p style={{ fontSize: 13, fontWeight: 700, color: '#111827', textTransform: 'uppercase', letterSpacing: '0.05em', margin: 0 }}>
-                      {product.size_system === 'numerical_waist' ? 'Select Waist Size' : 'Select Size'}
+                      {product.size_system === 'footwear' || product.product_type === 'footwear'
+                        ? 'Select Footwear Size (IND / UK / US / EU)'
+                        : product.size_system === 'numerical_waist'
+                          ? 'Select Waist Size'
+                          : 'Select Size'}
                     </p>
                     {selectedVariant ? (
                       <span style={{ fontSize: 11.5, color: (selectedVariant.is_available !== false && selectedVariant.stock > 0) ? '#15803d' : '#b91c1c', fontWeight: 600 }}>
@@ -851,8 +856,8 @@ export default function ProductDetail() {
                       <Sparkles size={12} color="#c9a96e" /> Find Your Size
                     </button>
                     <button type="button" onClick={() => setSizeGuideOpen(true)}
-                      style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, fontWeight: 600, color: '#c9a96e', background: 'none', border: 'none', cursor: 'pointer', padding: 0, textDecoration: 'underline', textUnderlineOffset: 3 }}>
-                      <Ruler size={13} /> Size Guide
+                      style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, fontWeight: 600, color: '#8E6E2F', background: 'none', border: 'none', cursor: 'pointer', padding: 0, textDecoration: 'underline', textUnderlineOffset: 3 }}>
+                      <Ruler size={13} /> {product.size_system === 'footwear' || product.product_type === 'footwear' ? 'Find Your Footwear Size' : 'Size Guide'}
                     </button>
                   </div>
                 </div>
@@ -903,7 +908,16 @@ export default function ProductDetail() {
                           lineHeight: 1.1,
                         }}
                       >
-                        <span>{size}</span>
+                        <span>
+                          {(product.size_system === 'footwear' || product.product_type === 'footwear') && currentVar?.size_uk
+                            ? `UK ${currentVar.size_uk}${currentVar.size_eu ? ` / EU ${currentVar.size_eu}` : ''}`
+                            : size}
+                        </span>
+                        {(product.size_system === 'footwear' || product.product_type === 'footwear') && currentVar?.size_us && (
+                          <span style={{ fontSize: 8.5, fontWeight: 600, opacity: 0.78, marginTop: 2 }}>
+                            US {currentVar.size_us}{currentVar.size_cm ? ` · ${Number(currentVar.size_cm)}cm` : ''}
+                          </span>
+                        )}
                         {availInOtherColour && (
                           <span style={{ fontSize: 8.5, fontWeight: 700, color: '#b45309', marginTop: 2 }}>
                             {otherAvailVars.length === 1 ? otherFirst.color : `${otherAvailVars.length} cols`}
@@ -1030,7 +1044,23 @@ export default function ProductDetail() {
 
       </div>
 
-      {sizeGuideOpen && <SizeGuideModal product={product} onClose={() => setSizeGuideOpen(false)} />}
+      {sizeGuideOpen && (
+        (product.size_system === 'footwear' || product.product_type === 'footwear') ? (
+          <FootwearSizeGuideModal
+            open={sizeGuideOpen}
+            productId={product.id}
+            gender={product.gender}
+            user={user}
+            onSelectSize={(szInd) => {
+              const found = (displayedVariants || []).find(v => String(v.size_ind || v.size) === String(szInd) && Number(v.stock) > 0);
+              if (found) setSelectedVariant(found);
+            }}
+            onClose={() => setSizeGuideOpen(false)}
+          />
+        ) : (
+          <SizeGuideModal product={product} onClose={() => setSizeGuideOpen(false)} />
+        )
+      )}
       {findSizeOpen && (
         <FindYourSizeModal
           product={product}

@@ -446,7 +446,9 @@ const lookupByCode = async (req, res) => {
 
     const vRes = await pool.query(
       `SELECT v.*, p.title, p.price, p.mrp AS prod_mrp, p.discount_percent, p.product_code,
-              p.primary_colour, p.hex_colour, p.gender, p.size_system, c.name AS category_name,
+              p.primary_colour, p.hex_colour, p.gender, p.size_system,
+              p.product_type, p.department, p.footwear_size_system,
+              c.name AS category_name, c.slug AS category_slug,
               COALESCE(
                 (SELECT img.image_url FROM src_product_images img
                  WHERE img.product_id = p.id
@@ -479,6 +481,13 @@ const lookupByCode = async (req, res) => {
         id: row.id,
         product_id: row.product_id,
         size: row.size,
+        size_ind: row.size_ind || null,
+        size_uk: row.size_uk || null,
+        size_us: row.size_us || null,
+        size_eu: row.size_eu || null,
+        size_cm: row.size_cm != null ? Number(row.size_cm) : null,
+        manufacturer_size: row.manufacturer_size || null,
+        is_half_size: Boolean(row.is_half_size),
         color: row.color || row.primary_colour || null,
         color_id: row.color_id || null,
         color_hex: row.color_hex || row.hex_colour || null,
@@ -497,6 +506,10 @@ const lookupByCode = async (req, res) => {
         product_code: row.product_code,
         title: row.title,
         category_name: row.category_name,
+        category_slug: row.category_slug || null,
+        product_type: row.product_type || (row.size_system === 'footwear' ? 'footwear' : 'clothing'),
+        department: row.department || (row.size_system === 'footwear' ? 'footwear' : 'clothing'),
+        footwear_size_system: row.footwear_size_system || null,
         primary_colour: row.color || row.primary_colour,
         hex_colour: row.color_hex || row.hex_colour || null,
         primary_image: row.primary_image,

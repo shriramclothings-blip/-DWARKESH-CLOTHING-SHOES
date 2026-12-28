@@ -14,6 +14,7 @@ import ChatBot from './components/ChatBotDark';
 import { validateProductionConfig } from './config/apiConfig';
 
 const Home          = lazy(() => import('./pages/Home'));
+const FootwearHome  = lazy(() => import('./pages/FootwearHome'));
 const Shop          = lazy(() => import('./pages/Shop'));
 const ProductDetail = lazy(() => import('./pages/ProductDetail'));
 const Login         = lazy(() => import('./pages/Login'));
@@ -211,6 +212,7 @@ export default function App() {
               <Layout>
                 <Routes>
                   <Route path="/" element={<Home />} />
+                  <Route path="/footwear" element={<FootwearHome />} />
                   <Route path="/shop" element={<Shop />} />
                   <Route path="/product/:id" element={<ProductDetail />} />
                   <Route path="/login" element={<Login />} />

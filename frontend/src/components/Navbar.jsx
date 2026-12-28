@@ -385,9 +385,11 @@ export default function Navbar() {
               </Link>
             ))}
 
-            {womenEnabled && <Link to="/shop?gender=women&category=kurtis" style={navLinkStyle(isKurtiActive)}>Kurti &amp; Kurta</Link>}
+            <Link to="/shop" style={navLinkStyle(pathname === '/shop' && !search.includes('gender=') && !search.includes('featured=') && !search.includes('sort=popular'))}>Clothing</Link>
+            <Link to="/footwear" style={{ ...navLinkStyle(pathname === '/footwear'), color: pathname === '/footwear' ? '#0F2A47' : '#8E6E2F', fontWeight: 700 }}>Footwear</Link>
+            <Link to="/shop?featured=true" style={navLinkStyle(pathname === '/shop' && search.includes('featured=true'))}>New Arrivals</Link>
+            <Link to="/shop?sort=trending" style={navLinkStyle(pathname === '/shop' && search.includes('sort=trending'))}>Collections</Link>
             <Link to="/shop?sort=popular" style={navLinkStyle(isOffersActive)}>Offers</Link>
-            <Link to="/contact" style={navLinkStyle(isAboutActive)}>About</Link>
           </div>
 
           {/* Right: Inline Search Input (Desktop) + User / Wishlist / Cart Icons */}

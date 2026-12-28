@@ -6,20 +6,32 @@
 
 const { pool } = require('../config/db');
 
+function inferFootwearSubrole(text = '') {
+  const s = String(text || '').toLowerCase();
+  if (/(mojari|jutti|ethnic|wedding|kolhapuri|sherwani)/.test(s)) return 'ethnic_footwear';
+  if (/(heel|stiletto|wedge|ballerina|block-heel|kitten)/.test(s)) return 'heel_footwear';
+  if (/(running|sport|gym|cricket|football|basketball|cycling|trek|hik|walking|training)/.test(s)) return 'sports_footwear';
+  if (/(formal|oxford|derby|brogue|work-shoe|safety-shoe)/.test(s)) return 'formal_footwear';
+  return 'casual_footwear';
+}
+
 function inferGarmentRole(categorySlug = '', title = '', style = '') {
   const s = `${categorySlug} ${title}`.toLowerCase();
   const st = String(style || '').toLowerCase();
 
+  if (/(footwear|shoe|sneaker|boot|loafer|sandal|slipper|chappal|heel|wedge|ballerina|mojari|jutti|clog|slide|flip-flop|oxford|derby|brogue)/.test(s)) {
+    return 'footwear';
+  }
   if (/(blazer|jacket|bomber|suit|tuxedo|nehru|sweater|cardigan|hoodie|sweatshirt)/.test(s)) {
     return 'outerwear';
   }
-  if (/(jean|trouser|chino|cargo|jogger|track|pant|pajama|bottom|short|dhoti|legging|skirt|palazzo)/.test(s)) {
+  if (/(jean|trouser|chino|cargo|jogger|track|pant|pajama|bottom|short|dhoti|legging|skirt|palazzo|sharara|gharara)/.test(s)) {
     return 'bottomwear';
   }
-  if (/(kurta|kurti|sherwani|pathani|anarkali|salwar|saree|lehenga|ethnic|tunic)/.test(s) || st === 'traditional') {
+  if (/(kurta|kurti|sherwani|pathani|anarkali|salwar|saree|lehenga|ethnic|tunic|dress)/.test(s) || st === 'traditional') {
     return 'ethnic_top';
   }
-  if (/(footwear|shoe|sneaker|loafer|watch|belt|accessor|handbag|wallet|scarf|dupatta)/.test(s)) {
+  if (/(watch|belt|accessor|handbag|wallet|scarf|dupatta)/.test(s)) {
     return 'accessory';
   }
   if (/\bformal shirt/.test(s) || (/\bshirts?\b/.test(s) && !/\b(t-shirts?|t shirts?|tees?)\b/.test(s) && st === 'formal')) {
@@ -35,31 +47,59 @@ function inferGarmentRole(categorySlug = '', title = '', style = '') {
 }
 
 const ROLE_COMPLEMENT_MAP = {
-  shirt_top:  { bottomwear: 98, outerwear: 88, tee_top: 84, formal_top: 76, shirt_top: 72, accessory: 75, ethnic_top: 40 },
-  formal_top: { bottomwear: 98, outerwear: 94, formal_top: 78, shirt_top: 72, accessory: 80, tee_top: 45, ethnic_top: 42 },
-  tee_top:    { bottomwear: 98, outerwear: 88, shirt_top: 85, tee_top: 76, accessory: 74, formal_top: 50, ethnic_top: 35 },
-  topwear:    { bottomwear: 96, outerwear: 86, tee_top: 80, shirt_top: 80, accessory: 74, ethnic_top: 42 },
-  bottomwear: { shirt_top: 98, tee_top: 97, formal_top: 90, outerwear: 88, ethnic_top: 84, topwear: 92, accessory: 76, bottomwear: 58 },
-  outerwear:  { shirt_top: 96, tee_top: 94, formal_top: 94, bottomwear: 92, ethnic_top: 82, accessory: 72, outerwear: 55 },
-  ethnic_top: { bottomwear: 96, outerwear: 92, ethnic_top: 82, accessory: 80, shirt_top: 45, tee_top: 30 },
-  accessory:  { shirt_top: 86, formal_top: 86, bottomwear: 84, tee_top: 80, ethnic_top: 82, outerwear: 80, accessory: 60 },
+  shirt_top:  { bottomwear: 98, footwear: 96, outerwear: 88, tee_top: 84, formal_top: 76, shirt_top: 72, accessory: 75, ethnic_top: 40 },
+  formal_top: { bottomwear: 98, footwear: 97, outerwear: 94, formal_top: 78, shirt_top: 72, accessory: 80, tee_top: 45, ethnic_top: 42 },
+  tee_top:    { bottomwear: 98, footwear: 96, outerwear: 88, shirt_top: 85, tee_top: 76, accessory: 74, formal_top: 50, ethnic_top: 35 },
+  topwear:    { bottomwear: 96, footwear: 95, outerwear: 86, tee_top: 80, shirt_top: 80, accessory: 74, ethnic_top: 42 },
+  bottomwear: { shirt_top: 98, tee_top: 97, footwear: 97, formal_top: 90, outerwear: 88, ethnic_top: 84, topwear: 92, accessory: 76, bottomwear: 58 },
+  outerwear:  { shirt_top: 96, tee_top: 94, footwear: 94, formal_top: 94, bottomwear: 92, ethnic_top: 82, accessory: 72, outerwear: 55 },
+  ethnic_top: { bottomwear: 96, footwear: 96, outerwear: 92, ethnic_top: 82, accessory: 80, shirt_top: 45, tee_top: 30 },
+  footwear:   { bottomwear: 98, shirt_top: 96, tee_top: 95, formal_top: 95, ethnic_top: 92, outerwear: 88, topwear: 94, accessory: 72, footwear: 48 },
+  accessory:  { shirt_top: 86, formal_top: 86, bottomwear: 84, footwear: 84, tee_top: 80, ethnic_top: 82, outerwear: 80, accessory: 60 },
 };
 
 function getCategoryCompatibilityScore(srcProduct, tgtProduct) {
-  const srcRole = inferGarmentRole(srcProduct.category_slug || srcProduct.cat_slug, srcProduct.title, srcProduct.style);
-  const tgtRole = inferGarmentRole(tgtProduct.category_slug || tgtProduct.cat_slug, tgtProduct.title, tgtProduct.style);
+  const srcSlug = String(srcProduct.category_slug || srcProduct.cat_slug || '').toLowerCase();
+  const tgtSlug = String(tgtProduct.category_slug || tgtProduct.cat_slug || '').toLowerCase();
+  const srcText = `${srcSlug} ${srcProduct.title || ''} ${srcProduct.style || ''} ${srcProduct.occasion || ''}`.toLowerCase();
+  const tgtText = `${tgtSlug} ${tgtProduct.title || ''} ${tgtProduct.style || ''} ${tgtProduct.occasion || ''}`.toLowerCase();
+
+  const srcRole = inferGarmentRole(srcSlug, srcProduct.title, srcProduct.style);
+  const tgtRole = inferGarmentRole(tgtSlug, tgtProduct.title, tgtProduct.style);
 
   let score = ROLE_COMPLEMENT_MAP[srcRole]?.[tgtRole] ?? 65;
 
-  // Fine-grained category synergy boosts
-  const srcSlug = String(srcProduct.category_slug || srcProduct.cat_slug || '').toLowerCase();
-  const tgtSlug = String(tgtProduct.category_slug || tgtProduct.cat_slug || '').toLowerCase();
-  const tgtText = `${tgtSlug} ${tgtProduct.title || ''}`.toLowerCase();
-
+  // Clothing ↔ Clothing synergies
   if (srcRole === 'shirt_top' && (tgtSlug === 'jeans' || tgtSlug.includes('chino') || tgtSlug.includes('trouser'))) score = 98;
   if (srcRole === 'formal_top' && (tgtSlug.includes('formal-trouser') || tgtSlug.includes('trouser') || tgtSlug.includes('blazer'))) score = 99;
   if (srcRole === 'tee_top' && (tgtSlug === 'jeans' || tgtSlug.includes('cargo') || tgtText.includes('track') || tgtSlug.includes('jogger'))) score = 98;
   if (srcRole === 'ethnic_top' && (tgtSlug.includes('pajama') || tgtSlug.includes('nehru') || tgtSlug.includes('trouser') || tgtSlug.includes('ethnic'))) score = 97;
+
+  // Bidirectional Clothing ↔ Footwear intelligence
+  if (srcRole === 'footwear' || tgtRole === 'footwear') {
+    const fwText = srcRole === 'footwear' ? srcText : tgtText;
+    const clText = srcRole === 'footwear' ? tgtText : srcText;
+    const clRole = srcRole === 'footwear' ? tgtRole : srcRole;
+    const fwSub = inferFootwearSubrole(fwText);
+
+    if (fwSub === 'formal_footwear') {
+      if (clRole === 'formal_top' || /formal|trouser|blazer|suit|shirt/.test(clText)) score = 99;
+      else if (/jogger|track|short|active|hoodie/.test(clText)) score = 30;
+    } else if (fwSub === 'sports_footwear') {
+      if (/active|jogger|track|short|t-shirt|hoodie|sweatshirt|gym|sport/.test(clText)) score = 99;
+      else if (/formal|blazer|suit|kurta|sherwani|anarkali/.test(clText)) score = 25;
+    } else if (fwSub === 'ethnic_footwear') {
+      if (clRole === 'ethnic_top' || /kurta|kurti|sherwani|anarkali|salwar|sharara|gharara|ethnic|nehru|pajama|dhoti|dupatta/.test(clText)) score = 99;
+      else if (/track|jogger|short|active|gym/.test(clText)) score = 20;
+    } else if (fwSub === 'heel_footwear') {
+      if (/dress|kurti|anarkali|saree|lehenga|skirt|palazzo|top|party|evening/.test(clText)) score = 98;
+      else if (/track|jogger|active|gym/.test(clText)) score = 25;
+    } else {
+      // casual_footwear / sneakers / loafers
+      if (/jean|chino|cargo|t-shirt|shirt|polo|hoodie|jacket|casual|co-ord/.test(clText)) score = 97;
+      else if (/sherwani|lehenga/.test(clText)) score = 35;
+    }
+  }
 
   return { score, sourceRole: srcRole, targetRole: tgtRole };
 }

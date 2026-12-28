@@ -196,6 +196,7 @@ app.use('/api/erp', sanitize);
 app.use('/api/diagnostic', require('./routes/diagnostic'));  // Diagnostic endpoints
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/products', require('./routes/products'));
+app.use('/api/footwear', require('./routes/footwear'));
 app.use('/api/sizes', require('./routes/sizes'));
 app.use('/api/recommendations', require('./routes/recommendations'));
 app.use('/api/cart', require('./routes/cart'));

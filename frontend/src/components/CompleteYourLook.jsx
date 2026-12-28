@@ -343,7 +343,8 @@ export default function CompleteYourLook({
                 {/* Card Details */}
                 <div style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
                   <div>
-                    <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#8c6d46', marginBottom: 3 }}>
+                    <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: item.role_slot === 'footwear' ? '#0F2A47' : '#8c6d46', marginBottom: 3 }}>
+                      {item.role_slot === 'footwear' ? 'FOOTWEAR · ' : item.role_slot === 'bottom_wear' ? 'BOTTOM WEAR · ' : item.role_slot === 'upper_wear' ? 'UPPER WEAR · ' : ''}
                       {item.category_name || item.role_label}
                     </p>
                     <Link
@@ -414,7 +415,7 @@ export default function CompleteYourLook({
                         const disabled = v.is_available === false || Number(v.stock) < 1;
                         return (
                           <option key={v.id} value={v.id} disabled={disabled}>
-                            {v.size} {v.is_available === false ? '(Unavailable)' : Number(v.stock) < 1 ? '(Out of Stock)' : ''}
+                            {v.size_uk ? `UK ${v.size_uk}${v.size_eu ? ` / EU ${v.size_eu}` : ''}` : v.size} {v.is_available === false ? '(Unavailable)' : Number(v.stock) < 1 ? '(Out of Stock)' : ''}
                           </option>
                         );
                       })}
