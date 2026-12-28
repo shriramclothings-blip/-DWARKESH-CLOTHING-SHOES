@@ -191,12 +191,18 @@ export default function AdminProducts() {
   useEffect(() => { fetchProducts(); }, [fetchProducts]);
   useEffect(() => { setPage(1); }, [search, genderFilter, statusFilter, flagFilter]);
   useEffect(() => {
-    api.get('/products/categories').then(r => setCategories(r.data)).catch(() => {});
-    api.get('/sizes/admin/templates').then(r => setSizeTemplates(r.data || [])).catch(() => {});
-    api.get('/sizes/admin/guides').then(r => setSizeGuides(r.data || [])).catch(() => {});
+    api.get('/products/categories').then(r => setCategories(Array.isArray(r.data) ? r.data : [])).catch(() => {});
+    api.get('/sizes/admin/templates').then(r => setSizeTemplates(Array.isArray(r.data) ? r.data : [])).catch(() => {});
+    api.get('/sizes/admin/guides').then(r => setSizeGuides(Array.isArray(r.data) ? r.data : [])).catch(() => {});
     api.get('/sizes/colours').then(r => { if (Array.isArray(r.data) && r.data.length) setColourPalette(r.data); }).catch(() => {});
-    api.get('/products/section-options').then(r => { if (Array.isArray(r.data) && r.data.length) setSectionOptions(r.data); }).catch(() => {});
-    api.get('/footwear/size-charts').then(r => { setFootwearCharts(r.data?.charts || r.data || []); }).catch(() => {});
+    api.get('/products/section-options').then(r => {
+      const list = Array.isArray(r.data?.sections) ? r.data.sections : (Array.isArray(r.data) ? r.data : []);
+      if (list.length) setSectionOptions(list);
+    }).catch(() => {});
+    api.get('/footwear/size-charts').then(r => {
+      const list = Array.isArray(r.data?.size_charts) ? r.data.size_charts : (Array.isArray(r.data?.charts) ? r.data.charts : (Array.isArray(r.data) ? r.data : []));
+      setFootwearCharts(list);
+    }).catch(() => {});
   }, []);
 
   const toggleSelect = (id) => {
@@ -1731,7 +1737,7 @@ export default function AdminProducts() {
                       style={{ ...inp, padding: '7px 10px', fontSize: 12 }}
                     >
                       <option value="">Auto-match by Gender & Category</option>
-                      {footwearCharts.map(ch => (
+                      {(Array.isArray(footwearCharts) ? footwearCharts : []).map(ch => (
                         <option key={ch.id} value={ch.id}>{ch.name}{ch.gender ? ` (${ch.gender})` : ''}</option>
                       ))}
                     </select>
