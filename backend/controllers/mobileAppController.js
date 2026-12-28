@@ -2201,20 +2201,23 @@ const syncMobileReleasesWithGitHub = async () => {
     const codeMatch = tag.match(/(\d+)$/);
     const vCode = codeMatch ? parseInt(codeMatch[1], 10) : 1;
     const relNo = `DWK-MOB-${String(vCode).padStart(4, '0')}`;
+    const shaMatch = String(r.body || '').match(/SHA-256:\s*`?([0-9a-f]{64})`?/i);
+    const sha256Checksum = shaMatch ? shaMatch[1].toLowerCase() : null;
     const up = await pool.query(
       `INSERT INTO src_mobile_app_releases
-         (version_name, version_code, release_number, github_tag, apk_url, file_size_bytes, release_notes, is_mandatory, is_active)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, FALSE, TRUE)
+         (version_name, version_code, release_number, github_tag, apk_url, sha256_checksum, file_size_bytes, release_notes, is_mandatory, is_active)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, FALSE, TRUE)
        ON CONFLICT (release_number) DO UPDATE
          SET version_name = EXCLUDED.version_name,
              version_code = EXCLUDED.version_code,
              github_tag = EXCLUDED.github_tag,
              apk_url = EXCLUDED.apk_url,
+             sha256_checksum = COALESCE(EXCLUDED.sha256_checksum, src_mobile_app_releases.sha256_checksum),
              file_size_bytes = EXCLUDED.file_size_bytes,
              release_notes = COALESCE(NULLIF(EXCLUDED.release_notes, ''), src_mobile_app_releases.release_notes),
              is_active = TRUE
        RETURNING *`,
-      [vName, vCode, relNo, tag, apkAsset.browser_download_url, Number(apkAsset.size || 0), r.body || `Dwarkesh Clothing & Shoes Admin APK v${vName}`]
+      [vName, vCode, relNo, tag, apkAsset.browser_download_url, sha256Checksum, Number(apkAsset.size || 0), r.body || `Dwarkesh Clothing & Shoes Admin APK v${vName}`]
     );
     synced.push(up.rows[0]);
   }

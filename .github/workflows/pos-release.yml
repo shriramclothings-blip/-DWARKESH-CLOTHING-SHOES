@@ -100,9 +100,15 @@ jobs:
 
       - name: Register new release on Dwarkesh Clothing & Shoes Website Backend
         shell: pwsh
+        env:
+          RAW_NOTES: ${{ github.event.inputs.release_notes || github.event.head_commit.message || 'Automated POS release' }}
+          BACKEND_URL_VAR: ${{ vars.BACKEND_URL }}
+          WEBHOOK_SECRET: ${{ secrets.POS_RELEASE_WEBHOOK_SECRET }}
         run: |
           $repo = "${{ github.repository }}"
           $baseDl = "https://github.com/$repo/releases/download/$($env:TAG)"
+          $notes = ($env:RAW_NOTES -replace '\r?\n', ' ').Trim()
+          if (-not $notes) { $notes = "Automated Dwarkesh Clothing & Shoes POS release v$($env:VERSION)" }
           $payload = @{
             version = $env:VERSION
             release_number = $env:RELEASE_NUMBER
@@ -113,13 +119,13 @@ jobs:
             yml_url = "$baseDl/latest.yml"
             sha512_checksum = $env:SHA512
             file_size_bytes = [long]$env:FILE_SIZE
-            release_notes = "${{ github.event.inputs.release_notes || github.event.head_commit.message || 'Automated POS release' }}"
+            release_notes = $notes
             rollout_stage = "all"
           } | ConvertTo-Json
-          $backendUrl = if ("${{ vars.BACKEND_URL }}" -ne "") { "${{ vars.BACKEND_URL }}" } else { "https://dwarkesh-clothing-shoes.onrender.com" }
+          $backendUrl = if ($env:BACKEND_URL_VAR) { $env:BACKEND_URL_VAR } else { "https://dwarkesh-clothing-shoes.onrender.com" }
           $headers = @{ "Content-Type" = "application/json" }
-          if ("${{ secrets.POS_RELEASE_WEBHOOK_SECRET }}" -ne "") {
-            $headers["X-POS-Release-Secret"] = "${{ secrets.POS_RELEASE_WEBHOOK_SECRET }}"
+          if ($env:WEBHOOK_SECRET) {
+            $headers["X-POS-Release-Secret"] = $env:WEBHOOK_SECRET
           }
           try {
             Invoke-RestMethod -Uri "$backendUrl/api/pos-releases/ci-publish" -Method Post -Headers $headers -Body $payload -TimeoutSec 30

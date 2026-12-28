@@ -54,7 +54,37 @@ jobs:
             echo "FIREBASE_GOOGLE_SERVICES_JSON not set yet; building without google-services.json"
           fi
 
-      - name: Restore Release Keystore from Secret (or generate fallback signing key)
+      - name: Compute monotonic Android version name & code
+        id: meta
+        run: |
+          PUB_VER=$(grep -E '^version:' pubspec.yaml | head -n1 | awk '{print $2}')
+          PUB_NAME=$(echo "$PUB_VER" | cut -d'+' -f1)
+          PUB_CODE=$(echo "$PUB_VER" | cut -d'+' -f2)
+          PUB_CODE=${PUB_CODE:-1}
+          RUN_NUM=${{ github.run_number }}
+          if [ "$RUN_NUM" -ge "$PUB_CODE" ]; then
+            V_CODE="$RUN_NUM"
+            V_NAME="1.0.$RUN_NUM"
+          else
+            V_CODE="$PUB_CODE"
+            V_NAME="$PUB_NAME"
+          fi
+          REL_NUM=$(printf "DWK-MOB-%04d" "$V_CODE")
+          echo "VERSION_NAME=$V_NAME" >> "$GITHUB_ENV"
+          echo "VERSION_CODE=$V_CODE" >> "$GITHUB_ENV"
+          echo "RELEASE_NUMBER=$REL_NUM" >> "$GITHUB_ENV"
+          echo "TAG=mobile-v$V_NAME" >> "$GITHUB_ENV"
+          echo "APK_NAME=DwarkeshClothing-Admin-v$V_NAME.apk" >> "$GITHUB_ENV"
+          echo "Building Android Admin v$V_NAME (code=$V_CODE, rel=$REL_NUM)"
+
+      - name: Cache persistent CI signing keystore (prevents signature mismatch updates)
+        if: env.USE_SECRET_KEYSTORE != 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.dwarkesh-ci-keystore
+          key: dwarkesh-android-ci-keystore-v1
+
+      - name: Restore Release Keystore from Secret (or reuse persistent CI signing key)
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           STORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -67,18 +97,24 @@ jobs:
               "$RUNNER_TEMP/dwarkesh-release.jks" "$STORE_PASS" "$KEY_ALIAS" "$KEY_PASS" > android/key.properties
             echo "REQUIRE_RELEASE_SIGNING=true" >> "$GITHUB_ENV"
             echo "HAS_KEYSTORE=true" >> "$GITHUB_ENV"
-            echo "Configured permanent release signing keystore."
+            echo "Configured permanent production release signing keystore from GitHub Secret."
           else
-            echo "ANDROID_KEYSTORE_BASE64 not set — generating CI signing keystore so APK still compiles & installs."
-            keytool -genkeypair -v \
-              -keystore "$RUNNER_TEMP/dwarkesh-ci.jks" \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -alias dwarkesh_ci \
-              -storepass dwarkesh_ci_pass \
-              -keypass dwarkesh_ci_pass \
-              -dname "CN=Dwarkesh Clothing and Shoes, O=Dinesh Global Enterprises Pvt Ltd, C=IN"
+            mkdir -p "$HOME/.dwarkesh-ci-keystore"
+            CI_KS="$HOME/.dwarkesh-ci-keystore/dwarkesh-ci.jks"
+            if [ ! -f "$CI_KS" ]; then
+              echo "Generating persistent CI signing keystore (cached across future runs)..."
+              keytool -genkeypair -v \
+                -keystore "$CI_KS" \
+                -keyalg RSA -keysize 2048 -validity 10000 \
+                -alias dwarkesh_ci \
+                -storepass dwarkesh_ci_pass \
+                -keypass dwarkesh_ci_pass \
+                -dname "CN=Dwarkesh Clothing and Shoes, O=Dinesh Global Enterprises Pvt Ltd, C=IN"
+            else
+              echo "Reusing cached persistent CI signing keystore — updates will install smoothly in-place!"
+            fi
             printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
-              "$RUNNER_TEMP/dwarkesh-ci.jks" "dwarkesh_ci_pass" "dwarkesh_ci" "dwarkesh_ci_pass" > android/key.properties
+              "$CI_KS" "dwarkesh_ci_pass" "dwarkesh_ci" "dwarkesh_ci_pass" > android/key.properties
             echo "HAS_KEYSTORE=false" >> "$GITHUB_ENV"
           fi
 
@@ -88,7 +124,7 @@ jobs:
           flutter test
 
       - name: Build Signed Release APK
-        run: flutter build apk --release --build-name=1.0.${{ github.run_number }} --build-number=${{ github.run_number }}
+        run: flutter build apk --release --build-name=${{ env.VERSION_NAME }} --build-number=${{ env.VERSION_CODE }}
 
       - name: Verify APK signature (apksigner)
         run: |
@@ -97,33 +133,32 @@ jobs:
 
       - name: Copy versioned APK & compute SHA-256
         run: |
-          APK_NAME="DwarkeshClothing-Admin-v1.0.${{ github.run_number }}.apk"
-          cp build/app/outputs/flutter-apk/app-release.apk "build/app/outputs/flutter-apk/$APK_NAME"
-          SHA256=$(sha256sum "build/app/outputs/flutter-apk/$APK_NAME" | awk '{print $1}')
-          SIZE=$(stat -c%s "build/app/outputs/flutter-apk/$APK_NAME")
-          echo "APK_NAME=$APK_NAME" >> "$GITHUB_ENV"
+          cp build/app/outputs/flutter-apk/app-release.apk "build/app/outputs/flutter-apk/${{ env.APK_NAME }}"
+          SHA256=$(sha256sum "build/app/outputs/flutter-apk/${{ env.APK_NAME }}" | awk '{print $1}')
+          SIZE=$(stat -c%s "build/app/outputs/flutter-apk/${{ env.APK_NAME }}")
           echo "APK_SHA256=$SHA256" >> "$GITHUB_ENV"
           echo "APK_SIZE=$SIZE" >> "$GITHUB_ENV"
-          echo "Built $APK_NAME ($SIZE bytes, sha256=$SHA256)"
+          echo "Built ${{ env.APK_NAME }} ($SIZE bytes, sha256=$SHA256)"
 
       - name: Upload Release APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: dwarkesh-clothing-admin-apk
-          path: src-mobile-app/ShriRamClothing-app/build/app/outputs/flutter-apk/DwarkeshClothing-Admin-v1.0.${{ github.run_number }}.apk
+          path: src-mobile-app/ShriRamClothing-app/build/app/outputs/flutter-apk/${{ env.APK_NAME }}
 
       - name: Publish GitHub Release with Signed APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: mobile-v1.0.${{ github.run_number }}
-          name: Dwarkesh Clothing & Shoes Mobile Admin v1.0.${{ github.run_number }}
+          tag_name: ${{ env.TAG }}
+          name: Dwarkesh Clothing & Shoes Mobile Admin v${{ env.VERSION_NAME }}
           body: |
             Signed Android Release APK (`com.dwarkeshclothing.admin`).
-            - Version: `1.0.${{ github.run_number }}` (Build `${{ github.run_number }}`)
+            - Version: `${{ env.VERSION_NAME }}` (Build `${{ env.VERSION_CODE }}`)
+            - Release: `${{ env.RELEASE_NUMBER }}`
             - Commit: `${{ github.sha }}`
             - SHA-256: `${{ env.APK_SHA256 }}`
           files: |
-            src-mobile-app/ShriRamClothing-app/build/app/outputs/flutter-apk/DwarkeshClothing-Admin-v1.0.${{ github.run_number }}.apk
+            src-mobile-app/ShriRamClothing-app/build/app/outputs/flutter-apk/${{ env.APK_NAME }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -134,18 +169,17 @@ jobs:
           REL_SECRET: ${{ secrets.MOBILE_RELEASE_WEBHOOK_SECRET || secrets.POS_RELEASE_WEBHOOK_SECRET }}
         run: |
           TARGET_URL="${BACKEND_URL:-https://dwarkesh-clothing-shoes.onrender.com}"
-          TAG="mobile-v1.0.${{ github.run_number }}"
-          APK_URL="https://github.com/${{ github.repository }}/releases/download/$TAG/${{ env.APK_NAME }}"
+          APK_URL="https://github.com/${{ github.repository }}/releases/download/${{ env.TAG }}/${{ env.APK_NAME }}"
           PAYLOAD=$(python3 -c "import json, os; print(json.dumps({
-            'version_name': '1.0.${{ github.run_number }}',
-            'version_code': int('${{ github.run_number }}'),
-            'release_number': 'DWK-MOB-${{ github.run_number }}',
-            'github_tag': '$TAG',
+            'version_name': os.environ['VERSION_NAME'],
+            'version_code': int(os.environ['VERSION_CODE']),
+            'release_number': os.environ['RELEASE_NUMBER'],
+            'github_tag': os.environ['TAG'],
             'commit_sha': '${{ github.sha }}',
             'apk_url': '$APK_URL',
             'sha256_checksum': os.environ.get('APK_SHA256', ''),
             'file_size_bytes': int(os.environ.get('APK_SIZE', '0') or 0),
-            'release_notes': 'Automated Dwarkesh Clothing & Shoes Mobile Admin release v1.0.${{ github.run_number }}'
+            'release_notes': 'Automated Dwarkesh Clothing & Shoes Mobile Admin release v' + os.environ['VERSION_NAME']
           }))")
           if [ -n "$REL_SECRET" ]; then
             curl -fsSL -X POST "$TARGET_URL/api/mobile/releases/ci-publish" \
