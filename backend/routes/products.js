@@ -3,11 +3,12 @@ const { auth, requireRole } = require('../middleware/auth');
 const { uploadProduct } = require('../config/cloudinary');
 const {
   getProducts, getProduct, createProduct, updateProduct, deleteProduct,
-  addReview, getProductReviews, getCategories, deleteProductImage, setPrimaryImage, addProductImages,
+  addReview, getProductReviews, getCategories, getSectionOptions, deleteProductImage, setPrimaryImage, addProductImages,
   getAdminReviews, exportReviews, updateReview, deleteReview, getReviewStats,
 } = require('../controllers/productController');
 
 router.get('/categories', getCategories);
+router.get('/section-options', getSectionOptions);
 router.get('/', getProducts);
 
 // Admin review management

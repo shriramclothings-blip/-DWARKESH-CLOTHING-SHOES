@@ -93,11 +93,14 @@ export default function Navbar() {
   const [searchQ,    setSearchQ]    = useState('');
   const [menOpen,    setMenOpen]    = useState(false);
   const [womenOpen,  setWomenOpen]  = useState(false);
+  const [fwOpen,     setFwOpen]     = useState(false);
+  const [mobFwOpen,  setMobFwOpen]  = useState(false);
 
   const dropRef  = useRef(null);
   const notifRef = useRef(null);
   const menRef   = useRef(null);
   const womenRef = useRef(null);
+  const fwRef    = useRef(null);
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 10);
@@ -111,6 +114,7 @@ export default function Navbar() {
       if (dropRef.current  && !dropRef.current.contains(e.target))  setDropOpen(false);
       if (menRef.current   && !menRef.current.contains(e.target))    setMenOpen(false);
       if (womenRef.current && !womenRef.current.contains(e.target))  setWomenOpen(false);
+      if (fwRef.current    && !fwRef.current.contains(e.target))     setFwOpen(false);
     };
     document.addEventListener('mousedown', fn);
     return () => document.removeEventListener('mousedown', fn);
@@ -118,7 +122,7 @@ export default function Navbar() {
 
   useEffect(() => {
     setMenuOpen(false); setDropOpen(false); setNotifOpen(false);
-    setSearchOpen(false); setMenOpen(false); setWomenOpen(false);
+    setSearchOpen(false); setMenOpen(false); setWomenOpen(false); setFwOpen(false);
   }, [pathname, search]);
 
   useEffect(() => {
@@ -216,6 +220,47 @@ export default function Navbar() {
     borderBottom: active ? '2px solid #1a1a18' : '2px solid transparent',
     transition: 'color 0.2s, border-color 0.2s',
   });
+
+  const FW_MEN = [
+    { label: 'Casual Shoes', slug: 'men-casual-shoes' },
+    { label: 'Formal Shoes', slug: 'men-formal-shoes' },
+    { label: 'Sneakers', slug: 'men-sneakers' },
+    { label: 'Sports & Running', slug: 'men-running-shoes' },
+    { label: 'Loafers & Slip-Ons', slug: 'men-loafers' },
+    { label: 'Derby / Oxford / Brogues', slug: 'men-oxford-shoes' },
+    { label: 'Boots & Chelsea', slug: 'men-chelsea-boots' },
+    { label: 'Sandals & Slippers', slug: 'men-sandals' },
+    { label: 'Mojaris, Juttis & Wedding', slug: 'men-mojaris' },
+  ];
+  const FW_WOMEN = [
+    { label: 'Heels & High Heels', slug: 'women-heels' },
+    { label: 'Block & Kitten Heels', slug: 'women-block-heels' },
+    { label: 'Wedges', slug: 'women-wedges' },
+    { label: 'Flats & Ballerinas', slug: 'women-ballerinas' },
+    { label: 'Sneakers & Casual', slug: 'women-sneakers' },
+    { label: 'Sports & Running', slug: 'women-running-shoes' },
+    { label: 'Sandals & Slides', slug: 'women-sandals' },
+    { label: 'Boots & Ankle Boots', slug: 'women-ankle-boots' },
+    { label: 'Juttis, Mojaris & Bridal', slug: 'women-juttis' },
+  ];
+  const FW_UNISEX = [
+    { label: 'Unisex Sneakers', slug: 'unisex-sneakers' },
+    { label: 'Unisex Casual', slug: 'unisex-casual-shoes' },
+    { label: 'Unisex Sports & Running', slug: 'unisex-sports-shoes' },
+    { label: 'Slides & Slippers', slug: 'unisex-slides' },
+    { label: 'Sandals & Flip-Flops', slug: 'unisex-sandals' },
+    { label: 'Comfort Clogs', slug: 'unisex-clogs' },
+    { label: 'Outdoor Footwear', slug: 'outdoor-footwear' },
+  ];
+  const FW_SPEC = [
+    { label: 'School Shoes', slug: 'school-shoes' },
+    { label: 'Work & Safety Shoes', slug: 'safety-shoes' },
+    { label: 'Hiking & Trekking', slug: 'trekking-shoes' },
+    { label: 'Gym Shoes', slug: 'gym-shoes' },
+    { label: 'Cricket / Football / Court', slug: 'cricket-shoes' },
+    { label: 'Cycling Shoes', slug: 'cycling-shoes' },
+    { label: 'Rain & Winter Boots', slug: 'winter-boots' },
+  ];
 
   const isHomeActive = pathname === '/';
   const isMenActive = pathname === '/shop' && search.includes('gender=men');
@@ -386,7 +431,61 @@ export default function Navbar() {
             ))}
 
             <Link to="/shop" style={navLinkStyle(pathname === '/shop' && !search.includes('gender=') && !search.includes('featured=') && !search.includes('sort=popular'))}>Clothing</Link>
-            <Link to="/footwear" style={{ ...navLinkStyle(pathname === '/footwear'), color: pathname === '/footwear' ? '#0F2A47' : '#8E6E2F', fontWeight: 700 }}>Footwear</Link>
+
+            {/* Highlighted Footwear / Shoes 4-column Mega-Menu */}
+            <div ref={fwRef} style={{ position: 'relative' }}
+              onMouseEnter={() => { setFwOpen(true); setMenOpen(false); setWomenOpen(false); }}
+              onMouseLeave={() => setFwOpen(false)}>
+              <Link
+                to="/footwear"
+                onClick={() => setFwOpen(false)}
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: 5,
+                  padding: '6px 14px', borderRadius: 999,
+                  background: pathname === '/footwear' || fwOpen ? '#0F2A47' : '#F5F1E8',
+                  color: pathname === '/footwear' || fwOpen ? '#D4B46A' : '#0F2A47',
+                  border: `1.5px solid ${pathname === '/footwear' || fwOpen ? '#B89347' : '#B89347'}`,
+                  fontSize: 13, fontWeight: 700, textDecoration: 'none',
+                  letterSpacing: '0.02em', whiteSpace: 'nowrap', transition: 'all 0.2s',
+                }}
+              >
+                Shoes &amp; Footwear <ChevronDown size={12} style={{ opacity: 0.85, transform: fwOpen ? 'rotate(180deg)' : 'rotate(0)', transition: 'transform 0.2s' }} />
+              </Link>
+              {fwOpen && (
+                <div className="fade-in" style={{ position: 'absolute', top: 'calc(100% + 12px)', left: '50%', transform: 'translateX(-50%)', background: '#FAF8F3', border: '1px solid #DDD4C2', borderTop: '3px solid #B89347', borderRadius: 12, boxShadow: '0 22px 60px rgba(15,42,71,0.18)', width: 'min(820px, calc(100vw - 32px))', zIndex: 420, padding: '20px 24px 16px' }}>
+                  <div style={{ position: 'absolute', top: -14, left: 0, right: 0, height: 14 }} />
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0 20px' }}>
+                    {[
+                      { title: "Men's Shoes", items: FW_MEN, grp: 'men' },
+                      { title: "Women's Shoes", items: FW_WOMEN, grp: 'women' },
+                      { title: 'Unisex & Casual', items: FW_UNISEX, grp: 'unisex' },
+                      { title: 'Sports & Specialized', items: FW_SPEC, grp: 'specialized' },
+                    ].map(col => (
+                      <div key={col.title}>
+                        <Link to={`/footwear?group=${col.grp}`} onClick={() => setFwOpen(false)} style={{ display: 'block', fontSize: 10, fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8E6E2F', marginBottom: 10, textDecoration: 'none' }}>
+                          {col.title}
+                        </Link>
+                        {col.items.map(it => (
+                          <Link key={it.slug} to={`/footwear?category=${it.slug}`} onClick={() => setFwOpen(false)}
+                            style={{ display: 'block', padding: '4.5px 0', fontSize: 12.5, color: '#0F2A47', textDecoration: 'none', fontWeight: 500 }}
+                            onMouseEnter={e => { e.currentTarget.style.color = '#8E6E2F'; }}
+                            onMouseLeave={e => { e.currentTarget.style.color = '#0F2A47'; }}>
+                            {it.label}
+                          </Link>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                  <div style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid #DDD4C2', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
+                    <span style={{ fontSize: 11.5, color: '#5A6472' }}>IND · UK · US · EU International Sizing + Half Sizes &amp; Size Finder</span>
+                    <Link to="/footwear" onClick={() => setFwOpen(false)} style={{ padding: '7px 14px', borderRadius: 6, background: '#0F2A47', color: '#D4B46A', fontSize: 12, fontWeight: 700, textDecoration: 'none' }}>
+                      Explore All 65+ Shoe Categories →
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </div>
+
             <Link to="/shop?featured=true" style={navLinkStyle(pathname === '/shop' && search.includes('featured=true'))}>New Arrivals</Link>
             <Link to="/shop?sort=trending" style={navLinkStyle(pathname === '/shop' && search.includes('sort=trending'))}>Collections</Link>
             <Link to="/shop?sort=popular" style={navLinkStyle(isOffersActive)}>Offers</Link>
@@ -544,6 +643,43 @@ export default function Navbar() {
             </form>
 
             <div style={{ marginBottom: 16 }}>
+              {/* Highlighted Mobile Shoes & Footwear Accordion */}
+              <div style={{ background: '#0F2A47', borderRadius: 10, padding: '12px 14px', marginBottom: 12, border: '1.5px solid #B89347' }}>
+                <button
+                  type="button"
+                  onClick={() => setMobFwOpen(o => !o)}
+                  style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'none', border: 'none', color: '#D4B46A', fontSize: 15, fontWeight: 700, padding: 0, cursor: 'pointer' }}
+                >
+                  <span>Shoes &amp; Footwear (All 65+ Types)</span>
+                  <ChevronDown size={16} style={{ transform: mobFwOpen ? 'rotate(180deg)' : 'rotate(0)', transition: 'transform 0.2s' }} />
+                </button>
+                {mobFwOpen && (
+                  <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    {[
+                      { title: "Men's Shoes", items: FW_MEN },
+                      { title: "Women's Shoes", items: FW_WOMEN },
+                      { title: 'Unisex & Casual', items: FW_UNISEX },
+                      { title: 'Sports & Specialized', items: FW_SPEC },
+                    ].map(grp => (
+                      <div key={grp.title}>
+                        <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.16em', color: '#D4B46A', textTransform: 'uppercase', marginBottom: 5 }}>{grp.title}</div>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                          {grp.items.map(it => (
+                            <Link key={it.slug} to={`/footwear?category=${it.slug}`} onClick={() => setMenuOpen(false)}
+                              style={{ fontSize: 11.5, color: '#F5F1E8', background: 'rgba(245,241,232,0.1)', border: '1px solid rgba(212,180,106,0.35)', padding: '5px 10px', borderRadius: 999, textDecoration: 'none' }}>
+                              {it.label}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                    <Link to="/footwear" onClick={() => setMenuOpen(false)} style={{ textAlign: 'center', background: '#B89347', color: '#0A1D33', fontWeight: 700, fontSize: 12.5, padding: '9px', borderRadius: 8, textDecoration: 'none', marginTop: 4 }}>
+                      Open Full Footwear Store →
+                    </Link>
+                  </div>
+                )}
+              </div>
+
               {[
                 { to: '/', label: 'Home' },
                 ...(menEnabled   ? [{ to: '/shop?gender=men',   label: "Men's Collection" }] : []),
@@ -555,6 +691,8 @@ export default function Navbar() {
                   to: `/shop?gender=${seg.slug}`,
                   label: seg.label,
                 })),
+                { to: '/shop',              label: 'All Clothing' },
+                { to: '/shop?featured=true',label: 'New Arrivals' },
                 { to: '/shop?sort=popular', label: 'Best Offers' },
                 { to: '/orders',            label: 'Track Order' },
                 { to: '/track-query',       label: 'Support' },

@@ -5,6 +5,7 @@ import {
   ShoppingBag, Truck, ShieldCheck, Ban, Headphones, Sparkles
 } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
+import HomeFootwearShowcase from '../components/HomeFootwearShowcase';
 import api from '../utils/api';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 import { getGuestSessionId } from '../utils/sessionTracking';
@@ -804,10 +805,10 @@ function ProductSection({ section }) {
 
   useEffect(() => {
     const params = new URLSearchParams({ limit: 8 });
-    if (section.type === 'featured_products') params.set('featured', 'true');
-    if (section.type === 'trending_products') params.set('trending', 'true');
-    if (section.type === 'new_arrivals')      params.set('sort', 'newest');
-    if (section.type === 'best_sellers')      params.set('sort', 'popular');
+    if (section.type === 'featured_products') params.set('section', 'featured');
+    if (section.type === 'trending_products') params.set('section', 'trending');
+    if (section.type === 'new_arrivals')      { params.set('sort', 'newest'); }
+    if (section.type === 'best_sellers')      { params.set('sort', 'popular'); }
     api.get(`/products?${params}`).then(r => setProducts(r.data.products || [])).catch(() => {}).finally(() => setLoading(false));
   }, [section.type]);
 
@@ -1568,6 +1569,9 @@ export default function Home() {
 
       {/* Reference Category Promo Cards: adapts live to Men | Women | Custom Segments | Best Offers */}
       <CategoryPromoGrid menEnabled={menEnabled} womenEnabled={womenEnabled} activeSegments={activeSegments} />
+
+      {/* Highlighted Dedicated Footwear & Shoes Showcase (All Types + Live Drops + Size Finder) */}
+      <HomeFootwearShowcase />
 
       {/* Dynamic CMS Sections or Reference-Aligned Default Merchandising */}
       {hasCustomSections ? (

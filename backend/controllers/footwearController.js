@@ -78,7 +78,13 @@ const getFootwearHome = async (_req, res) => {
       specialized: cats.filter((c) => c.footwear_group === 'specialized'),
     };
 
+    const hasSec = (p, key) => Array.isArray(p.display_sections) && p.display_sections.includes(key);
     const matchCat = (re) => prods.filter((p) => re.test(`${p.category_slug || ''} ${p.fw_occasion || ''} ${p.title || ''}`));
+    const prioritized = (key, fallbackList) => {
+      const tagged = prods.filter((p) => hasSec(p, key));
+      const ids = new Set(tagged.map((p) => p.id));
+      return [...tagged, ...fallbackList.filter((p) => !ids.has(p.id))].slice(0, 8);
+    };
 
     res.json({
       seo: {
@@ -88,17 +94,17 @@ const getFootwearHome = async (_req, res) => {
       categories_by_group: byGroup,
       all_categories: cats,
       collections: {
-        featured: prods.filter((p) => p.is_featured).slice(0, 8),
-        new_arrivals: [...prods].sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, 8),
-        bestselling: [...prods].sort((a, b) => Number(b.views || 0) - Number(a.views || 0)).slice(0, 8),
-        trending: prods.filter((p) => p.is_trending).slice(0, 8),
-        men: prods.filter((p) => p.gender === 'men' || p.footwear_group === 'men').slice(0, 8),
-        women: prods.filter((p) => p.gender === 'women' || p.footwear_group === 'women').slice(0, 8),
-        casual: matchCat(/casual|sneaker|loafer|slip-on|flat|ballerina|slide/).slice(0, 8),
-        formal: matchCat(/formal|oxford|derby|brogue|work/).slice(0, 8),
-        sports: matchCat(/sport|running|walking|gym|cricket|football|basketball|cycling/).slice(0, 8),
-        traditional: matchCat(/ethnic|mojari|jutti|wedding/).slice(0, 8),
-        offers: prods.filter((p) => Number(p.discount_percent || 0) > 0).sort((a, b) => Number(b.discount_percent) - Number(a.discount_percent)).slice(0, 8),
+        featured: prioritized('footwear_featured', prods.filter((p) => p.is_featured)),
+        new_arrivals: prioritized('footwear_new', [...prods].sort((a, b) => new Date(b.created_at) - new Date(a.created_at))),
+        bestselling: prioritized('bestsellers', [...prods].sort((a, b) => Number(b.views || 0) - Number(a.views || 0))),
+        trending: prioritized('footwear_trending', prods.filter((p) => p.is_trending)),
+        men: prioritized('men_spotlight', prods.filter((p) => p.gender === 'men' || p.footwear_group === 'men')),
+        women: prioritized('women_spotlight', prods.filter((p) => p.gender === 'women' || p.footwear_group === 'women')),
+        casual: prioritized('casual_edit', matchCat(/casual|sneaker|loafer|slip-on|flat|ballerina|slide/)),
+        formal: prioritized('formal_edit', matchCat(/formal|oxford|derby|brogue|work/)),
+        sports: prioritized('sports_edit', matchCat(/sport|running|walking|gym|cricket|football|basketball|cycling/)),
+        traditional: prioritized('ethnic_festive', matchCat(/ethnic|mojari|jutti|wedding/)),
+        offers: prioritized('offers', prods.filter((p) => Number(p.discount_percent || 0) > 0).sort((a, b) => Number(b.discount_percent) - Number(a.discount_percent))),
       },
       size_charts: charts,
       measurement_guide: guide,

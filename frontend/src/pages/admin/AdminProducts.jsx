@@ -1,5 +1,5 @@
 ﻿import { useState, useEffect, useCallback, Fragment } from 'react';
-import { Search, Trash2, Plus, X, Upload, Pencil, Star as StarIcon, CheckSquare, Square, Zap, Filter, TrendingUp, Award, Eye, EyeOff, Ruler, Copy, History, Sparkles, Share2, ExternalLink, Palette, Check, AlertTriangle, RefreshCw } from 'lucide-react';
+import { Search, Trash2, Plus, X, Upload, Pencil, Star as StarIcon, CheckSquare, Square, Zap, Filter, TrendingUp, Award, Eye, EyeOff, Ruler, Copy, History, Sparkles, Share2, ExternalLink, Palette, Check, AlertTriangle, RefreshCw, LayoutGrid, SlidersHorizontal } from 'lucide-react';
 import api from '../../utils/api';
 import toast from 'react-hot-toast';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
@@ -22,9 +22,41 @@ const DEFAULT_COLOUR_SWATCHES = [
 ];
 const MAX_IMAGES = 30;
 const MAX_SIZE_MB = 5;
+const FALLBACK_DISPLAY_SECTIONS = [
+  { key: 'featured',          label: 'Featured Collection',  shortLabel: 'Featured',       group: 'Homepage',  bg: '#FEF9C3', text: '#854D0E' },
+  { key: 'trending',          label: 'Trending Now',         shortLabel: 'Trending',       group: 'Homepage',  bg: '#FEE2E2', text: '#991B1B' },
+  { key: 'new_arrivals',      label: 'New Arrivals',         shortLabel: 'New Launch',     group: 'Homepage',  bg: '#DCFCE7', text: '#166534' },
+  { key: 'bestsellers',       label: 'Best Sellers',         shortLabel: 'Best Seller',    group: 'Homepage',  bg: '#E0E7FF', text: '#3730A3' },
+  { key: 'offers',            label: 'Offers & Deals',       shortLabel: 'Offer',          group: 'Homepage',  bg: '#FFEDD5', text: '#9A3412' },
+  { key: 'footwear_featured', label: 'Footwear Spotlight',   shortLabel: 'Shoes Spotlight',group: 'Footwear',  bg: '#0F2A47', text: '#D4B46A' },
+  { key: 'footwear_new',      label: 'New Footwear Launch',  shortLabel: 'New Shoes',      group: 'Footwear',  bg: '#E7EEF5', text: '#0F2A47' },
+  { key: 'footwear_trending', label: 'Trending Footwear',    shortLabel: 'Trending Shoes', group: 'Footwear',  bg: '#F6EFE0', text: '#8E6E2F' },
+  { key: 'men_spotlight',     label: "Men's Spotlight",      shortLabel: 'Men Edit',       group: 'Segment',   bg: '#DBEAFE', text: '#1E40AF' },
+  { key: 'women_spotlight',   label: "Women's Spotlight",    shortLabel: 'Women Edit',     group: 'Segment',   bg: '#FCE7F3', text: '#9D174D' },
+  { key: 'casual_edit',       label: 'Casual & Everyday',    shortLabel: 'Casual',         group: 'Occasion',  bg: '#F3F4F6', text: '#1F2937' },
+  { key: 'formal_edit',       label: 'Formal & Office',      shortLabel: 'Formal',         group: 'Occasion',  bg: '#E2E8F0', text: '#0F172A' },
+  { key: 'sports_edit',       label: 'Sports & Active',      shortLabel: 'Sports',         group: 'Occasion',  bg: '#CCFBF1', text: '#115E59' },
+  { key: 'ethnic_festive',    label: 'Ethnic & Wedding',     shortLabel: 'Ethnic/Wedding', group: 'Occasion',  bg: '#FEF3C7', text: '#92400E' },
+];
+const SECTION_GROUPS = ['Homepage', 'Footwear', 'Segment', 'Occasion'];
+
+function extractSectionKeys(p) {
+  let list = [];
+  if (Array.isArray(p?.display_sections)) {
+    list = p.display_sections;
+  } else if (typeof p?.display_sections === 'string') {
+    try { const parsed = JSON.parse(p.display_sections); if (Array.isArray(parsed)) list = parsed; } catch {}
+  }
+  const set = new Set(list.map(s => String(s || '').trim().toLowerCase()).filter(Boolean));
+  if (p?.is_featured) set.add('featured');
+  if (p?.is_trending) set.add('trending');
+  return [...set];
+}
+
 const blank = {
   title: '', description: '', price: '', discount_percent: '', category_id: '', gender: 'men',
   size_system: 'letter', size_template_id: '', size_guide_id: '', fit_type: 'Regular Fit',
+  display_sections: [],
 };
 const defaultVariant = (size = 'M', stock = 10, colorName = '', colorHex = '') => ({
   size,
@@ -42,16 +74,16 @@ const defaultVariant = (size = 'M', stock = 10, colorName = '', colorHex = '') =
 });
 const inp = { width: '100%', padding: '9px 12px', fontSize: 13, border: '1.5px solid #e5e7eb', borderRadius: 8, outline: 'none', fontFamily: 'inherit', color: '#111827', background: '#fff' };
 
-// Compute which homepage sections a product currently appears in
-function getProductSections(p) {
-  const sections = [];
-  if (p.is_featured)                                          sections.push({ label: 'Signature',        color: '#fef9c3', text: '#854d0e' });
-  if (p.is_trending && p.gender !== 'women')                 sections.push({ label: 'Trending Men',     color: '#fee2e2', text: '#991b1b' });
-  if (p.is_trending && (p.gender === 'women' || p.gender === 'unisex')) sections.push({ label: 'Trending Women', color: '#fce7f3', text: '#be185d' });
-  if (p.gender !== 'women')                                  sections.push({ label: 'New Arrivals',     color: '#f0fdf4', text: '#166534' });
-  if (p.gender === 'women')                                  sections.push({ label: "Women's New",      color: '#fdf4ff', text: '#7e22ce' });
-  if (p.category_slug === 'kurtis' && p.gender === 'women') sections.push({ label: 'Ethnic Women',     color: '#fff7ed', text: '#c2410c' });
-  if (p.category_slug === 'dresses' && p.gender === 'women')sections.push({ label: 'Western Women',    color: '#eff6ff', text: '#1d4ed8' });
+// Compute which homepage & merchandising sections a product currently appears in
+function getProductSections(p, sectionOptions = FALLBACK_DISPLAY_SECTIONS) {
+  const keys = extractSectionKeys(p);
+  const byKey = new Map(sectionOptions.map(s => [s.key, s]));
+  const sections = keys.map(k => {
+    const meta = byKey.get(k);
+    return meta
+      ? { key: meta.key, label: meta.shortLabel || meta.label, color: meta.bg || '#F3F4F6', text: meta.text || '#1F2937' }
+      : { key: k, label: k.replace(/_/g, ' '), color: '#F3F4F6', text: '#374151' };
+  });
   return sections;
 }
 
@@ -95,7 +127,11 @@ export default function AdminProducts() {
   const [dragOver, setDragOver] = useState(false);
   const [selected, setSelected] = useState(new Set()); // selected product IDs for bulk actions
   const [statusFilter, setStatusFilter] = useState('');
-  const [flagFilter, setFlagFilter] = useState(''); // 'featured' | 'trending' | ''
+  const [flagFilter, setFlagFilter] = useState(''); // any section key or 'featured' | 'trending' | ''
+  const [sectionOptions, setSectionOptions] = useState(FALLBACK_DISPLAY_SECTIONS);
+  const [sectionModalProduct, setSectionModalProduct] = useState(null);
+  const [sectionSavingKey, setSectionSavingKey] = useState(null);
+  const [bulkSectionKey, setBulkSectionKey] = useState('footwear_featured');
   const [bulkLoading, setBulkLoading] = useState(false);
   const LIMIT = 15;
 
@@ -108,7 +144,8 @@ export default function AdminProducts() {
       if (genderFilter) p.set('gender', genderFilter);
       if (statusFilter) p.set('status', statusFilter);
       if (flagFilter === 'featured') p.set('featured', 'true');
-      if (flagFilter === 'trending') p.set('trending', 'true');
+      else if (flagFilter === 'trending') p.set('trending', 'true');
+      else if (flagFilter) p.set('section', flagFilter);
       const res = await api.get(`/admin/products?${p}`);
       setProducts(res.data.products || []);
       setTotal(res.data.total || 0);
@@ -123,6 +160,7 @@ export default function AdminProducts() {
     api.get('/sizes/admin/templates').then(r => setSizeTemplates(r.data || [])).catch(() => {});
     api.get('/sizes/admin/guides').then(r => setSizeGuides(r.data || [])).catch(() => {});
     api.get('/sizes/colours').then(r => { if (Array.isArray(r.data) && r.data.length) setColourPalette(r.data); }).catch(() => {});
+    api.get('/products/section-options').then(r => { if (Array.isArray(r.data) && r.data.length) setSectionOptions(r.data); }).catch(() => {});
   }, []);
 
   const toggleSelect = (id) => {
@@ -152,6 +190,49 @@ export default function AdminProducts() {
       fetchProducts();
     } catch { toast.error('Bulk action failed'); }
     finally { setBulkLoading(false); }
+  };
+
+  const bulkSectionAction = async (mode) => {
+    if (!selected.size) return toast.error('Select at least one product');
+    if (!bulkSectionKey) return toast.error('Choose a section first');
+    const secMeta = sectionOptions.find(s => s.key === bulkSectionKey);
+    const label = secMeta?.label || bulkSectionKey;
+    const verb = mode === 'add' ? 'Assign' : 'Remove';
+    if (!confirm(`${verb} ${selected.size} selected product(s) ${mode === 'add' ? 'to' : 'from'} "${label}"?`)) return;
+    setBulkLoading(true);
+    try {
+      await Promise.all([...selected].map(id => {
+        const prod = products.find(x => x.id === id);
+        const set = new Set(extractSectionKeys(prod));
+        if (mode === 'add') set.add(bulkSectionKey);
+        else set.delete(bulkSectionKey);
+        return api.put(`/admin/products/${id}`, { display_sections: [...set] });
+      }));
+      toast.success(`${verb === 'Assign' ? 'Assigned to' : 'Removed from'} "${label}"`);
+      fetchProducts();
+    } catch { toast.error('Bulk section update failed'); }
+    finally { setBulkLoading(false); }
+  };
+
+  const toggleProductSection = async (product, key) => {
+    const current = new Set(extractSectionKeys(product));
+    const adding = !current.has(key);
+    if (adding) current.add(key);
+    else current.delete(key);
+    const next = [...current];
+    setSectionSavingKey(key);
+    try {
+      const res = await api.put(`/admin/products/${product.id}`, { display_sections: next });
+      const updated = res.data || { ...product, display_sections: next, is_featured: next.includes('featured'), is_trending: next.includes('trending') };
+      setProducts(prev => prev.map(row => row.id === product.id ? { ...row, display_sections: updated.display_sections ?? next, is_featured: updated.is_featured ?? next.includes('featured'), is_trending: updated.is_trending ?? next.includes('trending') } : row));
+      setSectionModalProduct(prev => (prev && prev.id === product.id ? { ...prev, display_sections: updated.display_sections ?? next, is_featured: updated.is_featured ?? next.includes('featured'), is_trending: updated.is_trending ?? next.includes('trending') } : prev));
+      const secMeta = sectionOptions.find(s => s.key === key);
+      toast.success(`${adding ? 'Added to' : 'Removed from'} ${secMeta?.label || key}`);
+    } catch {
+      toast.error('Failed to update section');
+    } finally {
+      setSectionSavingKey(null);
+    }
   };
 
   const bulkDelete = async () => {
@@ -229,6 +310,7 @@ export default function AdminProducts() {
       size_template_id: product.size_template_id ? String(product.size_template_id) : '',
       size_guide_id: product.size_guide_id ? String(product.size_guide_id) : '',
       fit_type: product.fit_type || 'Regular Fit',
+      display_sections: extractSectionKeys(product),
     });
     setImages([]); setPreviews([]); setNewImageColours([]);
     setActiveImageColour('All'); setVariantColourFilter('All'); setBarcodeConflicts([]);
@@ -260,6 +342,7 @@ export default function AdminProducts() {
         size_template_id: res.data.size_template_id ? String(res.data.size_template_id) : '',
         size_guide_id: res.data.size_guide_id ? String(res.data.size_guide_id) : '',
         fit_type: res.data.fit_type || 'Regular Fit',
+        display_sections: extractSectionKeys(res.data),
       }));
       setSizes(variants.length
         ? variants.map(v => ({
@@ -649,8 +732,10 @@ export default function AdminProducts() {
     try {
       const fd = new FormData();
       Object.entries(form).forEach(([k, v]) => {
+        if (k === 'display_sections') return;
         if (v !== '' && v !== null && v !== undefined) fd.append(k, v);
       });
+      fd.append('display_sections', JSON.stringify(Array.isArray(form.display_sections) ? form.display_sections : []));
       const colourLookup = new Map(colours.map(c => [c.color_name.toLowerCase(), c]));
       images.forEach(img => fd.append('images', img));
       const imageMeta = images.map((_, idx) => {
@@ -766,10 +851,15 @@ export default function AdminProducts() {
               <option value="pending">⏳ Pending</option>
               <option value="rejected">✗ Rejected</option>
             </select>
-            <select value={flagFilter} onChange={e => setFlagFilter(e.target.value)} style={{ ...inp, width: 140 }}>
-              <option value="">All Products</option>
-              <option value="featured">⭐ Featured Only</option>
-              <option value="trending">🔥 Trending Only</option>
+            <select value={flagFilter} onChange={e => setFlagFilter(e.target.value)} style={{ ...inp, width: 175 }}>
+              <option value="">All Sections</option>
+              {SECTION_GROUPS.map(grp => (
+                <optgroup key={grp} label={grp}>
+                  {sectionOptions.filter(s => s.group === grp).map(s => (
+                    <option key={s.key} value={s.key}>{s.label}</option>
+                  ))}
+                </optgroup>
+              ))}
             </select>
           </div>
           <button onClick={openAdd} className="btn-orange" style={{ padding: '9px 16px', borderRadius: 10, fontSize: 13, display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
@@ -786,17 +876,41 @@ export default function AdminProducts() {
             <div style={{ width: 1, height: 20, background: 'rgba(255,255,255,0.15)' }} />
             <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)', flexShrink: 0 }}>Bulk Actions:</span>
             {[
-              { label: '⭐ Mark Featured',    field: 'is_featured', value: true  },
-              { label: '✕ Remove Featured',   field: 'is_featured', value: false },
-              { label: '🔥 Mark Trending',    field: 'is_trending', value: true  },
-              { label: '✕ Remove Trending',   field: 'is_trending', value: false },
-              { label: '✓ Approve All',       field: 'status',      value: 'approved' },
+              { label: 'Mark Featured',    field: 'is_featured', value: true  },
+              { label: 'Remove Featured',  field: 'is_featured', value: false },
+              { label: 'Mark Trending',    field: 'is_trending', value: true  },
+              { label: 'Remove Trending',  field: 'is_trending', value: false },
+              { label: 'Approve All',      field: 'status',      value: 'approved' },
             ].map(a => (
               <button key={a.label} onClick={() => bulkAction(a.field, a.value, a.label)} disabled={bulkLoading}
                 style={{ padding: '5px 12px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.2)', background: 'transparent', color: '#faf9f7', fontSize: 12, fontWeight: 600, cursor: bulkLoading ? 'not-allowed' : 'pointer', whiteSpace: 'nowrap', opacity: bulkLoading ? 0.5 : 1 }}>
                 {a.label}
               </button>
             ))}
+            <div style={{ width: 1, height: 20, background: 'rgba(255,255,255,0.15)' }} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+              <select
+                value={bulkSectionKey}
+                onChange={e => setBulkSectionKey(e.target.value)}
+                style={{ padding: '5px 10px', borderRadius: 8, border: '1px solid rgba(184,147,71,0.55)', background: '#0F2A47', color: '#F5F1E8', fontSize: 12, fontWeight: 600, outline: 'none' }}
+              >
+                {SECTION_GROUPS.map(grp => (
+                  <optgroup key={grp} label={grp}>
+                    {sectionOptions.filter(s => s.group === grp).map(s => (
+                      <option key={s.key} value={s.key}>{s.label}</option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+              <button onClick={() => bulkSectionAction('add')} disabled={bulkLoading}
+                style={{ padding: '5px 11px', borderRadius: 8, border: 'none', background: '#B89347', color: '#0F2A47', fontSize: 12, fontWeight: 700, cursor: bulkLoading ? 'not-allowed' : 'pointer', whiteSpace: 'nowrap' }}>
+                + Assign Section
+              </button>
+              <button onClick={() => bulkSectionAction('remove')} disabled={bulkLoading}
+                style={{ padding: '5px 11px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.25)', background: 'transparent', color: '#e5e7eb', fontSize: 12, fontWeight: 600, cursor: bulkLoading ? 'not-allowed' : 'pointer', whiteSpace: 'nowrap' }}>
+                − Remove Section
+              </button>
+            </div>
             <div style={{ flex: 1 }} />
             <button onClick={bulkDelete} disabled={bulkLoading}
               style={{ padding: '5px 12px', borderRadius: 8, border: '1px solid rgba(239,68,68,0.5)', background: 'transparent', color: '#f87171', fontSize: 12, fontWeight: 600, cursor: bulkLoading ? 'not-allowed' : 'pointer', whiteSpace: 'nowrap' }}>
@@ -1002,6 +1116,66 @@ export default function AdminProducts() {
                 ))}
                 <option value="unisex">Unisex</option>
               </select>
+            </div>
+          </div>
+
+          {/* ── HOMEPAGE & MERCHANDISING DISPLAY SECTIONS ── */}
+          <div style={{ border: '1px solid #d6c7a8', borderRadius: 12, padding: 16, background: '#FAF7F0' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
+              <div>
+                <h4 style={{ fontSize: 13, fontWeight: 700, color: '#0F2A47', display: 'flex', alignItems: 'center', gap: 6, margin: 0 }}>
+                  <LayoutGrid size={15} color="#B89347" /> Website Display Sections ({(form.display_sections || []).length} selected)
+                </h4>
+                <p style={{ fontSize: 11.5, color: '#6b7280', margin: '3px 0 0' }}>
+                  Select the exact homepage, footwear, segment, and occasion sections where this product should appear.
+                </p>
+              </div>
+              {(form.display_sections || []).length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setForm(prev => ({ ...prev, display_sections: [] }))}
+                  style={{ fontSize: 11.5, fontWeight: 600, color: '#6b7280', background: '#fff', border: '1px solid #e5e7eb', borderRadius: 7, padding: '4px 10px', cursor: 'pointer' }}
+                >
+                  Clear All
+                </button>
+              )}
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 12 }}>
+              {SECTION_GROUPS.map(grp => (
+                <div key={grp} style={{ background: '#fff', border: '1px solid #ece6d8', borderRadius: 10, padding: 10 }}>
+                  <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#8E6E2F', marginBottom: 8 }}>{grp}</div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                    {sectionOptions.filter(s => s.group === grp).map(sec => {
+                      const active = (form.display_sections || []).includes(sec.key);
+                      return (
+                        <button
+                          key={sec.key}
+                          type="button"
+                          onClick={() => {
+                            setForm(prev => {
+                              const cur = new Set(prev.display_sections || []);
+                              if (cur.has(sec.key)) cur.delete(sec.key);
+                              else cur.add(sec.key);
+                              return { ...prev, display_sections: [...cur] };
+                            });
+                          }}
+                          style={{
+                            display: 'inline-flex', alignItems: 'center', gap: 5,
+                            padding: '5px 10px', borderRadius: 999, fontSize: 11.5, fontWeight: 600, cursor: 'pointer',
+                            border: active ? '1.5px solid #0F2A47' : '1px solid #e5e7eb',
+                            background: active ? '#0F2A47' : '#f9fafb',
+                            color: active ? '#F5F1E8' : '#374151',
+                            transition: 'all 0.15s',
+                          }}
+                        >
+                          {active && <Check size={11} color="#D4B46A" />}
+                          {sec.shortLabel || sec.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -1754,16 +1928,41 @@ export default function AdminProducts() {
                     )}
                   </td>
                   {/* Sections this product appears in */}
-                  <td style={{ padding: '10px 14px', maxWidth: 200 }}>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
-                      {getProductSections(p).length === 0 ? (
-                        <span style={{ fontSize: 11, color: '#d1d5db', fontStyle: 'italic' }}>None</span>
-                      ) : getProductSections(p).map(sec => (
-                        <span key={sec.label} style={{ fontSize: 10, fontWeight: 700, padding: '2px 7px', borderRadius: 100, background: sec.color, color: sec.text, whiteSpace: 'nowrap' }}>
-                          {sec.label}
-                        </span>
-                      ))}
-                    </div>
+                  <td style={{ padding: '10px 14px', minWidth: 190, maxWidth: 250 }}>
+                    {(() => {
+                      const activeSections = getProductSections(p, sectionOptions);
+                      return (
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+                            {activeSections.length === 0 ? (
+                              <span style={{ fontSize: 11, color: '#9ca3af', fontStyle: 'italic' }}>No section assigned</span>
+                            ) : activeSections.slice(0, 4).map(sec => (
+                              <span key={sec.key} style={{ fontSize: 10, fontWeight: 700, padding: '2px 7px', borderRadius: 100, background: sec.color, color: sec.text, whiteSpace: 'nowrap' }}>
+                                {sec.label}
+                              </span>
+                            ))}
+                            {activeSections.length > 4 && (
+                              <span style={{ fontSize: 10, fontWeight: 700, padding: '2px 7px', borderRadius: 100, background: '#e5e7eb', color: '#374151', whiteSpace: 'nowrap' }}>
+                                +{activeSections.length - 4} more
+                              </span>
+                            )}
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setSectionModalProduct(p)}
+                            style={{
+                              display: 'inline-flex', alignItems: 'center', gap: 5, width: 'fit-content',
+                              padding: '3px 9px', borderRadius: 7, fontSize: 10.5, fontWeight: 700,
+                              border: '1px solid #0F2A47', background: '#0F2A47', color: '#D4B46A',
+                              cursor: 'pointer', whiteSpace: 'nowrap',
+                            }}
+                          >
+                            <SlidersHorizontal size={10} />
+                            Manage Sections ({activeSections.length})
+                          </button>
+                        </div>
+                      );
+                    })()}
                   </td>
                   {/* Featured toggle */}
                   <td style={{ padding: '10px 14px' }}>
@@ -1830,6 +2029,127 @@ export default function AdminProducts() {
           </div>
         )}
       </div>
+
+      {/* ── Multi-Section Assignment Modal ── */}
+      {sectionModalProduct && (
+        <div
+          onClick={() => setSectionModalProduct(null)}
+          style={{
+            position: 'fixed', inset: 0, zIndex: 1200,
+            background: 'rgba(15, 23, 42, 0.6)', backdropFilter: 'blur(4px)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16,
+          }}
+        >
+          <div
+            onClick={e => e.stopPropagation()}
+            style={{
+              background: '#fff', borderRadius: 16, width: '100%', maxWidth: 680,
+              maxHeight: '88vh', display: 'flex', flexDirection: 'column',
+              boxShadow: '0 24px 64px rgba(15, 42, 71, 0.28)', overflow: 'hidden',
+              border: '1px solid #e5dec9',
+            }}
+          >
+            {/* Header */}
+            <div style={{ background: '#0F2A47', padding: '16px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+                <img
+                  src={sectionModalProduct.primary_image || 'https://placehold.co/40x48/1f2937/9ca3af?text=IMG'}
+                  alt=""
+                  style={{ width: 40, height: 48, objectFit: 'cover', borderRadius: 8, border: '1px solid rgba(212,180,106,0.4)', flexShrink: 0 }}
+                />
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#D4B46A' }}>
+                    Display Section Placement
+                  </div>
+                  <div style={{ fontSize: 15, fontWeight: 700, color: '#F5F1E8', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    {sectionModalProduct.title}
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSectionModalProduct(null)}
+                style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: '#F5F1E8', borderRadius: 8, width: 32, height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', flexShrink: 0 }}
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            {/* Body */}
+            <div style={{ padding: 20, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 16 }}>
+              <div style={{ fontSize: 12.5, color: '#4b5563', background: '#FAF7F0', border: '1px solid #e7dec7', borderRadius: 10, padding: '10px 14px' }}>
+                Click any section below to toggle this product ON or OFF immediately. Changes sync straight to the live website homepage, footwear department, and merchandising shelves.
+              </div>
+
+              {SECTION_GROUPS.map(grp => {
+                const items = sectionOptions.filter(s => s.group === grp);
+                const activeKeys = new Set(extractSectionKeys(sectionModalProduct));
+                return (
+                  <div key={grp}>
+                    <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#8E6E2F', marginBottom: 8 }}>
+                      {grp} Sections
+                    </div>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(185px, 1fr))', gap: 8 }}>
+                      {items.map(sec => {
+                        const isActive = activeKeys.has(sec.key);
+                        const isBusy = sectionSavingKey === sec.key;
+                        return (
+                          <button
+                            key={sec.key}
+                            type="button"
+                            disabled={isBusy}
+                            onClick={() => toggleProductSection(sectionModalProduct, sec.key)}
+                            style={{
+                              display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8,
+                              padding: '10px 12px', borderRadius: 10, textAlign: 'left', cursor: isBusy ? 'wait' : 'pointer',
+                              border: isActive ? '1.5px solid #0F2A47' : '1.5px solid #e5e7eb',
+                              background: isActive ? '#0F2A47' : '#fff',
+                              color: isActive ? '#F5F1E8' : '#1f2937',
+                              opacity: isBusy ? 0.65 : 1,
+                              transition: 'all 0.15s',
+                            }}
+                          >
+                            <div style={{ minWidth: 0 }}>
+                              <div style={{ fontSize: 12.5, fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                {sec.label}
+                              </div>
+                              <div style={{ fontSize: 10, color: isActive ? '#D4B46A' : '#9ca3af', fontFamily: 'ui-monospace, monospace' }}>
+                                {sec.key}
+                              </div>
+                            </div>
+                            <div style={{
+                              width: 22, height: 22, borderRadius: 6, flexShrink: 0,
+                              display: 'flex', alignItems: 'center', justifyContent: 'center',
+                              background: isActive ? '#B89347' : '#f3f4f6',
+                              color: isActive ? '#0F2A47' : '#9ca3af',
+                            }}>
+                              {isActive ? <Check size={13} strokeWidth={3} /> : <Plus size={12} />}
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Footer */}
+            <div style={{ padding: '12px 20px', borderTop: '1px solid #f3f4f6', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#fafafa' }}>
+              <span style={{ fontSize: 12, color: '#6b7280' }}>
+                <strong style={{ color: '#0F2A47' }}>{extractSectionKeys(sectionModalProduct).length}</strong> section(s) active for this product
+              </span>
+              <button
+                type="button"
+                onClick={() => setSectionModalProduct(null)}
+                style={{ padding: '8px 18px', borderRadius: 9, border: 'none', background: '#0F2A47', color: '#F5F1E8', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}
+              >
+                Done
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

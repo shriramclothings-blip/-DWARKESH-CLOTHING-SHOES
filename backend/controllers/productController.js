@@ -32,7 +32,7 @@ async function getDisabledGendersList(req) {
 
 const getProducts = async (req, res) => {
   const {
-    search, category, page = 1, limit = 12, featured, trending, sort = 'newest', seller, gender,
+    search, category, page = 1, limit = 12, featured, trending, section, sort = 'newest', seller, gender,
     color, colour, size, brand, min_price, max_price, in_stock,
   } = req.query;
   const disabledGenders = await getDisabledGendersList(req);
@@ -59,8 +59,20 @@ const getProducts = async (req, res) => {
     idx++;
   }
   if (category) { conditions.push(`c.slug = $${idx}`); values.push(category); idx++; }
-  if (featured === 'true') { conditions.push(`p.is_featured = TRUE`); }
-  if (trending === 'true') { conditions.push(`p.is_trending = TRUE`); }
+  if (featured === 'true') { conditions.push(`(p.is_featured = TRUE OR COALESCE(p.display_sections,'[]'::jsonb) ? 'featured')`); }
+  if (trending === 'true') { conditions.push(`(p.is_trending = TRUE OR COALESCE(p.display_sections,'[]'::jsonb) ? 'trending')`); }
+  if (section && String(section).trim()) {
+    const secKey = String(section).trim().toLowerCase();
+    if (secKey === 'featured' || secKey === 'featured_products') {
+      conditions.push(`(p.is_featured = TRUE OR COALESCE(p.display_sections,'[]'::jsonb) ? 'featured')`);
+    } else if (secKey === 'trending' || secKey === 'trending_products') {
+      conditions.push(`(p.is_trending = TRUE OR COALESCE(p.display_sections,'[]'::jsonb) ? 'trending')`);
+    } else {
+      conditions.push(`COALESCE(p.display_sections,'[]'::jsonb) ? $${idx}`);
+      values.push(secKey);
+      idx++;
+    }
+  }
   if (seller) { conditions.push(`p.seller_id = $${idx}`); values.push(seller); idx++; }
   if (normalizedGender) { conditions.push(`LOWER(p.gender) = $${idx}`); values.push(normalizedGender); idx++; }
   const filterColor = String(color || colour || '').trim();
@@ -265,7 +277,7 @@ const createProduct = async (req, res) => {
   const {
     title, description, price, discount_percent = 0, category_id, sizes, variants, colours, colors,
     gender = 'men', size_system, size_template_id, size_guide_id, fit_type, custom_size_guide,
-    image_meta, image_urls,
+    image_meta, image_urls, display_sections,
   } = req.body;
   const parsedUrls = parseJsonField(image_urls, []) || [];
   if (!title || !price) return res.status(400).json({ message: 'Title and price are required' });
@@ -299,16 +311,22 @@ const createProduct = async (req, res) => {
     }
 
     const parsedCustomGuide = parseJsonField(custom_size_guide, null);
+    const { normalizeSections } = require('../utils/displaySections');
+    const resolvedDisplaySections = isAdminRole ? normalizeSections(display_sections) : [];
+    const resolvedIsFeatured = resolvedDisplaySections.includes('featured');
+    const resolvedIsTrending = resolvedDisplaySections.includes('trending');
     const productCode = await generateUniqueProductCode(client);
     const result = await client.query(
       `INSERT INTO src_products
          (title, description, price, discount_percent, category_id, seller_id, status, gender,
-          product_code, size_system, size_template_id, size_guide_id, fit_type, custom_size_guide)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) RETURNING *`,
+          product_code, size_system, size_template_id, size_guide_id, fit_type, custom_size_guide,
+          display_sections, is_featured, is_trending)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15::jsonb,$16,$17) RETURNING *`,
       [
         title, description, price, discount_percent, category_id || null, req.user.id, status, gender,
         productCode, resolvedSizeSystem, size_template_id || null, size_guide_id || null, fit_type || 'Regular Fit',
         parsedCustomGuide ? JSON.stringify(parsedCustomGuide) : null,
+        JSON.stringify(resolvedDisplaySections), resolvedIsFeatured, resolvedIsTrending,
       ]
     );
     const product = result.rows[0];
@@ -468,8 +486,21 @@ const updateProduct = async (req, res) => {
     }
     // Admin / Store-Manager fields
     if (isAdmin) {
-      if (is_featured !== undefined)   { fields.push(`is_featured=$${idx++}`);       values.push(is_featured === true || is_featured === 'true'); }
-      if (is_trending !== undefined)   { fields.push(`is_trending=$${idx++}`);       values.push(is_trending === true || is_trending === 'true'); }
+      let dsList = undefined;
+      if (req.body.display_sections !== undefined) {
+        const { normalizeSections } = require('../utils/displaySections');
+        dsList = normalizeSections(req.body.display_sections);
+        fields.push(`display_sections=$${idx++}::jsonb`);
+        values.push(JSON.stringify(dsList));
+      }
+      const nextFeatured = is_featured !== undefined
+        ? (is_featured === true || is_featured === 'true')
+        : (dsList !== undefined ? dsList.includes('featured') : undefined);
+      const nextTrending = is_trending !== undefined
+        ? (is_trending === true || is_trending === 'true')
+        : (dsList !== undefined ? dsList.includes('trending') : undefined);
+      if (nextFeatured !== undefined) { fields.push(`is_featured=$${idx++}`); values.push(nextFeatured); }
+      if (nextTrending !== undefined) { fields.push(`is_trending=$${idx++}`); values.push(nextTrending); }
       if (website_visible !== undefined) { fields.push(`website_visible=$${idx++}`); values.push(website_visible === true || website_visible === 'true'); }
       if (status) {
         fields.push(`status=$${idx++}`);
@@ -928,5 +959,14 @@ const getReviewStats = async (req, res) => {
   } catch (err) { res.status(500).json({ message: err.message }); }
 };
 
-module.exports = { getProducts, getProduct, createProduct, updateProduct, deleteProduct, addReview, getProductReviews, getCategories, deleteProductImage, setPrimaryImage, addProductImages, getAdminReviews, exportReviews, updateReview, deleteReview, getReviewStats };
+const getSectionOptions = async (_req, res) => {
+  try {
+    const { CANONICAL_DISPLAY_SECTIONS } = require('../utils/displaySections');
+    res.json({ sections: CANONICAL_DISPLAY_SECTIONS });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+module.exports = { getProducts, getProduct, createProduct, updateProduct, deleteProduct, addReview, getProductReviews, getCategories, getSectionOptions, deleteProductImage, setPrimaryImage, addProductImages, getAdminReviews, exportReviews, updateReview, deleteReview, getReviewStats };
 

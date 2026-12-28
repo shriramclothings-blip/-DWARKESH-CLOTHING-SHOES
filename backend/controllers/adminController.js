@@ -649,7 +649,7 @@ const deleteUser = async (req, res) => {
 
 // ── Products ──────────────────────────────────────────────────────────────────
 const getAdminProducts = async (req, res) => {
-  const { page = 1, limit = 20, status, search, gender } = req.query;
+  const { page = 1, limit = 20, status, search, gender, featured, trending, section } = req.query;
   const offset = (page - 1) * limit;
   const conditions = ['p.deleted_at IS NULL'];
   const values = [];
@@ -661,6 +661,19 @@ const getAdminProducts = async (req, res) => {
     idx += 2;
   }
   if (gender) { conditions.push(`p.gender=$${idx++}`); values.push(gender); }
+  if (featured === 'true') { conditions.push(`(p.is_featured=TRUE OR COALESCE(p.display_sections,'[]'::jsonb) ? 'featured')`); }
+  if (trending === 'true') { conditions.push(`(p.is_trending=TRUE OR COALESCE(p.display_sections,'[]'::jsonb) ? 'trending')`); }
+  if (section) {
+    const cleanSec = String(section).trim().toLowerCase();
+    if (cleanSec === 'featured') {
+      conditions.push(`(p.is_featured=TRUE OR COALESCE(p.display_sections,'[]'::jsonb) ? 'featured')`);
+    } else if (cleanSec === 'trending') {
+      conditions.push(`(p.is_trending=TRUE OR COALESCE(p.display_sections,'[]'::jsonb) ? 'trending')`);
+    } else {
+      conditions.push(`COALESCE(p.display_sections,'[]'::jsonb) ? $${idx++}`);
+      values.push(cleanSec);
+    }
+  }
   const where = conditions.join(' AND ');
   try {
     values.push(limit, offset);
@@ -685,16 +698,43 @@ const getAdminProducts = async (req, res) => {
 };
 
 const updateProductStatus = async (req, res) => {
-  const { status, admin_message, is_featured, is_trending } = req.body;
-  const ADMIN_ROLES = ['admin', 'super_admin', 'business_owner', 'store_admin', 'store_manager'];
+  const { status, admin_message, is_featured, is_trending, display_sections } = req.body;
+  const { normalizeSections } = require('../utils/displaySections');
   try {
     const fields = [], values = [];
     let idx = 1;
-    if (status !== undefined)          { fields.push(`status=$${idx++}`);          values.push(status); }
-    if (admin_message !== undefined)   { fields.push(`admin_message=$${idx++}`);   values.push(admin_message); }
-    if (is_featured !== undefined)     { fields.push(`is_featured=$${idx++}`);     values.push(is_featured); }
-    if (is_trending !== undefined)     { fields.push(`is_trending=$${idx++}`);     values.push(is_trending); }
+    let nextSections = undefined;
+    if (display_sections !== undefined) {
+      nextSections = normalizeSections(display_sections);
+      fields.push(`display_sections=$${idx++}::jsonb`);
+      values.push(JSON.stringify(nextSections));
+    }
+    const resolvedFeatured = is_featured !== undefined
+      ? Boolean(is_featured === true || is_featured === 'true')
+      : (nextSections !== undefined ? nextSections.includes('featured') : undefined);
+    const resolvedTrending = is_trending !== undefined
+      ? Boolean(is_trending === true || is_trending === 'true')
+      : (nextSections !== undefined ? nextSections.includes('trending') : undefined);
+
+    if (status !== undefined)            { fields.push(`status=$${idx++}`);           values.push(status); }
+    if (admin_message !== undefined)     { fields.push(`admin_message=$${idx++}`);    values.push(admin_message); }
+    if (resolvedFeatured !== undefined)  { fields.push(`is_featured=$${idx++}`);      values.push(resolvedFeatured); }
+    if (resolvedTrending !== undefined)  { fields.push(`is_trending=$${idx++}`);      values.push(resolvedTrending); }
+
+    // Keep JSONB synced when toggling legacy boolean flags individually
+    if (nextSections === undefined && (is_featured !== undefined || is_trending !== undefined)) {
+      const cur = await pool.query('SELECT COALESCE(display_sections, \'[]\'::jsonb) AS ds FROM src_products WHERE id=$1', [req.params.id]);
+      const set = new Set(Array.isArray(cur.rows[0]?.ds) ? cur.rows[0].ds : []);
+      if (is_featured === true || is_featured === 'true') set.add('featured');
+      else if (is_featured === false || is_featured === 'false') set.delete('featured');
+      if (is_trending === true || is_trending === 'true') set.add('trending');
+      else if (is_trending === false || is_trending === 'false') set.delete('trending');
+      fields.push(`display_sections=$${idx++}::jsonb`);
+      values.push(JSON.stringify([...set]));
+    }
+
     if (!fields.length) return res.status(400).json({ message: 'Nothing to update' });
+    fields.push('updated_at=NOW()');
     values.push(req.params.id);
     const result = await pool.query(`UPDATE src_products SET ${fields.join(',')} WHERE id=$${idx} RETURNING *`, values);
     if (status) {
